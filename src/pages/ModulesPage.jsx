@@ -37,7 +37,7 @@ export default function ModulesPage({ setActivePage, setSelectedProductId }) {
             5 Modul Pembelajaran & Lembar Kerja (LK-01 s.d. LK-04)
           </h1>
           <p className="text-xs text-zinc-400 leading-relaxed">
-            Materi terapan sesuai RPS resmi untuk 15 mahasiswa Semester III Prodi S1 Teknik Komputer UMUKA bersama 6 unit usaha PT WD Group Solo.
+            Materi terapan sesuai RPS resmi untuk 15 mahasiswa Semester III Prodi S1 Teknik Komputer UMUKA bersama 6 divisi aktif PT WD Group Solo.
           </p>
         </div>
       </div>

@@ -230,7 +230,7 @@ export default function HomePage({ setActivePage, setSelectedProductId }) {
               3 Prototipe Produk Studi Kasus PT WD Group Solo
             </h2>
             <p className="text-xs text-zinc-600 mt-0.5">
-              Diangkat dari 6 unit aktif PT WD Group Solo untuk bahan belajar dan validasi prototipe S1 Teknik Komputer Semester III.
+              Diangkat dari 6 divisi aktif PT WD Group Solo untuk bahan belajar dan validasi prototipe S1 Teknik Komputer Semester III.
             </p>
           </div>
           <button

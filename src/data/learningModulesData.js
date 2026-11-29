@@ -6,10 +6,10 @@ export const learningModulesData = [
     title: "Identifikasi Peluang Bisnis Digital & Business Model Canvas (BMC)",
     badge: "Peluang Usaha & BMC",
     duration: "2 x 150 Menit",
-    summary: "Memahami perbedaan usaha konvensional dan technopreneurship, mencari peluang usaha dari masalah nyata pada 6 unit aktif PT WD Group Solo, serta menuangkannya ke dalam 9 blok Business Model Canvas (LK-01).",
+    summary: "Memahami perbedaan usaha konvensional dan technopreneurship, mencari peluang usaha dari masalah nyata pada 6 divisi aktif PT WD Group Solo, serta menuangkannya ke dalam 9 blok Business Model Canvas (LK-01).",
     objectives: [
       "Membedakan karakteristik kewirausahaan biasa dengan technopreneurship.",
-      "Menemukan peluang produk teknologi dari masalah operasional 6 unit aktif PT WD Group Solo.",
+      "Menemukan peluang produk teknologi dari masalah operasional 6 divisi aktif PT WD Group Solo.",
       "Menyusun draf awal 9 blok Business Model Canvas (BMC) pada menu BMC Workspace dan Lembar Kerja LK-01."
     ],
     sections: [
@@ -45,8 +45,8 @@ Karena itu, mahasiswa S1 Teknik Komputer Universitas Muhammadiyah Karanganyar (U
         ]
       },
       {
-        heading: "3. Studi Kasus 6 Unit Aktif PT WD Group Solo",
-        content: `PT WD Group Solo mengelola 6 unit usaha aktif: WD Music Class, WD Event Organizer & WD Sky Organizer, WD Production (fotografer, videografer, record music) & IT, WD Entertainment, WD Workshop, dan WD Les Pendidikan. Beberapa celah peluang nyata yang dapat diangkat mahasiswa antara lain:
+        heading: "3. Studi Kasus 6 Divisi Aktif PT WD Group Solo",
+        content: `PT WD Group Solo mengelola 6 divisi aktif: WD Music Class, WD Event Organizer & WD Sky Organizer, WD Production (fotografer, videografer, record music) & IT, WD Entertainment, WD Workshop, dan WD Les Pendidikan. Beberapa celah peluang nyata yang dapat diangkat mahasiswa antara lain:
 1. **Alat Tata Cahaya Impor Terlalu Mahal (WD Production & WD Event Organizer)**: Konsol lampu DMX impor harganya belasan juta rupiah dan sulit diservis di daerah. Peluangnya: merakit *Smart Stage Lighting Controller* lokal dengan boks buatan WD Workshop.
 2. **Antrean Cek Tiket Konser & Acara (WD Event Organizer & WD Sky Organizer)**: Pengecekan manual memicu antrean panjang dan risiko tiket ganda. Peluangnya: membuat gerbang *IoT Smart Event Access Controller* berbasis QR & RFID.
 3. **Kontrol Volume Aman di Studio & Panggung (WD Music Class & WD Entertainment)**: Sulit menjaga batas kebisingan suara agar nyaman bagi siswa kursus musik dan melindungi speaker. Peluangnya: alat *Digital Audio Level & Acoustic Monitor*.`
@@ -58,7 +58,7 @@ Karena itu, mahasiswa S1 Teknik Komputer Universitas Muhammadiyah Karanganyar (U
     ],
     checklist: [
       "Mampu menjelaskan beda usaha biasa dengan technopreneurship",
-      "Mampu memilih 1 masalah operasional nyata dari 6 unit PT WD Group Solo atau ide startup sendiri",
+      "Mampu memilih 1 masalah operasional nyata dari 6 divisi PT WD Group Solo atau ide startup sendiri",
       "Mampu mengisi draf 9 kotak BMC pada LK-01 dan BMC Workspace"
     ],
     relatedProductId: "lighting-controller"
@@ -88,7 +88,7 @@ Karena itu, mahasiswa S1 Teknik Komputer Universitas Muhammadiyah Karanganyar (U
         heading: "2. Strategi Digital Marketing dengan Bantuan Web AR",
         content: `Penelitian Mardatillah et al. (2024) dan Putri et al. (2024) menunjukkan bahwa menampilkan produk memakai teknologi Augmented Reality membuat promosi digital lebih menarik, membantu calon pembeli membayangkan detail produk lebih dekat, dan memberi keunggulan dibanding sekadar foto 2D biasa.
 
-Pada lini jasa dan produk kreatif seperti **WD Sky Organizer** (wedding/event), **WD Music Class**, **WD Production** (foto, video, rekaman), dan **WD Les Pendidikan**, promosi lewat media sosial dan Google Lokal dapat digabungkan dengan tautan katalog Web AR. Calon pelanggan cukup membuka link dari browser HP untuk melihat ukuran dan tampilan perangkat secara langsung sebelum memesan.`
+Pada divisi jasa dan produk kreatif seperti **WD Sky Organizer** (wedding/event), **WD Music Class**, **WD Production** (foto, video, rekaman), dan **WD Les Pendidikan**, promosi lewat media sosial dan Google Lokal dapat digabungkan dengan tautan katalog Web AR. Calon pelanggan cukup membuka link dari browser HP untuk melihat ukuran dan tampilan perangkat secara langsung sebelum memesan.`
       },
       {
         heading: "3. Tugas Lembar Kerja LK-02",

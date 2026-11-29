@@ -55,7 +55,7 @@ const SAMPLE_WD_GROUP_BMC = {
 2. Pembaruan Firmware Fitur Baru Gratis Seumur Hidup
 3. Komunitas Pengguna & Grup WhatsApp Edukasi Tata Panggung
 4. Layanan Konsultasi Pengaturan Alamat Kanal DMX Panggung`,
-  channels: `1. Demonstrasi Langsung pada Konser Musik PT WD Production Solo
+  channels: `1. Demonstrasi Langsung pada Konser Musik PT WD Group Solo (Divisi WD Production & IT)
 2. Media Web Interaktif KREAR (Web AR 1:1 Katalog Digital)
 3. Kemitraan Toko Sound System & Alat Musik di Jawa Tengah
 4. Pameran Teknologi Kreatif Kampus UMS & UMUKA

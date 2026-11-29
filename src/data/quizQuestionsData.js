@@ -143,7 +143,7 @@ export const quizQuestionsData = [
     id: 11,
     moduleId: 4,
     moduleTitle: "Modul 4 (Minggu 13): Integrasi Teknologi & Web AR",
-    question: "Komponen utama pada Smart Stage Lighting Controller (WD Production) yang mengonversi sinyal UART mikrokontroler menjadi protokol komunikasi standar industri panggung DMX-512 adalah...",
+    question: "Komponen utama pada Smart Stage Lighting Controller (WD Production & IT) yang mengonversi sinyal UART mikrokontroler menjadi protokol komunikasi standar industri panggung DMX-512 adalah...",
     options: [
       { key: "A", text: "IC Driver Transceiver MAX485" },
       { key: "B", text: "Solenoid lock" },

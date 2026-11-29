@@ -46,8 +46,8 @@ Karena itu, mahasiswa S1 Teknik Komputer Universitas Muhammadiyah Karanganyar (U
       },
       {
         heading: "3. Studi Kasus 6 Divisi Aktif PT WD Group Solo",
-        content: `PT WD Group Solo mengelola 6 divisi aktif: WD Music Class, WD Event Organizer & WD Sky Organizer, WD Production (fotografer, videografer, record music) & IT, WD Entertainment, WD Workshop, dan WD Les Pendidikan. Beberapa celah peluang nyata yang dapat diangkat mahasiswa antara lain:
-1. **Alat Tata Cahaya Impor Terlalu Mahal (WD Production & WD Event Organizer)**: Konsol lampu DMX impor harganya belasan juta rupiah dan sulit diservis di daerah. Peluangnya: merakit *Smart Stage Lighting Controller* lokal dengan boks buatan WD Workshop.
+        content: `PT WD Group Solo mengelola 6 divisi aktif: WD Music Class, WD Event Organizer & WD Sky Organizer, WD Production & IT (fotografer, videografer, record music), WD Entertainment, WD Workshop, dan WD Les Pendidikan. Beberapa celah peluang nyata yang dapat diangkat mahasiswa antara lain:
+1. **Alat Tata Cahaya Impor Terlalu Mahal (WD Production & IT & WD Event Organizer)**: Konsol lampu DMX impor harganya belasan juta rupiah dan sulit diservis di daerah. Peluangnya: merakit *Smart Stage Lighting Controller* lokal dengan boks buatan WD Workshop.
 2. **Antrean Cek Tiket Konser & Acara (WD Event Organizer & WD Sky Organizer)**: Pengecekan manual memicu antrean panjang dan risiko tiket ganda. Peluangnya: membuat gerbang *IoT Smart Event Access Controller* berbasis QR & RFID.
 3. **Kontrol Volume Aman di Studio & Panggung (WD Music Class & WD Entertainment)**: Sulit menjaga batas kebisingan suara agar nyaman bagi siswa kursus musik dan melindungi speaker. Peluangnya: alat *Digital Audio Level & Acoustic Monitor*.`
       },
@@ -81,14 +81,14 @@ Karena itu, mahasiswa S1 Teknik Komputer Universitas Muhammadiyah Karanganyar (U
         heading: "1. Pihak Pendukung di Ekosistem Startup",
         content: `Usaha rintisan (startup) tidak berjalan sendirian. Di sekitarnya ada ekosistem yang saling membantu:
 - **Inkubator Kampus & Mentor**: Tempat belajar validasi ide, bimbingan bisnis, dan uji coba produk awal.
-- **Mitra Industri & Pemasok Komponen**: Seperti PT WD Group Solo (WD Workshop untuk boks/casing dan WD Production untuk uji coba di acara nyata) serta pemasok modul elektronik.
+- **Mitra Industri & Pemasok Komponen**: Seperti PT WD Group Solo (WD Workshop untuk boks/casing dan WD Production & IT untuk uji coba di acara nyata) serta pemasok modul elektronik.
 - **Investor & Pendanaan Awal**: Mulai dari dana hibah kampus (PKM/P2MW), angel investor, hingga modal ventura ketika usaha siap diperluas.`
       },
       {
         heading: "2. Strategi Digital Marketing dengan Bantuan Web AR",
         content: `Penelitian Mardatillah et al. (2024) dan Putri et al. (2024) menunjukkan bahwa menampilkan produk memakai teknologi Augmented Reality membuat promosi digital lebih menarik, membantu calon pembeli membayangkan detail produk lebih dekat, dan memberi keunggulan dibanding sekadar foto 2D biasa.
 
-Pada divisi jasa dan produk kreatif seperti **WD Sky Organizer** (wedding/event), **WD Music Class**, **WD Production** (foto, video, rekaman), dan **WD Les Pendidikan**, promosi lewat media sosial dan Google Lokal dapat digabungkan dengan tautan katalog Web AR. Calon pelanggan cukup membuka link dari browser HP untuk melihat ukuran dan tampilan perangkat secara langsung sebelum memesan.`
+Pada divisi jasa dan produk kreatif seperti **WD Sky Organizer** (wedding/event), **WD Music Class**, **WD Production & IT** (foto, video, rekaman), dan **WD Les Pendidikan**, promosi lewat media sosial dan Google Lokal dapat digabungkan dengan tautan katalog Web AR. Calon pelanggan cukup membuka link dari browser HP untuk melihat ukuran dan tampilan perangkat secara langsung sebelum memesan.`
       },
       {
         heading: "3. Tugas Lembar Kerja LK-02",
@@ -165,9 +165,9 @@ Oleh karena itu, media KREAR dibuat berbasis Web AR tanpa instalasi aplikasi tam
       {
         heading: "2. Praktik Eksplorasi 3 Produk PT WD Group Solo (LK-04)",
         content: `Buka menu **Laboratorium 3D & AR** lalu amati ketiga prototipe produk pilihan PT WD Group Solo:
-1. **Smart Stage Lighting Controller** (WD Production, WD Workshop & WD Event Organizer)
-2. **IoT Smart Event Access Controller** (WD Event Organizer, WD Sky Organizer & WD IT)
-3. **Digital Audio Level & Acoustic Monitor** (WD Entertainment, WD Music Class & WD Production [Record Music])
+1. **Smart Stage Lighting Controller** (WD Production & IT, WD Workshop & WD Event Organizer)
+2. **IoT Smart Event Access Controller** (WD Event Organizer, WD Sky Organizer & WD Production & IT)
+3. **Digital Audio Level & Acoustic Monitor** (WD Entertainment, WD Music Class & WD Production & IT [Record Music])
 
 Putar objek 360°, klik keempat titik penjelas komponen (hotspot), lalu coba tekan **"PROYEKSI MEJA (WEB AR)"** di HP untuk melihat ukuran aslinya di atas meja kelas. Catat temuan dan ide fitur IoT/AI/Data baru pada **LK-04**.`
       }

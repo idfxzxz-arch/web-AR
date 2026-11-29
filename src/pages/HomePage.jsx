@@ -230,7 +230,7 @@ export default function HomePage({ setActivePage, setSelectedProductId }) {
               3 Prototipe Produk Studi Kasus PT WD Group Solo
             </h2>
             <p className="text-xs text-zinc-600 mt-0.5">
-              Diangkat dari 6 unit aktif PT WD Group Solo untuk bahan belajar dan validasi prototipe S1 Teknik Komputer Semester V.
+              Diangkat dari 6 unit aktif PT WD Group Solo untuk bahan belajar dan validasi prototipe S1 Teknik Komputer Semester III.
             </p>
           </div>
           <button
@@ -298,7 +298,7 @@ export default function HomePage({ setActivePage, setSelectedProductId }) {
               Pemetaan 5 Modul RPS Technopreneur (CPMK 2–6)
             </h2>
             <p className="text-xs text-zinc-600 mt-1 leading-relaxed">
-              Disusun mengikuti RPS resmi Mata Kuliah Technopreneur (FSTTK, 3 SKS, Semester V) S1 Teknik Komputer UMUKA bersama Dosen Pengampu Wildan Deni Fahrezi, S.Pd., M.Pd.
+              Disusun mengikuti RPS resmi Mata Kuliah Technopreneur (FSTTK, 3 SKS, Semester III) S1 Teknik Komputer UMUKA bersama Dosen Pengampu Wildan Deni Fahrezi, S.Pd., M.Pd.
             </p>
           </div>
 

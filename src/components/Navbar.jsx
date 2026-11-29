@@ -43,7 +43,7 @@ export default function Navbar({ activePage, setActivePage }) {
               PTI FKIP UMS
             </span>
             <span className="text-zinc-600">/</span>
-            <span className="text-zinc-300">S1 Teknik Komputer UMUKA (Semester V — 15 Mahasiswa)</span>
+            <span className="text-zinc-300">S1 Teknik Komputer UMUKA (Semester III — 15 Mahasiswa)</span>
             <span className="text-zinc-600">/</span>
             <span className="text-zinc-400">Mitra: PT WD Group Solo</span>
           </div>

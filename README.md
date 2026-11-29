@@ -21,7 +21,7 @@
    - `WD-EA-02`: IoT Smart Event Access Controller (WD Event Organizer, WD Sky Organizer & WD IT)
    - `WD-AM-03`: Digital Audio Level & Acoustic Monitor (WD Entertainment, WD Music Class & WD Production [Record Music])
 
-3. **5 Modul Pembelajaran & LK-01 s.d. LK-04 Sesuai RPS Resmi UMUKA (Technopreneur / FSTTK / Semester V)**:
+3. **5 Modul Pembelajaran & LK-01 s.d. LK-04 Sesuai RPS Resmi UMUKA (Technopreneur / FSTTK / Semester III)**:
    - Modul 1 (CPMK 2 / Minggu 2–3 RPS): Identifikasi Peluang Bisnis Digital & Business Model Canvas (BMC) + LK-01
    - Modul 2 (CPMK 2 & 5 / Minggu 4–5 RPS): Ekosistem Startup Digital & Strategi Digital Marketing Berbasis AR + LK-02
    - Modul 3 (CPMK 3 & 4 / Minggu 6–7 RPS): Penyusunan Proposal Bisnis Digital & Teknik Presentasi Pitch Deck + LK-03

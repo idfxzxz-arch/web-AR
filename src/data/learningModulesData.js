@@ -2,216 +2,217 @@ export const learningModulesData = [
   {
     id: 1,
     cpmk: "CPMK 2",
-    meeting: "Pertemuan 4",
-    title: "Peluang Usaha Berbasis Teknologi & Industri Kreatif",
-    badge: "Fondasi Technopreneurship",
-    duration: "150 Menit",
-    summary: "Memahami hakikat technopreneurship, perbedaannya dengan wirausaha konvensional, serta cara membidik peluang inovasi bernilai tambah pada ekosistem industri kreatif lokal Soloraya.",
+    meeting: "Minggu 2–3 RPS | LK-01",
+    title: "Identifikasi Peluang Bisnis Digital & Business Model Canvas (BMC)",
+    badge: "Peluang Usaha & BMC",
+    duration: "2 x 150 Menit",
+    summary: "Memahami perbedaan usaha konvensional dan technopreneurship, mencari peluang usaha dari masalah nyata pada 6 unit aktif PT WD Group Solo, serta menuangkannya ke dalam 9 blok Business Model Canvas (LK-01).",
     objectives: [
-      "Menganalisis perbedaan karakteristik wirausaha konvensional dengan technopreneurship.",
-      "Mengidentifikasi problem statement operasional pada industri kreatif lokal (event organizer, seni pertunjukan, fasilitas olahraga).",
-      "Merumuskan usulan solusi berbasis rekayasa teknologi komputer cerdas (IoT & mikrokontroler)."
+      "Membedakan karakteristik kewirausahaan biasa dengan technopreneurship.",
+      "Menemukan peluang produk teknologi dari masalah operasional 6 unit aktif PT WD Group Solo.",
+      "Menyusun draf awal 9 blok Business Model Canvas (BMC) pada menu BMC Workspace dan Lembar Kerja LK-01."
     ],
     sections: [
       {
-        heading: "1. Hakikat Technopreneurship di Era Transformasi Digital",
-        content: `Technopreneurship merupakan sinergi antara keahlian teknologi (teknologi rekayasa perangkat keras, IoT, perangkat lunak) dan jiwa kewirausahaan (analisis pasar, perhitungan risiko, penciptaan nilai). Berbeda dengan wirausaha konvensional yang kerap mengandalkan replikasi bisnis berbiaya rendah, technopreneurship berfokus pada **inovasi teknologi terbarukan** sebagai *competitive moat* (benteng keunggulan bersaing).
+        heading: "1. Mengapa Harus Berangkat dari Masalah Nyata?",
+        content: `Riset pada mahasiswa perguruan tinggi menunjukkan bahwa bagian mencari peluang usaha digital masih menjadi titik yang paling lemah—rata-rata skor benar hanya 34,5% pada survei Simovic et al. (2023) dan sekitar 30% pada studi Sánchez-Vera & López-Vicent (2024).
 
-Bagi mahasiswa S1 Teknik Komputer Universitas Muhammadiyah Karanganyar (UMUKA), technopreneurship bukan sekadar merakit sirkuit elektronika, melainkan mengemas kemampuan komputasi fisik (*physical computing*) menjadi produk komersial yang memecahkan masalah nyata masyarakat.`
+Karena itu, mahasiswa S1 Teknik Komputer Universitas Muhammadiyah Karanganyar (UMUKA) perlu membiasakan diri memulai ide produk dari masalah nyata yang ditemui pengguna di lapangan, bukan sekadar merakit alat canggih tanpa ada calon pembelinya.`
       },
       {
-        heading: "2. Matriks Komparasi: Wirausaha Konvensional vs Technopreneurship",
+        heading: "2. Perbandingan Wirausaha Biasa vs Technopreneurship",
         comparison: [
           {
-            aspect: "Penggerak Utama",
-            conventional: "Perdagangan barang/jasa yang sudah ada (komoditas umum).",
-            techno: "Inovasi teknologi, paten, otomatisasi cerdas, efisiensi sistem."
+            aspect: "Modal Utama Bersaing",
+            conventional: "Bersaing harga pada barang atau jasa umum yang sudah banyak dijual.",
+            techno: "Mengandalkan solusi teknologi baru (IoT, sensor, sistem web) yang membuat kerja jauh lebih cepat dan hemat."
           },
           {
-            aspect: "Potensi Skalabilitas",
-            conventional: "Linear (penambahan omzet membutuhkan penambahan modal fisik sebanding).",
-            techno: "Eksponensial (biaya marjinal reproduksi perangkat lunak & modul IoT relatif rendah)."
+            aspect: "Peluang Berkembang",
+            conventional: "Menambah omzet berarti harus menambah banyak toko atau tenaga manual.",
+            techno: "Lebih mudah diperluas lewat sistem digital dan produksi komponen terstandar."
           },
           {
-            aspect: "Sifat Persaingan",
-            conventional: "Perang harga (*red ocean*) dengan margin laba tipis.",
-            techno: "Diferensiasi fitur berbasis teknologi bernilai tinggi (*blue ocean*)."
+            aspect: "Nilai Pembeda",
+            conventional: "Harga murah dan lokasi jualan.",
+            techno: "Fitur praktis, otomatisasi, dan pemecahan masalah teknis khusus di industri."
           },
           {
-            aspect: "Profil Risiko",
-            conventional: "Risiko operasional dan fluktuasi harga bahan baku.",
-            techno: "Risiko riset dan pengembangan (R&D) terukur dengan potensi imbal hasil tinggi."
+            aspect: "Tantangan Utama",
+            conventional: "Persaingan harga dengan penjual barang serupa.",
+            techno: "Memastikan prototipe benar-benar dibutuhkan pasar dan stabil dipakai di lapangan."
           }
         ]
       },
       {
-        heading: "3. Studi Kasus Industri: Menangkap Peluang di PT WD Group Solo",
-        content: `PT WD Group Solo menaungi berbagai divisi usaha: WD Production & Event Organizer, WD Futsal, dan WD Music Entertainment. Di balik geliat bisnis pertunjukan dan sewa fasilitas olahraga, terdapat inefisiensi nyata:
-1. **Peralatan Panggung Impor yang Sangat Mahal**: Lighting console DMX impor berharga belasan juta rupiah, sulit diperbaiki jika terkena lonjakan tegangan genset di lapangan terbuka. Peluang: Membangun *Smart Stage Lighting Controller* rakitan lokal.
-2. **Kebocoran Pendapatan Sewa & Beban Listrik Lampu Sorot**: Lampu sorot futsal berdaya ribuan watt sering lupa dipadamkan petugas kasir, memicu pemborosan listrik jutaan rupiah per bulan. Peluang: Membangun *Smart Futsal Court Timer* yang memutus relay otomatis.
-3. **Bottleneck Antrean Konser Musik**: Pemalsuan tiket dan pemeriksaan manual memicu kerumunan berdesakan. Peluang: *IoT Smart Event Access Controller* mandiri.`
+        heading: "3. Studi Kasus 6 Unit Aktif PT WD Group Solo",
+        content: `PT WD Group Solo mengelola 6 unit usaha aktif: WD Music Class, WD Event Organizer & WD Sky Organizer, WD Production (fotografer, videografer, record music) & IT, WD Entertainment, WD Workshop, dan WD Les Pendidikan. Beberapa celah peluang nyata yang dapat diangkat mahasiswa antara lain:
+1. **Alat Tata Cahaya Impor Terlalu Mahal (WD Production & WD Event Organizer)**: Konsol lampu DMX impor harganya belasan juta rupiah dan sulit diservis di daerah. Peluangnya: merakit *Smart Stage Lighting Controller* lokal dengan boks buatan WD Workshop.
+2. **Antrean Cek Tiket Konser & Acara (WD Event Organizer & WD Sky Organizer)**: Pengecekan manual memicu antrean panjang dan risiko tiket ganda. Peluangnya: membuat gerbang *IoT Smart Event Access Controller* berbasis QR & RFID.
+3. **Kontrol Volume Aman di Studio & Panggung (WD Music Class & WD Entertainment)**: Sulit menjaga batas kebisingan suara agar nyaman bagi siswa kursus musik dan melindungi speaker. Peluangnya: alat *Digital Audio Level & Acoustic Monitor*.`
+      },
+      {
+        heading: "4. Tugas Lembar Kerja LK-01 (Business Model Canvas 9 Blok)",
+        content: `Tuangkan peluang usaha kelompok Anda ke dalam 9 kotak BMC Osterwalder (2010) di menu **BMC Workspace**: Customer Segments, Value Propositions, Channels, Customer Relationships, Revenue Streams, Key Resources, Key Activities, Key Partnerships, dan Cost Structure.`
       }
     ],
     checklist: [
-      "Mampu mendefinisikan perbedaan wirausaha konvensional vs technopreneurship",
-      "Mampu mengidentifikasi minimal 3 kendala nyata di industri mitra lokal",
-      "Memiliki hipotesis produk teknologi cerdas yang dapat diuji coba kelayakannya"
+      "Mampu menjelaskan beda usaha biasa dengan technopreneurship",
+      "Mampu memilih 1 masalah operasional nyata dari 6 unit PT WD Group Solo atau ide startup sendiri",
+      "Mampu mengisi draf 9 kotak BMC pada LK-01 dan BMC Workspace"
     ],
     relatedProductId: "lighting-controller"
   },
   {
     id: 2,
-    cpmk: "CPMK 3",
-    meeting: "Pertemuan 5–6",
-    title: "Perumusan Ide Inovasi & Business Model Canvas (BMC)",
-    badge: "Design Thinking & Pemodelan Bisnis",
-    duration: "300 Menit (2 Pertemuan)",
-    summary: "Mengaplikasikan metodologi Design Thinking untuk menajamkan ide prototipe dan memetakan model bisnis yang berkelanjutan ke dalam 9 blok Business Model Canvas (BMC) Osterwalder.",
+    cpmk: "CPMK 2 & 5",
+    meeting: "Minggu 4–5 RPS | LK-02",
+    title: "Ekosistem Startup Digital & Strategi Digital Marketing Berbasis AR",
+    badge: "Ekosistem & Digital Marketing",
+    duration: "2 x 150 Menit",
+    summary: "Memetakan pihak pendukung dalam ekosistem startup digital serta menyusun rencana promosi digital yang memanfaatkan demo interaktif 3D dan Web AR (LK-02).",
     objectives: [
-      "Menguasai alur 5 fase Design Thinking: Empathize, Define, Ideate, Prototype, dan Test.",
-      "Menyusun 9 blok Business Model Canvas yang koheren untuk produk teknologi cerdas.",
-      "Mengidentifikasi Value Proposition unik dari prototipe berbasis mikrokontroler dan IoT."
+      "Mengenali peran inkubator bisnis, komunitas teknologi, pemasok komponen, mitra industri, dan pendanaan tahap awal.",
+      "Merancang rencana promosi digital bagi produk teknologi maupun layanan kreatif.",
+      "Memanfaatkan tampilan 3D/Web AR sebagai media demo yang membuat calon klien lebih mudah yakin."
     ],
     sections: [
       {
-        heading: "1. Pendekatan Human-Centered Design Thinking",
-        content: `Inovasi produk gagal di pasar bukan karena keterbatasan teknis mahasiswa, melainkan karena produk tersebut **tidak dibutuhkan oleh siapa pun**. Design Thinking menjamin mahasiswa berangkat dari empati mendalam terhadap pengguna akhir:
-- **Empathize**: Wawancara langsung sound engineer, lighting operator, manajer futsal, dan panitia event PT WD Group.
-- **Define**: Rumuskan *Pain Points* (ketakutan terbesar pengguna) dan *Gain Points* (harapan ideal).
-- **Ideate**: Brainstorming fitur teknis mikrokontroler (ESP32, sensor, modul komunikasi).
-- **Prototype**: Merancang skema elektronik dan model 3D spasial di KREAR.
-- **Test**: Menempatkan prototipe digital 3D/AR langsung di meja kerja mitra untuk evaluasi ergonomi.`
+        heading: "1. Pihak Pendukung di Ekosistem Startup",
+        content: `Usaha rintisan (startup) tidak berjalan sendirian. Di sekitarnya ada ekosistem yang saling membantu:
+- **Inkubator Kampus & Mentor**: Tempat belajar validasi ide, bimbingan bisnis, dan uji coba produk awal.
+- **Mitra Industri & Pemasok Komponen**: Seperti PT WD Group Solo (WD Workshop untuk boks/casing dan WD Production untuk uji coba di acara nyata) serta pemasok modul elektronik.
+- **Investor & Pendanaan Awal**: Mulai dari dana hibah kampus (PKM/P2MW), angel investor, hingga modal ventura ketika usaha siap diperluas.`
       },
       {
-        heading: "2. Bedah 9 Blok Business Model Canvas (BMC) Osterwalder",
-        content: `BMC memetakan logika bisnis ke dalam satu lembar kanvas strategis:
-1. **Customer Segments**: Siapa pelanggan yang paling membutuhkan solusi kita? (Contoh: Pemilik rental sound/lighting panggung, pengelola venue olahraga, promotor musik).
-2. **Value Propositions**: Apa nilai unik yang membuat konsumen membeli produk kita dibanding kompetitor? (Contoh: Harga 60% lebih murah dari alat impor, bergaransi servis lokal 24 jam).
-3. **Channels**: Lewat jalur mana produk dipromosikan dan didistribusikan? (Direct sales ke komunitas EO, demo pameran, toko daring).
-4. **Customer Relationships**: Bagaimana membangun loyalitas konsumen? (Layanan purna jual, update firmware gratis, komunitas pengguna).
-5. **Revenue Streams**: Dari mana aliran uang masuk? (Penjualan unit hardware, sewa alat per event, biaya kustomisasi fitur).
-6. **Key Resources**: Aset vital apa yang mutlak dimiliki? (Komponen mikrokontroler, rancangan PCB, model 3D, teknisi perakit).
-7. **Key Activities**: Aktivitas kunci penentu kelangsungan bisnis? (Perakitan sirkuit, kalibrasi sensor, pengujian beban, pemasaran).
-8. **Key Partnerships**: Mitra strategis pendukung keberhasilan? (Toko komponen elektronika, pabrik pencetak PCB, vendor akrilik/casing, DUDI PT WD Group).
-9. **Cost Structure**: Komponen biaya terbesar dalam operasional? (Biaya bill of materials/BOM komponen elektronika, biaya perakitan, biaya pemasaran).`
-      }
-    ],
-    checklist: [
-      "Mampu melakukan wawancara kebutuhan pengguna (Empathize)",
-      "Mampu mengisi 9 blok BMC secara logis dan saling terkait di BMC Workspace",
-      "Mampu mengidentifikasi Value Proposition yang berdaya saing kuat"
-    ],
-    relatedProductId: "futsal-timer"
-  },
-  {
-    id: 3,
-    cpmk: "CPMK 4",
-    meeting: "Pertemuan 7",
-    title: "Alur Kerja Digitalisasi Aset Fisik ke 3D & Web AR",
-    badge: "Pipeline 3D & WebXR",
-    duration: "150 Menit",
-    summary: "Mempelajari alur lengkap digitalisasi prototipe fisik perangkat keras menjadi aset 3D digital interaktif berstandar web (.glb dan .usdz) yang siap diproyeksikan melalui Augmented Reality tanpa instalasi aplikasi.",
-    objectives: [
-      "Memahami prinsip fotogrametri seluler dan pemodelan poligon rendah (*low-poly*) di Blender 4.x.",
-      "Mengaplikasikan teknik baking material PBR dan kompresi Draco agar ukuran berkas <= 5 MB.",
-      "Mengintegrasikan model 3D ke web viewer berbasis WebGL dan WebXR menggunakan Google Model Viewer."
-    ],
-    sections: [
-      {
-        heading: "1. Mengapa Digitalisasi 3D & Web AR Krusial bagi Technopreneur?",
-        content: `Sebelum mengeluarkan modal jutaan rupiah untuk mencetak casing industri, mencetak ribuan PCB, atau memproduksi massal, prototipe digital 3D memungkinkan pengujian ergonomi, estetika, dan tata letak tombol secara instan.
+        heading: "2. Strategi Digital Marketing dengan Bantuan Web AR",
+        content: `Penelitian Mardatillah et al. (2024) dan Putri et al. (2024) menunjukkan bahwa menampilkan produk memakai teknologi Augmented Reality membuat promosi digital lebih menarik, membantu calon pembeli membayangkan detail produk lebih dekat, dan memberi keunggulan dibanding sekadar foto 2D biasa.
 
-Lebih jauh lagi, **Web AR (Augmented Reality berbasis web)** menghilangkan friksi instalasi aplikasi APK yang memberatkan memori ponsel calon pembeli atau investor. Cukup dengan membuka tautan URL atau memindai kode QR, objek 3D langsung muncul berskala 1:1 di atas meja fisik melalui kamera ponsel.`
+Pada lini jasa dan produk kreatif seperti **WD Sky Organizer** (wedding/event), **WD Music Class**, **WD Production** (foto, video, rekaman), dan **WD Les Pendidikan**, promosi lewat media sosial dan Google Lokal dapat digabungkan dengan tautan katalog Web AR. Calon pelanggan cukup membuka link dari browser HP untuk melihat ukuran dan tampilan perangkat secara langsung sebelum memesan.`
       },
       {
-        heading: "2. Alur 4 Tahap Digitalisasi Aset Hardware",
-        content: `Pipeline standar industri yang diterapkan pada media KREAR:
-1. **Tahap 1: Pengambilan Dimensi & Fotogrametri**: Mengukur dimensi fisik perangkat asli PT WD Group menggunakan jangka sorong (caliper), mendokumentasikan sudut 360° resolusi tinggi.
-2. **Tahap 2: Pemodelan Low-Poly di Blender 4.x**: Membangun geometri yang efisien (menjaga poligon di bawah 20.000 segitiga), merapikan topologi, menandai seam untuk UV Unwrapping.
-3. **Tahap 3: Texturing PBR & Kompresi Draco**: Membakar (*bake*) tekstur Realistic PBR (Albedo, Roughness, Metallic, Normal Map) ke dalam 1 set gambar 2048x2048. Mengaktifkan Draco Mesh Compression di Blender saat ekspor ke file **.glb** untuk mereduksi ukuran berkas hingga 80% (target: < 5 MB).
-4. **Tahap 4: Konversi ke USDZ & Integrasi WebXR**: Mengonversi berkas ke format **.usdz** untuk mendukung AR Quick Look di iPhone/iPad Safari, serta menghubungkan ke komponen \`<model-viewer>\` di peramban web modern.`
+        heading: "3. Tugas Lembar Kerja LK-02",
+        content: `Petakan siapa saja mitra ekosistem proyek kelompok Anda, tentukan profil calon pembeli utamanya, susun rencana konten di media digital, lalu rancang bagaimana tautan Web AR KREAR dipakai saat menawarkan produk ke klien.`
       }
     ],
     checklist: [
-      "Memahami perbedaan format .glb (standar WebGL/Android) dan .usdz (iOS)",
-      "Mengetahui batasan ukuran berkas 3D web (< 5 MB) demi kecepatan pemuatan",
-      "Mampu mengonfigurasi atribut \`ar-modes=\"webxr scene-viewer quick-look\"\`"
+      "Mampu memetakan mentor, pemasok komponen, dan mitra industri dalam proyek kelompok",
+      "Mampu menentukan target pembeli dan media promosi digital yang tepat",
+      "Mampu menyiapkan skenario demo produk memakai Web AR pada LK-02"
     ],
     relatedProductId: "event-access"
   },
   {
-    id: 4,
-    cpmk: "CPMK 5",
-    meeting: "Pertemuan 13",
-    title: "Validasi Prototipe Produk Industri Cerdas",
-    badge: "Uji Ergonomi & Spasial AR",
-    duration: "150 Menit",
-    summary: "Mengevaluasi prototipe produk industri PT WD Group Solo menggunakan fitur inspeksi 3D dan proyeksi spasial Web AR untuk validasi ergonomi fisik, kemudahan pemeliharaan, dan fungsi bisnis komponen.",
+    id: 3,
+    cpmk: "CPMK 3 & 4",
+    meeting: "Minggu 6–7 RPS | LK-03",
+    title: "Penyusunan Proposal Bisnis Digital & Teknik Presentasi Pitch Deck",
+    badge: "Proposal & Pitch Deck",
+    duration: "2 x 150 Menit",
+    summary: "Mengubah rencana bisnis menjadi proposal yang runtut, membagi peran kolaborasi tim startup (Hacker–Hipster–Hustler), serta menyusun bahan presentasi Pitch Deck 10 slide (LK-03).",
     objectives: [
-      "Melakukan inspeksi visual 360 derajat terhadap tata letak komponen elektronika.",
-      "Memvalidasi skala spasial 1:1 pada meja fisik kelas menggunakan mode Augmented Reality.",
-      "Menganalisis keterkaitan antara anotasi teknis pada hotspot 3D dengan proposisi nilai bisnis produk."
+      "Menyusun struktur proposal bisnis digital dari analisis masalah sampai perkiraan biaya awal.",
+      "Membagi tugas kolaborasi tim secara jelas antara peran Hacker, Hipster, dan Hustler.",
+      "Merancang materi presentasi Pitch Deck singkat 10 slide selama 5 menit yang meyakinkan."
     ],
     sections: [
       {
-        heading: "1. Pengujian Spasial Skala 1:1 di Lingkungan Nyata",
-        content: `Melalui sensor kamera ponsel cerdas dan kapabilitas SLAM (*Simultaneous Localization and Mapping*) pada ARCore/ARKit, Web AR mampu menempatkan prototipe digital produk di atas meja kelas secara presisi.
+        heading: "1. Struktur Proposal Bisnis & Peran Tim Startup",
+        content: `Studi Sánchez-Vera & López-Vicent (2024) menunjukkan mahasiswa juga masih perlu latihan menyusun langkah pelaksanaan bisnis secara nyata (capaian baru 42%). Untuk itu, proposal bisnis perlu memuat masalah, uraian cara kerja alat, analisis pesaing, BMC, tim pelaksana, dan perkiraan biaya HPP.
 
-Mahasiswa S1 Teknik Komputer dapat menguji:
-- **Skala & Dimensi Nyata**: Apakah ukuran casing Smart Stage Lighting Controller terlalu memakan tempat di meja operator panggung?
-- **Jangkauan Ergonomi**: Apakah fader geser 10K dan sakelar preset mudah dijangkau oleh jemari teknisi saat kondisi minim cahaya?
-- **Keterbacaan Display**: Apakah display 7-segment Smart Futsal Timer tampak proporsional jika digantung di dinding lapangan?`
+Dalam proyek kelompok, bagi tugas tim menjadi tiga peran utama:
+- **Hacker**: Mengurus rangkaian perangkat keras, pemrograman mikrokontroler/sensor, dan sisi teknis web/sistem.
+- **Hipster**: Merancang tampilan produk, tata letak tombol agar nyaman dipakai, dan desain presentasi.
+- **Hustler**: Mengatur perhitungan biaya, strategi pemasaran, komunikasi dengan mitra industri, dan presentasi bisnis.`
       },
       {
-        heading: "2. Titik Anotasi Interaktif (Hotspots) sebagai Jembatan Hardware-Bisnis",
-        content: `Pada media KREAR, setiap prototipe dilengkapi 4 titik hotspot interaktif. Hotspot ini bukan sekadar keterangan komponen elektronika, melainkan mengaitkan fungsi teknis langsung ke nilai keuntungan bisnis:
-- **Contoh pada Smart Stage Lighting Controller**: Hotspot IC MAX485 menjelaskan spesifikasi konversi sinyal UART ke diferensial RS-485, sekaligus menerangkan nilai bisnisnya yaitu kompatibilitas global dengan rig moving head panggung dunia.`
+        heading: "2. Alur Pitch Deck 10 Slide dalam 5 Menit",
+        content: `Agar presentasi di depan dosen penguji dan mitra PT WD Group Solo tetap padat dan jelas:
+1. **Menit 1 — Masalah & Pembuka**: Tunjukkan kendala nyata yang merugikan waktu atau biaya di lapangan.
+2. **Menit 2 — Solusi & Demo 3D/AR**: Tampilkan model 3D atau proyeksi Web AR KREAR agar mitra langsung melihat wujud alatnya.
+3. **Menit 3 — Pasar & 9 Blok BMC**: Jelaskan siapa pembelinya dan kenapa mereka mau memilih solusi kita.
+4. **Menit 4 — Biaya & Harga Jual**: Paparkan modal bahan (BOM), harga jual, dan target balik modal.
+5. **Menit 5 — Tim & Kerja Sama**: Kenalkan peran tim (Hacker–Hipster–Hustler) dan rencana uji coba produk.`
       }
     ],
     checklist: [
-      "Melakukan rotasi 360 derajat dan zoom in pada komponen mikro di 3D Viewer",
-      "Mengaktifkan mode Web AR di smartphone dan meletakkan produk di meja kelas",
-      "Mengklik seluruh hotspot (1-4) dan mencatat fungsi bisnis masing-masing komponen"
+      "Tim sudah membagi peran Hacker, Hipster, dan Hustler secara tertulis",
+      "Memahami isi wajib proposal bisnis dan kerangka Pitch Deck 10 slide (LK-03)",
+      "Memahami cara membuka wawasan proses digitalisasi 3D pada menu Pipeline 3D sebagai pelengkap proposal"
+    ],
+    relatedProductId: "lighting-controller"
+  },
+  {
+    id: 4,
+    cpmk: "CPMK 6",
+    meeting: "Minggu 13 RPS | LK-04",
+    title: "Integrasi Teknologi (IoT, AI, Big Data) & Eksplorasi Prototipe 3D / Web AR",
+    badge: "IoT/AI & Lab Web AR",
+    duration: "150 Menit",
+    summary: "Menganalisis penerapan teknologi cerdas (IoT, sensor, analitik data) dalam produk bisnis serta menguji langsung ukuran asli dan titik komponen 3 prototipe PT WD Group Solo di Laboratorium 3D & AR (LK-04).",
+    objectives: [
+      "Menjelaskan peran mikrokontroler/IoT, pembacaan sensor otomatis, dan pencatatan data dalam meningkatkan nilai jual produk.",
+      "Memahami standar file web ringan (.glb kompresi Draco <= 5 MB dan .usdz) agar lancar dibuka di Wi-Fi kampus.",
+      "Melakukan pengamatan 360 derajat, inspeksi 4 hotspot komponen, dan proyeksi Web AR 1:1 terhadap 3 produk PT WD Group Solo."
+    ],
+    sections: [
+      {
+        heading: "1. Mengapa Web AR Dipakai Tanpa Instal Aplikasi?",
+        content: `Tinjauan sistematis Gonza Atarama et al. (2024) menunjukkan pemanfaatan Augmented Reality membantu pemahaman materi serta motivasi belajar mahasiswa dan menyarankan strategi pemakaian HP pribadi (BYOD), didukung temuan Putri et al. (2024) pada produk ekonomi kreatif. Selain itu, agar kuliah kewirausahaan digital tetap berjalan lancar dengan akses internet dan perangkat mahasiswa yang beragam (Fourqoniah et al., 2025), media perlu dibuat ringan dan mudah dibuka.
+
+Oleh karena itu, media KREAR dibuat berbasis Web AR tanpa instalasi aplikasi tambahan. Model 3D dioptimasi di Blender 4.x memakai kompresi Draco agar ukuran file **.glb** di bawah **5 MB** (Google Developers, 2023) untuk laptop/Android serta format **.usdz** untuk Safari iPhone.`
+      },
+      {
+        heading: "2. Praktik Eksplorasi 3 Produk PT WD Group Solo (LK-04)",
+        content: `Buka menu **Laboratorium 3D & AR** lalu amati ketiga prototipe produk pilihan PT WD Group Solo:
+1. **Smart Stage Lighting Controller** (WD Production, WD Workshop & WD Event Organizer)
+2. **IoT Smart Event Access Controller** (WD Event Organizer, WD Sky Organizer & WD IT)
+3. **Digital Audio Level & Acoustic Monitor** (WD Entertainment, WD Music Class & WD Production [Record Music])
+
+Putar objek 360°, klik keempat titik penjelas komponen (hotspot), lalu coba tekan **"PROYEKSI MEJA (WEB AR)"** di HP untuk melihat ukuran aslinya di atas meja kelas. Catat temuan dan ide fitur IoT/AI/Data baru pada **LK-04**.`
+      }
+    ],
+    checklist: [
+      "Mencoba putar 360° dan mengeklik seluruh 4 titik hotspot pada 3 produk PT WD Group Solo",
+      "Mencoba proyeksi Web AR skala 1:1 di meja menggunakan HP (atau Mode 3D sentuh)",
+      "Mengisi hasil evaluasi ukuran dan ide pengembangan IoT/AI/Data pada LK-04"
     ],
     relatedProductId: "audio-monitor"
   },
   {
     id: 5,
-    cpmk: "CPMK 6",
-    meeting: "Pertemuan 14",
-    title: "Evaluasi Kelayakan Bisnis & Pitching Produk Inovasi",
-    badge: "Validasi Pasar & Presentasi",
-    duration: "150 Menit",
-    summary: "Menghitung kelayakan finansial (COGS, Margin, BEP), memvalidasi Product-Market Fit, dan menguasai teknik presentasi pitching memikat di hadapan investor dan mitra DUDI.",
+    cpmk: "CPMK 3–6",
+    meeting: "Minggu 14–15 RPS | Finalisasi",
+    title: "Finalisasi Proyek, Hitungan Kelayakan Usaha, Kuis, & Evaluasi Diri",
+    badge: "Finansial & Evaluasi Akhir",
+    duration: "2 x 150 Menit",
+    summary: "Memeriksa kelengkapan akhir proyek bisnis, menghitung modal bahan (HPP), harga jual, serta titik balik modal (BEP), lalu menyelesaikan Kuis 15 Soal dan Evaluasi Diri 5 Dimensi Radar.",
     objectives: [
-      "Menghitung Break-Even Point (BEP) dan margin keuntungan dari produk prototipe.",
-      "Mengukur indikator Product-Market Fit melalui validasi penerimaan pengguna industri.",
-      "Menyusun slide dan narasi pitching 5 menit yang berdaya pikat tinggi (*Elevator Pitch*)."
+      "Menghitung modal komponen (COGS/HPP), menentukan harga jual berbasis manfaat (Value-Based Pricing), dan memperkirakan BEP.",
+      "Memahami kriteria Product-Market Fit sebelum presentasi akhir.",
+      "Mengerjakan 15 soal kuis formatif dan mengisi angket Evaluasi Diri 5 dimensi kompetensi di website."
     ],
     sections: [
       {
-        heading: "1. Kalkulasi Tekno-Ekonomis Sederhana",
-        content: `Sebuah produk rekayasa komputer cerdas harus memiliki hitungan ekonomi yang masuk akal:
-- **Cost of Goods Sold (COGS / HPP)**: Total biaya komponen hardware (mikrokontroler, modul, casing, kabel, soket) ditambah biaya perakitan dan tenaga kerja.
-- **Selling Price (Harga Jual)**: Dihitung berdasarkan nilai tambah penghematan yang dirasakan konsumen (*value-based pricing*), bukan sekadar *cost-plus*.
-- **Break-Even Point (BEP)**: Titik impas di mana total pendapatan menutup seluruh biaya investasi awal R&D.`
+        heading: "1. Hitungan Modal, Harga Jual, dan Balik Modal (BEP)",
+        content: `Menjelang presentasi proyek akhir, setiap kelompok memastikan perhitungan bisnisnya masuk akal:
+- **Modal Produksi (COGS / HPP)**: Menjumlahkan harga komponen elektronik (Bill of Materials), pembuatan casing di WD Workshop, kabel/konektor, dan biaya perakitan.
+- **Harga Jual (Value-Based Pricing)**: Menentukan harga bukan sekadar menutup biaya bahan, melainkan sesuai penghematan nyata yang dirasakan pembeli (misalnya jauh lebih murah daripada produk impor).
+- **Titik Balik Modal (BEP) & Product-Market Fit**: Menghitung berapa unit yang harus terjual untuk balik modal dan memastikan calon pembeli benar-benar mau membayar solusi tersebut.`
       },
       {
-        heading: "2. Struktur Pitching 5 Menit di Depan Mitra DUDI & Investor",
-        content: `Saat mendemonstrasikan prototipe di hadapan Dosen Pengampu Wildan Deni Fahrezi, S.Pd., M.Pd. dan manajemen PT WD Group Solo, mahasiswa harus menyajikan:
-1. **Hook & Problem (Menit 1)**: Fakta kebocoran biaya atau mahalnya alat impor di industri lokal saat ini.
-2. **Solution & AR Demo (Menit 2)**: Menunjukkan prototipe 3D/AR KREAR yang telah dirancang berskala 1:1.
-3. **Business Model & Market Size (Menit 3)**: Penjelasan 9 blok BMC, segmen target, dan proyeksi omzet.
-4. **Traction & Validation (Menit 4)**: Hasil uji coba fungsi perangkat keras dan testimoni awal operator lapangan.
-5. **The Ask & Vision (Menit 5)**: Rencana modal ekspansi dan kerja sama kemitraan produksi.`
+        heading: "2. Evaluasi Pemahaman & Profil Kompetensi (5 Dimensi Radar)",
+        content: `Setelah semua modul dan lembar kerja selesai:
+1. Isi draf 9 blok kanvas, muat contoh studi kasus, lalu cetak atau simpan PDF ringkasan **BMC Workspace** untuk dilampirkan di laporan akhir kelompok.
+2. Kerjakan **15 soal Kuis Formatif** untuk mengecek pemahaman dari Modul 1 sampai Modul 5.
+3. Isi **Evaluasi Diri 5 Dimensi** (adaptasi Mashudi et al., 2025) di menu Evaluasi Radar untuk melihat grafik kekuatan dan aspek yang masih perlu ditingkatkan.`
       }
     ],
     checklist: [
-      "Mengetahui kalkulasi HPP dan estimasi harga jual 4 produk PT WD Group",
-      "Memahami kriteria Product-Market Fit (konsumen bersedia membayar solusi)",
-      "Siap melakukan pitching produk dengan bantuan media visual 3D & Web AR KREAR"
+      "Sudah menghitung HPP, harga jual, dan target BEP proyek kelompok",
+      "Sudah mengerjakan 15 soal Kuis Formatif dengan hasil minimal 70%",
+      "Sudah mengisi 15 butir Evaluasi Diri dan melihat grafik Radar 5 Dimensi"
     ],
     relatedProductId: "lighting-controller"
   }
 ];
-

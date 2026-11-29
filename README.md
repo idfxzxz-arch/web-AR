@@ -16,18 +16,17 @@
    - Proyeksi spasial 1:1 di meja fisik kelas menggunakan WebXR / Scene Viewer (Android) dan AR Quick Look USDZ (iOS Safari) tanpa instalasi APK.
    - Modal QR Code otomatis untuk pengguna laptop/desktop agar dapat memindai dan membuka prototipe di ponsel cerdas secara instan.
 
-2. **4 Prototipe Produk Riil PT WD Group Solo**:
-   - `WD-LC-01`: Smart Stage Lighting Controller (WD Production & Event Organizer)
-   - `WD-FT-02`: Smart Futsal Court Timer & Controller (WD Futsal & WD IT)
-   - `WD-EA-03`: IoT Smart Event Access Controller (WD Event Organizer & WD IT)
-   - `WD-AM-04`: Digital Audio Level & Acoustic Monitor (WD Music Entertainment & Record)
+2. **3 Prototipe Produk Studi Kasus PT WD Group Solo (6 Unit Usaha Aktif)**:
+   - `WD-LC-01`: Smart Stage Lighting Controller (WD Production, WD Workshop & WD Event Organizer)
+   - `WD-EA-02`: IoT Smart Event Access Controller (WD Event Organizer, WD Sky Organizer & WD IT)
+   - `WD-AM-03`: Digital Audio Level & Acoustic Monitor (WD Entertainment, WD Music Class & WD Production [Record Music])
 
-3. **5 Modul Pembelajaran Terintegrasi RPS UMUKA**:
-   - Modul 1 (CPMK 2 / Pertemuan 4): Peluang Usaha Berbasis Teknologi & Industri Kreatif
-   - Modul 2 (CPMK 3 / Pertemuan 5–6): Perumusan Ide Inovasi & Business Model Canvas (BMC)
-   - Modul 3 (CPMK 4 / Pertemuan 7): Alur Kerja Digitalisasi Aset Fisik ke 3D & Web AR
-   - Modul 4 (CPMK 5 / Pertemuan 13): Validasi Prototipe Produk Industri Cerdas
-   - Modul 5 (CPMK 6 / Pertemuan 14): Evaluasi Kelayakan Bisnis & Pitching Produk Inovasi
+3. **5 Modul Pembelajaran & LK-01 s.d. LK-04 Sesuai RPS Resmi UMUKA (Technopreneur / FSTTK / Semester V)**:
+   - Modul 1 (CPMK 2 / Minggu 2–3 RPS): Identifikasi Peluang Bisnis Digital & Business Model Canvas (BMC) + LK-01
+   - Modul 2 (CPMK 2 & 5 / Minggu 4–5 RPS): Ekosistem Startup Digital & Strategi Digital Marketing Berbasis AR + LK-02
+   - Modul 3 (CPMK 3 & 4 / Minggu 6–7 RPS): Penyusunan Proposal Bisnis Digital & Teknik Presentasi Pitch Deck + LK-03
+   - Modul 4 (CPMK 6 / Minggu 13 RPS): Integrasi Teknologi (IoT, AI, Big Data) & Eksplorasi Prototipe 3D/Web AR + LK-04
+   - Modul 5 (CPMK 3–6 / Minggu 14–15 RPS): Finalisasi Proyek, Hitungan Kelayakan Usaha, Kuis 15 Soal, & Evaluasi Diri
 
 4. **Interactive BMC Workspace**:
    - Kanvas 9 blok Osterwalder dengan auto-save ke `localStorage` (`krear_bmc_data`).

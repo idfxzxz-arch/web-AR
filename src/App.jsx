@@ -12,6 +12,7 @@ import QuizPage from './pages/QuizPage';
 import AssessmentPage from './pages/AssessmentPage';
 
 import { getItem, setItem, STORAGE_KEYS } from './utils/storage';
+import { productsData } from './data/productsData';
 
 export default function App() {
   const [activePage, setActivePage] = useState(() => {
@@ -25,12 +26,14 @@ export default function App() {
   });
 
   const [selectedProductId, setSelectedProductId] = useState(() => {
+    const validIds = new Set(productsData.map((p) => p.id));
     if (typeof window !== 'undefined') {
       const params = new URLSearchParams(window.location.search);
       const prodParam = params.get('product');
-      if (prodParam) return prodParam;
+      if (prodParam && validIds.has(prodParam)) return prodParam;
     }
-    return getItem(STORAGE_KEYS.ACTIVE_PRODUCT, 'lighting-controller');
+    const stored = getItem(STORAGE_KEYS.ACTIVE_PRODUCT, 'lighting-controller');
+    return validIds.has(stored) ? stored : 'lighting-controller';
   });
 
   // Keep active product persisted

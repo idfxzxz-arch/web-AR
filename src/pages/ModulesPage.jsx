@@ -31,13 +31,13 @@ export default function ModulesPage({ setActivePage, setSelectedProductId }) {
         <div className="max-w-3xl space-y-1.5">
           <div className="flex items-center gap-2 text-cyan-400 text-xs font-mono font-bold uppercase tracking-wider">
             <BookOpen className="w-4 h-4" />
-            <span>SILABUS RPS // TECHNOPRENEURSHIP UMUKA</span>
+            <span>SILABUS RPS // TECHNOPRENEUR (FSTTK) SEMESTER V — UMUKA</span>
           </div>
           <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-            5 Modul Pembelajaran Berbasis Kasus Industri
+            5 Modul Pembelajaran & Lembar Kerja (LK-01 s.d. LK-04)
           </h1>
           <p className="text-xs text-zinc-400 leading-relaxed">
-            Kurikulum terstruktur untuk 15 mahasiswa S1 Teknik Komputer Universitas Muhammadiyah Karanganyar bersama DUDI PT WD Group Solo.
+            Materi terapan sesuai RPS resmi untuk 15 mahasiswa Semester V Prodi S1 Teknik Komputer UMUKA bersama 6 unit usaha PT WD Group Solo.
           </p>
         </div>
       </div>

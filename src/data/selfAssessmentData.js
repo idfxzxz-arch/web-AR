@@ -67,7 +67,7 @@ export const dimensionsData = [
     id: "D3",
     name: "Technological Innovation",
     shortName: "Inovasi Teknologi",
-    description: "Kecakapan memanfaatkan peranti lunak 3D/Web AR, merekayasa mikrokontroler/sensor, dan mengadaptasi teknologi komputasi mutakhir.",
+    description: "Kecakapan memanfaatkan perangkat lunak 3D/Web AR, merancang mikrokontroler/sensor, dan mengadaptasi teknologi komputer terbaru.",
     color: "#06b6d4",
     bgColor: "bg-cyan-500",
     lightBg: "bg-cyan-50",
@@ -76,17 +76,17 @@ export const dimensionsData = [
       {
         id: 7,
         code: "D3-1",
-        statement: "Saya mampu memanfaatkan peranti lunak pemodelan 3D dan Web AR untuk memvisualisasikan ide prototipe."
+        statement: "Saya mampu memanfaatkan perangkat lunak pemodelan 3D dan Web AR untuk memvisualisasikan ide prototipe."
       },
       {
         id: 8,
         code: "D3-2",
-        statement: "Saya mampu merekayasa fungsi fitur teknologi produk agar menjawab kendala operasional dunia industri."
+        statement: "Saya mampu merancang fungsi fitur teknologi produk agar menjawab kendala operasional di industri."
       },
       {
         id: 9,
         code: "D3-3",
-        statement: "Saya mampu mengadaptasi perkembangan peranti keras dan lunak terkini ke dalam produk yang saya rancang."
+        statement: "Saya mampu mengadaptasi perkembangan perangkat keras dan perangkat lunak terkini ke dalam produk yang saya rancang."
       }
     ],
     recommendations: {

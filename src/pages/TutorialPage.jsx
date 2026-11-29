@@ -23,7 +23,7 @@ export default function TutorialPage({ setActivePage }) {
       content: `Langkah awal digitalisasi prototipe perangkat keras adalah mengumpulkan data metrik akurat dari benda fisik asli di workshop PT WD Group Solo:
 - **Pengukuran Presisi**: Menggunakan jangka sorong digital (*vernier caliper*) untuk mengukur dimensi enclosure, jarak antar tombol fader, ukuran display OLED/7-segment, dan lubang konektor XLR/jack audio.
 - **Sesi Pemotretan 360°**: Mengambil 80–120 foto dengan pencahayaan merata (*diffused lighting*) dari sudut atas, tengah, dan bawah objek berlatar polos.
-- **Ekstraksi Point Cloud**: Menggunakan peranti lunak fotogrametri (seperti Meshroom atau Polycam) untuk menghasilkan jaring poligon mentah (raw mesh).`
+- **Ekstraksi Point Cloud**: Menggunakan perangkat lunak fotogrametri (seperti Meshroom atau Polycam) untuk menghasilkan jaring poligon mentah (raw mesh).`
     },
     {
       step: 2,
@@ -40,10 +40,10 @@ export default function TutorialPage({ setActivePage }) {
       title: "Baking Tekstur PBR & Kompresi Draco",
       subtitle: "Optimasi Berkas Berstandar Web (< 5 MB)",
       icon: Cpu,
-      content: `Untuk menghadirkan pencahayaan fotorealistik tanpa membebani peramban:
+      content: `Untuk menghadirkan pencahayaan realistis tanpa membebani browser:
 - **PBR Baking**: Membakar (*bake*) peta Normal, Roughness, Metallic, dan Ambient Occlusion dari model *high-poly* ke model *low-poly* ke dalam resolusi 2048x2048 piksel.
 - **Ekspor Format .glTF / .glb**: Format berkas biner standar terbuka WebGL yang menyatukan geometri, material, dan tekstur ke dalam satu file mandiri.
-- **Kompresi Draco Mesh**: Aktifkan fitur *Draco Compression* di panel ekspor Blender (Quantization Bits: Position 14, Normal 10, TexCoord 12) untuk mereduksi ukuran berkas dari 25 MB menjadi di bawah 4.5 MB.`
+- **Kompresi Draco Mesh**: Aktifkan fitur *Draco Compression* di panel ekspor Blender (Quantization Bits: Position 14, Normal 10, TexCoord 12) untuk mengecilkan ukuran berkas dari 25 MB menjadi di bawah 4.5 MB.`
     },
     {
       step: 4,
@@ -51,7 +51,7 @@ export default function TutorialPage({ setActivePage }) {
       subtitle: "WebXR, Android Scene Viewer, & iOS Safari Quick Look",
       icon: Code,
       content: `Agar prototipe dapat diproyeksikan langsung di atas meja kelas tanpa menginstal file APK:
-- **Konversi ke USDZ**: Gunakan alat Apple \`usdzconvert\` atau pustaka peramban untuk menghasilkan format .usdz yang terbaca langsung oleh AR Quick Look di Safari iOS.
+- **Konversi ke USDZ**: Gunakan alat Apple \`usdzconvert\` atau pustaka web untuk menghasilkan format .usdz yang terbaca langsung oleh AR Quick Look di Safari iOS.
 - **Implementasi Google Model Viewer**: Pasang tag kustom \`<model-viewer>\` dengan atribut \`ar-modes="webxr scene-viewer quick-look"\`.
 - **Penempatan Hotspot Spasial**: Tambahkan atribut \`slot="hotspot-X"\` lengkap dengan \`data-position\` dan \`data-normal\` koordinat 3D di atas tombol fader, display, dan mikrokontroler.`
     }

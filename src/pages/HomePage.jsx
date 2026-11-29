@@ -185,10 +185,10 @@ export default function HomePage({ setActivePage, setSelectedProductId }) {
                   </div>
                 </div>
 
-                {/* 4 Mini Product Switchers */}
+                {/* 3 Mini Product Switchers */}
                 <div className="pt-2">
-                  <span className="text-[10px] font-mono text-zinc-500 block mb-2">PILIH PRODUK DUDI:</span>
-                  <div className="grid grid-cols-4 gap-1.5">
+                  <span className="text-[10px] font-mono text-zinc-500 block mb-2">PILIH PRODUK PT WD GROUP:</span>
+                  <div className="grid grid-cols-3 gap-1.5">
                     {productsData.map((p) => (
                       <button
                         key={p.id}
@@ -227,10 +227,10 @@ export default function HomePage({ setActivePage, setSelectedProductId }) {
               <span>REGISTRY PRODUK INDUSTRI KREATIF</span>
             </div>
             <h2 className="text-2xl font-black text-zinc-950 tracking-tight">
-              4 Prototipe Rekayasa Komputer PT WD Group Solo
+              3 Prototipe Produk Studi Kasus PT WD Group Solo
             </h2>
             <p className="text-xs text-zinc-600 mt-0.5">
-              Setiap produk dikembangkan berdasarkan permasalahan operasional nyata mitra DUDI.
+              Diangkat dari 6 unit aktif PT WD Group Solo untuk bahan belajar dan validasi prototipe S1 Teknik Komputer Semester V.
             </p>
           </div>
           <button
@@ -242,8 +242,8 @@ export default function HomePage({ setActivePage, setSelectedProductId }) {
           </button>
         </div>
 
-        {/* 4 Cards Grid - High Contrast Technical Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+        {/* 3 Cards Grid */}
+        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
           {productsData.map((prod) => (
             <div
               key={prod.id}
@@ -295,10 +295,10 @@ export default function HomePage({ setActivePage, setSelectedProductId }) {
               STRUKTUR KURIKULUM & EVALUASI
             </span>
             <h2 className="text-xl sm:text-2xl font-black text-zinc-950 tracking-tight mt-1">
-              Pemetaan RPS 5 Capaian Pembelajaran (CPMK)
+              Pemetaan 5 Modul RPS Technopreneur (CPMK 2–6)
             </h2>
             <p className="text-xs text-zinc-600 mt-1 leading-relaxed">
-              Disusun untuk perkuliahan Technopreneurship S1 Teknik Komputer UMUKA di bawah bimbingan Dosen Pengampu Wildan Deni Fahrezi, S.Pd., M.Pd.
+              Disusun mengikuti RPS resmi Mata Kuliah Technopreneur (FSTTK, 3 SKS, Semester V) S1 Teknik Komputer UMUKA bersama Dosen Pengampu Wildan Deni Fahrezi, S.Pd., M.Pd.
             </p>
           </div>
 

@@ -79,7 +79,7 @@ export default function ArGalleryPage({ activeProductId, setActiveProductId, set
           <span className="font-bold text-zinc-700 uppercase tracking-wider">
             PILIH PERANGKAT INDUSTRI:
           </span>
-          <span className="text-zinc-500">4 Produk PT WD Group Solo</span>
+          <span className="text-zinc-500">3 Produk Studi Kasus PT WD Group Solo</span>
         </div>
 
         <div className="flex items-center gap-2 overflow-x-auto pb-1.5 pt-0.5 scrollbar-none -mx-1 px-1">
@@ -294,7 +294,7 @@ export default function ArGalleryPage({ activeProductId, setActiveProductId, set
       <div className="bg-zinc-50 rounded-xl sm:rounded-2xl p-3.5 sm:p-5 border border-zinc-200 space-y-2.5 font-mono text-xs">
         <div className="flex items-center gap-2 text-zinc-800 font-bold uppercase tracking-wider text-[10px] sm:text-xs">
           <Compass className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-          <span>LEMBAR KERJA PRAKTIK MAHASISWA S1 TEKNIK KOMPUTER UMUKA:</span>
+          <span>LEMBAR KERJA PRAKTIK (LK-04) MAHASISWA S1 TEKNIK KOMPUTER UMUKA:</span>
         </div>
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2 sm:gap-3 text-zinc-600 font-sans">
           <div className="bg-white p-2.5 sm:p-3 rounded-xl border border-zinc-200 space-y-0.5">

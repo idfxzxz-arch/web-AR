@@ -130,48 +130,7 @@ export_arkit_usdz('public/models/lighting-controller.usdz')
 
 
 # ==============================================================================
-# 2. SMART FUTSAL COURT TIMER & CONTROLLER (60cm x 25cm x 10cm)
-# ==============================================================================
-clean_scene()
-tex_futsal = os.path.abspath('public/models/textures/futsal_panel.png')
-mat_futsal_frame = create_pbr_material('FutsalFrame', (0.06, 0.07, 0.09, 1.0), metallic=0.7, roughness=0.3)
-mat_futsal_panel = create_pbr_material('FutsalPanel', (0.1, 0.1, 0.1, 1.0), metallic=0.1, roughness=0.2, image_path=tex_futsal, emissive_image=True)
-mat_siren = create_pbr_material('PiezoSiren', (0.15, 0.16, 0.18, 1.0), metallic=0.8, roughness=0.2)
-mat_bracket = create_pbr_material('WallBracket', (0.1, 0.12, 0.15, 1.0), metallic=0.9, roughness=0.2)
-
-# Main enclosure: 60cm X, 10cm Y, 25cm Z (Height: 0.25m, Width: 0.60m, Depth: 0.10m)
-bpy.ops.mesh.primitive_cube_add(size=1.0, location=(0, 0, 0.125))
-futsal_box = bpy.context.active_object
-futsal_box.scale = (0.60, 0.10, 0.25)
-bpy.ops.object.transform_apply(scale=True)
-futsal_box.data.materials.append(mat_futsal_frame)
-
-# Front Display Panel (Y = -0.0505 face)
-bpy.ops.mesh.primitive_plane_add(size=1.0, location=(0, -0.0505, 0.125), rotation=(math.radians(90), 0, 0))
-futsal_panel = bpy.context.active_object
-futsal_panel.scale = (0.59, 0.24, 1.0)
-bpy.ops.object.transform_apply(scale=True)
-futsal_panel.data.materials.append(mat_futsal_panel)
-
-# Industrial Buzzer Siren Cylinder on top-right
-bpy.ops.mesh.primitive_cylinder_add(radius=0.035, depth=0.03, location=(0.22, 0, 0.265))
-siren = bpy.context.active_object
-siren.data.materials.append(mat_siren)
-
-# Wall Mount Brackets on left and right
-for bx in [-0.295, 0.295]:
-    bpy.ops.mesh.primitive_cube_add(size=1.0, location=(bx, 0, 0.125))
-    bracket = bpy.context.active_object
-    bracket.scale = (0.015, 0.04, 0.18)
-    bpy.ops.object.transform_apply(scale=True)
-    bracket.data.materials.append(mat_bracket)
-
-export_glb('public/models/futsal-timer.glb')
-export_arkit_usdz('public/models/futsal-timer.usdz')
-
-
-# ==============================================================================
-# 3. IOT SMART EVENT ACCESS CONTROLLER (30cm x 25cm x 110cm)
+# 2. IOT SMART EVENT ACCESS CONTROLLER (30cm x 25cm x 110cm)
 # ==============================================================================
 clean_scene()
 tex_event = os.path.abspath('public/models/textures/event_access_panel.png')
@@ -260,4 +219,4 @@ pot_screw.data.materials.append(mat_trim_brass)
 export_glb('public/models/audio-monitor.glb')
 export_arkit_usdz('public/models/audio-monitor.usdz')
 
-print(">>> ALL 4 GLB & USDZ MODELS GENERATED WITH ZERO LOSS & 100% APPLE ARKIT COMPLIANCE! <<<")
+print(">>> ALL 3 GLB & USDZ MODELS GENERATED WITH ZERO LOSS & 100% APPLE ARKIT COMPLIANCE! <<<")

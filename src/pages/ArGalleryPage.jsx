@@ -73,40 +73,24 @@ export default function ArGalleryPage({ activeProductId, setActiveProductId, set
         </div>
       </div>
 
-      {/* Horizontal Scrollable Product Selector Chips (Clean, Mobile-Friendly, Zero Text-Wrap) */}
-      <div className="space-y-1.5">
-        <div className="flex justify-between items-center px-1 text-[10px] sm:text-[11px] font-mono text-zinc-500">
-          <span className="font-bold text-zinc-700 uppercase tracking-wider">
-            PILIH PERANGKAT INDUSTRI:
+      {/* Single Product Identity Bar */}
+      <div className="bg-white rounded-xl p-3 sm:p-4 border border-zinc-200 shadow-sm flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+        <div className="flex items-center gap-2.5">
+          <span className="px-2 py-0.5 rounded text-xs font-mono font-bold bg-zinc-950 text-cyan-300">
+            {selectedProduct.code}
           </span>
-          <span className="text-zinc-500">3 Produk Studi Kasus PT WD Group Solo</span>
+          <div>
+            <h2 className="text-xs sm:text-sm font-bold text-zinc-950">
+              {selectedProduct.name}
+            </h2>
+            <p className="text-[10px] sm:text-[11px] font-mono text-zinc-500">
+              Studi Kasus PT WD Group Solo ({selectedProduct.division})
+            </p>
+          </div>
         </div>
-
-        <div className="flex items-center gap-2 overflow-x-auto pb-1.5 pt-0.5 scrollbar-none -mx-1 px-1">
-          {productsData.map((prod) => {
-            const isSelected = selectedProduct.id === prod.id;
-            return (
-              <button
-                key={prod.id}
-                onClick={() => handleSelectProduct(prod)}
-                className={`px-3 py-2 rounded-xl text-left transition-all duration-150 flex items-center gap-2 whitespace-nowrap shrink-0 border font-mono ${
-                  isSelected
-                    ? 'bg-zinc-950 text-white border-zinc-950 shadow-md ring-2 ring-blue-600'
-                    : 'bg-white text-zinc-700 border-zinc-200 hover:border-zinc-300 hover:bg-zinc-50'
-                }`}
-              >
-                <span className={`px-1.5 py-0.5 rounded text-[10px] font-bold ${
-                  isSelected ? 'bg-zinc-800 text-cyan-300' : 'bg-zinc-100 text-zinc-800 border border-zinc-200'
-                }`}>
-                  {prod.code}
-                </span>
-                <span className="text-xs font-bold font-sans">
-                  {prod.name}
-                </span>
-              </button>
-            );
-          })}
-        </div>
+        <span className="text-[10px] sm:text-[11px] font-mono font-bold text-blue-700 bg-blue-50 border border-blue-200 px-2.5 py-1 rounded-md self-start sm:self-auto">
+          {selectedProduct.category}
+        </span>
       </div>
 
       {/* 3D Calibration Viewport */}
@@ -127,15 +111,15 @@ export default function ArGalleryPage({ activeProductId, setActiveProductId, set
         />
       </div>
 
-      {/* Hotspots Bench Strip (4 Hotspots Direct Access) */}
+      {/* Component Bench Strip (Direct Access) */}
       <div className="bg-white rounded-xl p-3 sm:p-4 border border-zinc-200 space-y-2 sm:space-y-3 shadow-sm">
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-0.5 text-xs font-mono">
           <span className="font-bold text-zinc-800 uppercase tracking-wider flex items-center gap-1.5 text-[10px] sm:text-xs">
             <Sliders className="w-3.5 h-3.5 text-blue-600 shrink-0" />
-            <span>TITIK ANOTASI HARDWARE & BISNIS (4 TITIK):</span>
+            <span>TITIK KOMPONEN TEKNIS & BISNIS:</span>
           </span>
           <span className="text-zinc-500 text-[10px] sm:text-[11px]">
-            Sentuh titik untuk lembar analisis
+            Sentuh komponen untuk lembar analisis
           </span>
         </div>
 
@@ -172,7 +156,7 @@ export default function ArGalleryPage({ activeProductId, setActiveProductId, set
               : 'text-zinc-600 hover:text-zinc-950'
           }`}
         >
-          Spesifikasi Hardware
+          Spesifikasi Produk
         </button>
         <button
           onClick={() => setMobileTab('business')}
@@ -195,10 +179,10 @@ export default function ArGalleryPage({ activeProductId, setActiveProductId, set
           <div className="space-y-0.5">
             <div className="flex items-center gap-1.5 text-[10px] sm:text-xs font-mono font-bold text-blue-700 uppercase tracking-wider">
               <Cpu className="w-3.5 h-3.5" />
-              <span>BILL OF MATERIALS & ARSITEKTUR PERANGKAT KERAS</span>
+              <span>ARSITEKTUR SISTEM & FITUR PRODUK</span>
             </div>
             <h3 className="text-base sm:text-lg font-bold text-zinc-950">
-              Spesifikasi Rekayasa Elektronika
+              Spesifikasi Teknis & Fitur Digital
             </h3>
             <p className="text-[11px] sm:text-xs font-mono text-zinc-500">
               Kategori: {selectedProduct.category}
@@ -299,7 +283,7 @@ export default function ArGalleryPage({ activeProductId, setActiveProductId, set
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2 sm:gap-3 text-zinc-600 font-sans">
           <div className="bg-white p-2.5 sm:p-3 rounded-xl border border-zinc-200 space-y-0.5">
             <strong className="text-zinc-900 font-mono text-xs block">01. Observasi Geometri 3D</strong>
-            <p className="text-[11px] leading-relaxed">Rotasi orbit 360°, periksa posisi fader, soket XLR, dan display pada viewport.</p>
+            <p className="text-[11px] leading-relaxed">Rotasi orbit 360°, periksa bentuk kemasan, penempatan QR/NFC, dan elemen 3D pada viewport.</p>
           </div>
           <div className="bg-white p-2.5 sm:p-3 rounded-xl border border-zinc-200 space-y-0.5">
             <strong className="text-zinc-900 font-mono text-xs block">02. Uji Ergonomi Web AR</strong>

@@ -20,20 +20,20 @@ export default function TutorialPage({ setActivePage }) {
       title: "Studi Kasus & Fotogrametri",
       subtitle: "Pengukuran Fisik & Dokumentasi 360°",
       icon: Camera,
-      content: `Langkah awal digitalisasi prototipe perangkat keras adalah mengumpulkan data metrik akurat dari benda fisik asli di workshop PT WD Group Solo:
-- **Pengukuran Presisi**: Menggunakan jangka sorong digital (*vernier caliper*) untuk mengukur dimensi enclosure, jarak antar tombol fader, ukuran display OLED/7-segment, dan lubang konektor XLR/jack audio.
-- **Sesi Pemotretan 360°**: Mengambil 80–120 foto dengan pencahayaan merata (*diffused lighting*) dari sudut atas, tengah, dan bawah objek berlatar polos.
-- **Ekstraksi Point Cloud**: Menggunakan perangkat lunak fotogrametri (seperti Meshroom atau Polycam) untuk menghasilkan jaring poligon mentah (raw mesh).`
+      content: `Langkah awal digitalisasi produk undangan digital phygital adalah menyiapkan acuan ukuran fisik dan konsep visual 3D di workshop PT WD Group Solo:
+- **Pengukuran Proporsi Nyata**: Menentukan ukuran standar kartu undangan A5 (15 × 21 cm) dan tinggi miniatur *pop-up* venue 3D (12 cm) agar saat diproyeksikan skala 1:1 di meja tampak proporsional.
+- **Referensi Visual & Tekstur**: Mengumpulkan palet warna, ornamen tipografi undangan, ikon NFC, serta kode QR yang tajam untuk ditempel sebagai tekstur permukaan kartu.
+- **Sketsa Struktur Pop-Up 3D**: Merancang tata letak objek arsitektur/pelaminan panggung mini 3D yang muncul di atas kartu.`
     },
     {
       step: 2,
       title: "Pemodelan Low-Poly di Blender 4.x",
       subtitle: "Retopologi, Beveling, & UV Mapping",
       icon: Layers,
-      content: `Model mentah fotogrametri biasanya memiliki jutaan poligon yang sangat berat untuk dijalankan di web. Diperlukan proses retopologi di Blender 4.x:
+      content: `Model 3D mentah yang terlalu padat membuat halaman web lambat dimuat. Diperlukan pemodelan efisien (*low-poly*) di Blender 4.x:
 - **Target Poligon Rendah**: Pertahankan jumlah poligon di bawah 20.000 segitiga (*triangles*) agar dapat dirender pada 60 FPS di ponsel Android kelas menengah.
-- **Modular Hard-Surface**: Pisahkan objek bergerak seperti fader geser, kenop putar, dan soket konektor menjadi komponen mesh terpisah.
-- **UV Unwrapping Efisien**: Menandai *Seam* dan melakukan unwrap dengan memaksimalkan penggunaan area peta tekstur (0–1 UV space) tanpa peregangan berlebih.`
+- **Komponen Modular**: Pisahkan bagian utama seperti dasar kartu undangan, struktur *pop-up* pelaminan 3D, pemicu NFC, tombol RSVP, dan pin navigasi peta agar mudah diatur materialnya.
+- **UV Unwrapping Efisien**: Menandai *Seam* dan melakukan unwrap dengan memaksimalkan penggunaan area peta tekstur (0–1 UV space) sehingga tulisan undangan dan kode QR terbaca tajam.`
     },
     {
       step: 3,
@@ -53,7 +53,7 @@ export default function TutorialPage({ setActivePage }) {
       content: `Agar prototipe dapat diproyeksikan langsung di atas meja kelas tanpa menginstal file APK:
 - **Konversi ke USDZ**: Gunakan alat Apple \`usdzconvert\` atau pustaka web untuk menghasilkan format .usdz yang terbaca langsung oleh AR Quick Look di Safari iOS.
 - **Implementasi Google Model Viewer**: Pasang tag kustom \`<model-viewer>\` dengan atribut \`ar-modes="webxr scene-viewer quick-look"\`.
-- **Penempatan Hotspot Spasial**: Tambahkan atribut \`slot="hotspot-X"\` lengkap dengan \`data-position\` dan \`data-normal\` koordinat 3D di atas tombol fader, display, dan mikrokontroler.`
+- **Penempatan Titik Komponen Spasial**: Tambahkan atribut \`slot="hotspot-X"\` lengkap dengan \`data-position\` dan \`data-normal\` koordinat 3D di atas titik QR/NFC, miniatur *pop-up*, panel RSVP, dan fitur bisnis lainnya.`
     }
   ];
 
@@ -70,7 +70,7 @@ export default function TutorialPage({ setActivePage }) {
             Pipeline Digitalisasi 3D & Deployment Web AR
           </h1>
           <p className="text-xs text-zinc-400 leading-relaxed">
-            Panduan teknis langkah demi langkah mengubah perangkat keras elektronika riil PT WD Group Solo menjadi aset 3D WebXR berstandar industri dengan ukuran berkas di bawah 5 MB.
+            Panduan teknis langkah demi langkah mengubah konsep produk undangan digital phygital PT WD Group Solo menjadi aset 3D WebXR berstandar web dengan ukuran berkas di bawah 5 MB.
           </p>
         </div>
       </div>
@@ -145,7 +145,7 @@ export default function TutorialPage({ setActivePage }) {
                 </div>
                 <pre className="text-zinc-300 overflow-x-auto p-1 leading-relaxed">
 {`bpy.ops.export_scene.gltf(
-    filepath="lighting-controller.glb",
+    filepath="ar-popup-card.glb",
     export_format='GLB',
     export_draco_mesh_compression_enable=True,
     export_draco_mesh_compression_level=7,
@@ -165,14 +165,14 @@ export default function TutorialPage({ setActivePage }) {
                 </div>
                 <pre className="text-zinc-300 overflow-x-auto p-1 leading-relaxed">
 {`<model-viewer
-  src="/models/lighting-controller.glb"
-  ios-src="/models/lighting-controller.usdz"
+  src="/models/ar-popup-card.glb"
+  ios-src="/models/ar-popup-card.usdz"
   ar
   ar-modes="webxr scene-viewer quick-look"
   camera-controls
   auto-rotate
   shadow-intensity="1.2">
-  <button slot="hotspot-1" data-position="-0.2 0.05 0.1" class="hotspot">01</button>
+  <button slot="hotspot-1" data-position="-0.048 0.012 0.072" class="hotspot">01</button>
 </model-viewer>`}
                 </pre>
               </div>
@@ -213,7 +213,7 @@ export default function TutorialPage({ setActivePage }) {
                 <td className="p-2.5 font-mono font-semibold text-zinc-900">Texture Resolution</td>
                 <td className="p-2.5 font-mono text-blue-700 font-bold">2048 x 2048 px</td>
                 <td className="p-2.5 font-mono">Packed PBR</td>
-                <td className="p-2.5">Ketajaman label tombol, fader, dan layar instrumen</td>
+                <td className="p-2.5">Ketajaman desain tipografi undangan, kode QR, dan ornamen 3D</td>
               </tr>
               <tr>
                 <td className="p-2.5 font-mono font-semibold text-zinc-900">AR Protocol Android</td>

@@ -3,7 +3,7 @@ export const dimensionsData = [
     id: "D1",
     name: "Techno-economic Competency",
     shortName: "Tekno-Ekonomi",
-    description: "Kemampuan mengintegrasikan pertimbangan biaya manufaktur perangkat keras, harga jual kompetitif, dan kelayakan finansial teknologi cerdas.",
+    description: "Kemampuan mengintegrasikan pertimbangan biaya produksi produk digital/phygital, harga jual kompetitif, dan kelayakan finansial teknologi kreatif.",
     color: "#2563eb",
     bgColor: "bg-blue-500",
     lightBg: "bg-blue-50",
@@ -17,7 +17,7 @@ export const dimensionsData = [
       {
         id: 2,
         code: "D1-2",
-        statement: "Saya mampu memperkirakan struktur biaya produksi (Cost Structure) prototipe perangkat keras/IoT secara realistis."
+        statement: "Saya mampu memperkirakan struktur biaya produksi (Cost Structure) prototipe produk digital/phygital berbasis 3D/Web AR secara realistis."
       },
       {
         id: 3,
@@ -26,16 +26,16 @@ export const dimensionsData = [
       }
     ],
     recommendations: {
-      high: "Luar biasa! Pemahaman Anda dalam aspek tekno-ekonomis sangat matang. Anda siap memimpin kalkulasi BOM industri dan proyeksi finansial startup secara profesional.",
-      medium: "Cukup baik. Disarankan untuk memperdalam analisis Break-Even Point (BEP) dan estimasi biaya perakitan skala massal melalui studi kasus produk PT WD Group.",
-      low: "Perlu perhatian khusus. Pelajari kembali materi Modul 5 mengenai struktur biaya HPP, skema model bisnis hybrid, dan kalkulasi margin laba perangkat keras."
+      high: "Luar biasa! Pemahaman Anda dalam aspek tekno-ekonomis sangat matang. Anda siap memimpin kalkulasi biaya produksi digital/phygital dan proyeksi finansial startup secara profesional.",
+      medium: "Cukup baik. Disarankan untuk memperdalam analisis Break-Even Point (BEP) dan estimasi biaya paket layanan skala massal melalui studi kasus produk PT WD Group.",
+      low: "Perlu perhatian khusus. Pelajari kembali materi Modul 5 mengenai struktur biaya HPP, skema model bisnis hybrid, dan kalkulasi margin laba produk digital."
     }
   },
   {
     id: "D2",
     name: "Entrepreneurial Mindset",
     shortName: "Mindset Wirausaha",
-    description: "Sikap berani mengambil risiko terukur, kegigihan menghadapi kegagalan teknis, dan proaktivitas membaca peluang di era AI/IoT.",
+    description: "Sikap berani mengambil risiko terukur, kegigihan menghadapi kendala teknis, dan proaktivitas membaca peluang di era AI, Web AR, dan layanan digital.",
     color: "#8b5cf6",
     bgColor: "bg-purple-500",
     lightBg: "bg-purple-50",
@@ -54,12 +54,12 @@ export const dimensionsData = [
       {
         id: 6,
         code: "D2-3",
-        statement: "Saya proaktif mencari peluang inovasi bisnis di tengah pesatnya perkembangan kecerdasan buatan dan IoT."
+        statement: "Saya proaktif mencari peluang inovasi bisnis di tengah pesatnya perkembangan kecerdasan buatan, Web AR, dan layanan digital."
       }
     ],
     recommendations: {
       high: "Karakter wirausaha Anda sangat tangguh! Kegigihan dan keberanian mengambil risiko terukur adalah modal utama seorang pendiri startup teknologi yang sukses.",
-      medium: "Mindset kewirausahaan Anda berkembang dengan baik. Terus asah keuletan saat proses debugging prototipe perangkat keras yang sering mengalami kendala teknis.",
+      medium: "Mindset kewirausahaan Anda berkembang dengan baik. Terus asah keuletan saat proses pengujian dan penyempurnaan prototipe web maupun aset 3D.",
       low: "Perlu penguatan mental inovator. Jangan takut membuat prototipe gagal, karena setiap iterasi teknis adalah batu loncatan menuju penyempurnaan produk."
     }
   },
@@ -67,7 +67,7 @@ export const dimensionsData = [
     id: "D3",
     name: "Technological Innovation",
     shortName: "Inovasi Teknologi",
-    description: "Kecakapan memanfaatkan perangkat lunak 3D/Web AR, merancang mikrokontroler/sensor, dan mengadaptasi teknologi komputer terbaru.",
+    description: "Kecakapan memanfaatkan perangkat lunak 3D/Web AR, merancang fitur web/QR/NFC & data, serta mengadaptasi teknologi komputer terbaru.",
     color: "#06b6d4",
     bgColor: "bg-cyan-500",
     lightBg: "bg-cyan-50",
@@ -86,13 +86,13 @@ export const dimensionsData = [
       {
         id: 9,
         code: "D3-3",
-        statement: "Saya mampu mengadaptasi perkembangan perangkat keras dan perangkat lunak terkini ke dalam produk yang saya rancang."
+        statement: "Saya mampu mengadaptasi perkembangan perangkat lunak, teknologi web imersif (3D/Web AR), dan sistem digital terkini ke dalam produk yang saya rancang."
       }
     ],
     recommendations: {
-      high: "Keahlian rekayasa teknologi Anda sangat unggul. Anda mampu memanfaatkan pemodelan 3D, Web AR, dan mikrokontroler untuk menciptakan prototipe fungsional berstandar DUDI.",
-      medium: "Kemampuan teknis sudah memadai. Disarankan untuk lebih sering mempraktikkan alur fotogrametri, Blender low-poly, dan integrasi komponen WebXR di platform KREAR.",
-      low: "Perlu bimbingan teknis lebih intensif. Pelajari kembali materi Modul 3 dan Modul 4 untuk memperdalam pemahaman mengenai alur kerja Web AR dan mikrokontroler."
+      high: "Keahlian rekayasa teknologi Anda sangat unggul. Anda mampu memanfaatkan pemodelan 3D, Web AR, dan sistem web modern untuk menciptakan produk digital berstandar DUDI.",
+      medium: "Kemampuan teknis sudah memadai. Disarankan untuk lebih sering mempraktikkan alur Blender low-poly, kompresi Draco, dan integrasi komponen WebXR di platform KREAR.",
+      low: "Perlu bimbingan teknis lebih intensif. Pelajari kembali materi Modul 3 dan Modul 4 untuk memperdalam pemahaman mengenai alur kerja Web AR dan sistem digital."
     }
   },
   {
@@ -222,4 +222,3 @@ export const calculateDimensionScores = (answers) => {
     overallPercentage
   };
 };
-

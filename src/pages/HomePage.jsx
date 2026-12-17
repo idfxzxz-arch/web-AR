@@ -70,7 +70,7 @@ export default function HomePage({ setActivePage, setSelectedProductId }) {
               </h1>
               
               <p className="text-sm sm:text-base text-zinc-600 leading-relaxed max-w-2xl font-normal">
-                Platform pembelajaran interaktif berbasis <strong>WebXR</strong> dan <strong>Model Viewer</strong> yang dirancang untuk membekali 15 mahasiswa S1 Teknik Komputer Universitas Muhammadiyah Karanganyar dengan kompetensi technopreneurship melalui digitalisasi 3D perangkat keras riil dari <strong>PT WD Group Solo</strong> tanpa instalasi file APK.
+                Platform pembelajaran interaktif berbasis <strong>WebXR</strong> dan <strong>Model Viewer</strong> yang dirancang untuk membekali 15 mahasiswa S1 Teknik Komputer Universitas Muhammadiyah Karanganyar dengan kompetensi technopreneurship melalui digitalisasi 3D produk undangan digital dari <strong>PT WD Group Solo</strong> tanpa instalasi file APK.
               </p>
 
               {/* Hardware Device State Detector */}
@@ -100,7 +100,7 @@ export default function HomePage({ setActivePage, setSelectedProductId }) {
                           MODE 3D DESKTOP WORKSTATION
                         </h4>
                         <p className="text-[11px] text-zinc-600 mt-0.5">
-                          Rotasi orbit 360°, zoom in, dan telaah 4 titik anotasi. Buka di smartphone untuk proyeksi meja fisik.
+                          Rotasi orbit 360°, zoom in, dan telaah komponen produk. Buka di smartphone untuk proyeksi meja fisik.
                         </p>
                       </div>
                     </div>
@@ -172,8 +172,8 @@ export default function HomePage({ setActivePage, setSelectedProductId }) {
                     <strong className="text-zinc-200">{hoveredProduct.dimensions}</strong>
                   </div>
                   <div className="p-2.5 bg-zinc-900/60 rounded-lg border border-zinc-800/80">
-                    <span className="text-[10px] text-zinc-500 block">HOTSPOT ANOTASI</span>
-                    <strong className="text-cyan-400">4 Titik Rekayasa</strong>
+                    <span className="text-[10px] text-zinc-500 block">DETAIL KOMPONEN</span>
+                    <strong className="text-cyan-400">Komponen Teknis</strong>
                   </div>
                   <div className="p-2.5 bg-zinc-900/60 rounded-lg border border-zinc-800/80">
                     <span className="text-[10px] text-zinc-500 block">BIAYA MANUFAKTUR (HPP)</span>
@@ -185,22 +185,18 @@ export default function HomePage({ setActivePage, setSelectedProductId }) {
                   </div>
                 </div>
 
-                {/* 3 Mini Product Switchers */}
+                {/* Product Single-Case Badge & Component Pills */}
                 <div className="pt-2">
-                  <span className="text-[10px] font-mono text-zinc-500 block mb-2">PILIH PRODUK PT WD GROUP:</span>
-                  <div className="grid grid-cols-3 gap-1.5">
-                    {productsData.map((p) => (
-                      <button
-                        key={p.id}
-                        onClick={() => setHoveredProduct(p)}
-                        className={`p-2 rounded font-mono text-[10px] font-bold border transition-colors ${
-                          hoveredProduct.id === p.id
-                            ? 'bg-blue-600 text-white border-blue-500'
-                            : 'bg-zinc-900 text-zinc-400 border-zinc-800 hover:text-white'
-                        }`}
+                  <span className="text-[10px] font-mono text-zinc-500 block mb-2">4 KOMPONEN UTAMA STUDI KASUS:</span>
+                  <div className="grid grid-cols-2 gap-1.5">
+                    {hoveredProduct.hotspots.map((hs, idx) => (
+                      <div
+                        key={hs.id}
+                        className="px-2 py-1.5 rounded font-mono text-[10px] font-bold border bg-zinc-900 text-zinc-300 border-zinc-800 truncate"
                       >
-                        {p.code.split('-')[1]}
-                      </button>
+                        <span className="text-cyan-400 mr-1">0{idx + 1}.</span>
+                        {hs.title}
+                      </div>
                     ))}
                   </div>
                 </div>
@@ -209,7 +205,7 @@ export default function HomePage({ setActivePage, setSelectedProductId }) {
                   onClick={() => handleProductCardClick(hoveredProduct.id)}
                   className="w-full py-2.5 bg-zinc-900 hover:bg-zinc-800 border border-zinc-700 text-cyan-400 text-xs font-mono font-bold rounded-lg flex items-center justify-center gap-2 transition-colors"
                 >
-                  <span>INSPEKSI SPASIAL 3D & HOTSPOT</span>
+                  <span>INSPEKSI SPASIAL 3D & KOMPONEN</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>
@@ -224,13 +220,13 @@ export default function HomePage({ setActivePage, setSelectedProductId }) {
           <div>
             <div className="flex items-center gap-2 text-xs font-mono font-bold text-zinc-500 uppercase tracking-wider mb-1">
               <Cpu className="w-4 h-4 text-blue-600" />
-              <span>REGISTRY PRODUK INDUSTRI KREATIF</span>
+              <span>REGISTRY PRODUK STUDI KASUS</span>
             </div>
             <h2 className="text-2xl font-black text-zinc-950 tracking-tight">
-              3 Prototipe Produk Studi Kasus PT WD Group Solo
+              Produk Studi Kasus PT WD Group Solo: Undangan Digital Web AR
             </h2>
             <p className="text-xs text-zinc-600 mt-0.5">
-              Diangkat dari 6 divisi aktif PT WD Group Solo untuk bahan belajar dan validasi prototipe S1 Teknik Komputer Semester III.
+              Diangkat dari layanan nyata PT WD Group Solo untuk bahan belajar dan validasi prototipe S1 Teknik Komputer Semester III.
             </p>
           </div>
           <button
@@ -242,43 +238,55 @@ export default function HomePage({ setActivePage, setSelectedProductId }) {
           </button>
         </div>
 
-        {/* 3 Cards Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
+        {/* Single Featured Product Card */}
+        <div className="grid grid-cols-1 gap-4">
           {productsData.map((prod) => (
             <div
               key={prod.id}
               onClick={() => handleProductCardClick(prod.id)}
-              className="bg-white rounded-xl border border-zinc-200 hover:border-zinc-400 shadow-sm transition-all duration-150 p-5 cursor-pointer flex flex-col justify-between space-y-4 group"
+              className="bg-white rounded-2xl border border-zinc-200 hover:border-zinc-400 shadow-sm transition-all duration-150 p-6 cursor-pointer flex flex-col lg:flex-row justify-between gap-6 group"
             >
-              <div className="space-y-3">
-                <div className="flex justify-between items-start">
-                  <span className="font-mono text-xs font-bold px-2 py-0.5 rounded bg-zinc-100 text-zinc-900 border border-zinc-200">
+              <div className="space-y-3 flex-1">
+                <div className="flex items-center gap-2.5">
+                  <span className="font-mono text-xs font-bold px-2.5 py-1 rounded bg-zinc-950 text-cyan-400 border border-zinc-800">
                     {prod.code}
                   </span>
-                  <span className="text-[10px] font-mono text-zinc-500">
-                    4 Hotspots
+                  <span className="text-[11px] font-mono text-zinc-500 uppercase tracking-wider">
+                    {prod.division}
                   </span>
                 </div>
 
                 <div>
-                  <span className="text-[10px] font-mono text-zinc-500 uppercase tracking-wider block">
-                    {prod.division}
-                  </span>
-                  <h3 className="text-sm font-bold text-zinc-950 group-hover:text-blue-700 transition-colors line-clamp-1 mt-0.5">
+                  <h3 className="text-lg font-black text-zinc-950 group-hover:text-blue-700 transition-colors">
                     {prod.name}
                   </h3>
-                  <p className="text-xs text-zinc-600 line-clamp-2 mt-1 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-zinc-600 mt-1.5 leading-relaxed max-w-3xl">
                     {prod.description}
                   </p>
                 </div>
+
+                <div className="grid grid-cols-2 sm:grid-cols-4 gap-2 pt-1">
+                  {prod.hotspots.map((hs, i) => (
+                    <div key={hs.id} className="p-2 rounded-lg bg-zinc-50 border border-zinc-200 text-[11px] font-mono text-zinc-700 truncate">
+                      <span className="text-blue-600 font-bold mr-1">0{i + 1}.</span>
+                      {hs.title}
+                    </div>
+                  ))}
+                </div>
               </div>
 
-              <div className="pt-3 border-t border-zinc-100 space-y-2">
-                <div className="flex justify-between text-xs font-mono">
-                  <span className="text-zinc-500">HPP / Jual:</span>
-                  <span className="font-bold text-zinc-900">{prod.estimatedCost} / {prod.sellingPrice}</span>
+              <div className="lg:w-72 flex flex-col justify-between pt-4 lg:pt-0 lg:pl-6 border-t lg:border-t-0 lg:border-l border-zinc-100 space-y-4">
+                <div className="space-y-2 text-xs font-mono">
+                  <div className="flex justify-between">
+                    <span className="text-zinc-500">Dimensi 3D:</span>
+                    <span className="font-bold text-zinc-900">{prod.dimensions}</span>
+                  </div>
+                  <div className="flex justify-between">
+                    <span className="text-zinc-500">HPP / Jual:</span>
+                    <span className="font-bold text-emerald-700">{prod.estimatedCost} / {prod.sellingPrice}</span>
+                  </div>
                 </div>
-                <div className="w-full py-2 bg-zinc-50 group-hover:bg-zinc-950 group-hover:text-white text-zinc-800 text-xs font-mono font-semibold rounded-lg text-center transition-colors">
+                <div className="w-full py-2.5 px-4 bg-zinc-950 group-hover:bg-blue-600 text-white text-xs font-mono font-bold rounded-lg text-center transition-colors">
                   Buka di Mode 3D / AR →
                 </div>
               </div>
@@ -357,9 +365,9 @@ export default function HomePage({ setActivePage, setSelectedProductId }) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs font-mono">
             {[
-              { code: 'D1', name: 'Techno-economic', focus: 'BOM Hardware & Margin Kelayakan' },
+              { code: 'D1', name: 'Techno-economic', focus: 'HPP Produk & Margin Kelayakan' },
               { code: 'D2', name: 'Entrepreneurial Mindset', focus: 'Ketahanan Risiko & Problem Solving' },
-              { code: 'D3', name: 'Tech Innovation', focus: 'Penguasaan 3D/Web AR & IoT' },
+              { code: 'D3', name: 'Tech Innovation', focus: 'Penguasaan 3D/Web AR & Sistem Web' },
               { code: 'D4', name: 'Market Orientation', focus: 'Identifikasi Pelanggan & Analisis Pasar' },
               { code: 'D5', name: 'Venture & Pitching', focus: '9 Blok BMC & Presentasi Investor' },
             ].map((d) => (

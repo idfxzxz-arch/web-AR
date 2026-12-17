@@ -32,47 +32,47 @@ const INITIAL_BMC_STATE = {
 };
 
 const SAMPLE_WD_GROUP_BMC = {
-  keyPartners: `1. PT WD Group Solo (Mitra Produksi & Pengujian Panggung Riil)
-2. Pemasok Komponen IC MAX485 & Mikrokontroler ESP32 di Glodok/Surabaya
-3. Vendor Fabrikasi PCB JLCPCB / Mitra Lokal
-4. Bengkel Laser Cutting Casing Akrilik & Sheet Metal Solo
-5. Asosiasi Sound & Lighting Operator Indonesia (APLGI Soloraya)`,
-  keyActivities: `1. Perakitan & Penyolderan Sirkuit PCB Controller DMX-512
-2. Pemrograman Firmware ESP32 dengan Preset Warna RGBW Instan
-3. Uji Burn-in & Ketahanan Lonjakan Listrik Genset Panggung
-4. Kalibrasi Fader Geser 10K untuk Kurva Peredupan Halus
-5. Pemasaran Langsung & Demonstrasi ke Rental Panggung`,
-  keyResources: `1. Skema Elektronik Terverifikasi & Lisensi Desain Hardware
-2. Alat Uji Rig Lampu Panggung (Moving Head & Par LED DMX)
-3. Mahasiswa S1 Teknik Komputer UMUKA sebagai Engineer R&D
-4. Fasilitas Laboratorium Uji PTI FKIP UMS & Workshop PT WD Group
-5. Aset Digital 3D & Web AR KREAR untuk Katalog Penjualan`,
-  valuePropositions: `1. Konsol DMX Fleksibel dengan Harga 60% Lebih Murah dari Mixer Impor (Rp 1.850.000 vs Rp 8.000.000+)
-2. Dilengkapi Preset Warna & Fader Halus Siap Pakai Tanpa Pemrograman Laptop yang Rumit
-3. Tangguh Terhadap Fluktuasi Arus Listrik Genset Panggung Lokal
-4. Jaminan Garansi Servis Cepat & Ketersediaan Suku Cadang Lokal dalam 24 Jam`,
-  customerRelationships: `1. Garansi Tukar Unit Baru 6 Bulan & Servis Komponen 1 Tahun
-2. Pembaruan Firmware Fitur Baru Gratis Seumur Hidup
-3. Komunitas Pengguna & Grup WhatsApp Edukasi Tata Panggung
-4. Layanan Konsultasi Pengaturan Alamat Kanal DMX Panggung`,
-  channels: `1. Demonstrasi Langsung pada Konser Musik PT WD Group Solo (Divisi WD Production & IT)
-2. Media Web Interaktif KREAR (Web AR 1:1 Katalog Digital)
-3. Kemitraan Toko Sound System & Alat Musik di Jawa Tengah
-4. Pameran Teknologi Kreatif Kampus UMS & UMUKA
-5. Kanal Media Sosial & Marketplace Tokopedia/Shopee`,
-  customerSegments: `1. Pengusaha Rental Sound System & Lighting Panggung Skala Menengah ke Bawah di Soloraya
-2. Pengelola Gedung Serbaguna, Aula Sekolah, & Kampus
-3. Event Organizer (EO) Musik Pertunjukan & Sanggar Seni
-4. Musisi Independen & Penyelenggara Teater/Pentas Tari`,
-  costStructure: `1. Biaya Bill of Materials (BOM) Komponen: ESP32, MAX485, Fader 10K, OLED, XLR (Rp 420.000/unit)
-2. Biaya Casing Metal/Akrilik & Powder Coating (Rp 130.000/unit)
-3. Biaya Perakitan, Pengujian, & Quality Control (Rp 100.000/unit)
-4. Biaya Kemasan Box & Panduan Pengguna (Rp 25.000/unit)
-Total HPP: ~Rp 675.000 per unit`,
-  revenueStreams: `1. Penjualan Unit Konsol Smart Stage Lighting Controller (Rp 1.850.000 per unit, Margin Laba Kotor 63%)
-2. Jasa Kustomisasi Preset Warna Khusus Panggung (Rp 250.000/event)
-3. Penjualan Modul Aksesori Tambahan (Kabel DMX Balanced & Case Box)
-4. Jasa Pelatihan Operator Tata Cahaya untuk Sanggar/Sekolah`
+  keyPartners: `1. PT WD Group Solo (Mitra Wedding & Event Organizer: WD Sky & WD Event)
+2. WD Workshop (Produksi Kartu Phygital, Hardbox VIP & Stand Akrilik)
+3. WD Production & IT (Tim Desain 3D, Web Hosting & Integrasi Sistem)
+4. Vendor Percetakan Digital & Supplier Stiker/Tag NFC NTAG213 Solo
+5. Komunitas Vendor Wedding & Fotografer Soloraya`,
+  keyActivities: `1. Pembuatan Aset Model 3D Low-Poly (Blender 4.x) & Ekspor .glb/.usdz
+2. Pengembangan Halaman Web AR Interaktif & Modul RSVP Real-Time
+3. Produksi Kartu Phygital Ber-QR/NFC & Uji Pindai Lintas Perangkat
+4. Optimasi Kecepatan Muat Web (< 3 Detik) & Kompresi Draco <= 5 MB
+5. Pemasaran Digital & Demo Web AR ke Calon Pengantin serta Klien EO`,
+  keyResources: `1. Pustaka Template Web Undangan Digital & Aset 3D Venue KREAR
+2. Infrastruktur Cloud Hosting, Domain, & Basis Data Tamu RSVP
+3. Mahasiswa S1 Teknik Komputer UMUKA sebagai Developer & 3D Artist
+4. Studio Dokumentasi WD Production & Workshop Cetak PT WD Group
+5. Media Web Interaktif KREAR untuk Katalog Demo Klien`,
+  valuePropositions: `1. Undangan Phygital 3D Web AR Interaktif Tanpa Instalasi Aplikasi (Buka di Chrome/Safari)
+2. Hemat Biaya Cetak & Kertas hingga 70% Dibanding Undangan Fisik Tebal Konvensional
+3. Dilengkapi RSVP Otomatis, Navigasi Peta GPS, dan Pengingat Kalender Tamu
+4. Kustomisasi Tema Acara & Pratinjau Venue 3D Skala 1:1 Secara Instan`,
+  customerRelationships: `1. Layanan Konsultasi & Revisi Desain Undangan hingga Hari-H Acara
+2. Dukungan Teknis Live Monitoring RSVP & Buku Tamu Saat Acara
+3. Paket Diskon Bundling dengan Jasa Dokumentasi/EO PT WD Group
+4. Pembaruan Fitur Template & Galeri Pasca-Acara Gratis 6 Bulan`,
+  channels: `1. Penawaran Bundling Paket Pernikahan WD Sky Organizer & WD Event Organizer
+2. Media Web Interaktif KREAR (Tautan Demo Web AR 1:1)
+3. Promosi Konten Video Reels/TikTok & Google Bisnis Lokal Soloraya
+4. Pameran Wedding Expo & Kerja Sama Vendor Dekorasi/WO
+5. Katalog Digital WhatsApp Business & Landing Page Resmi`,
+  customerSegments: `1. Calon Pengantin & Keluarga yang Menginginkan Undangan Modern Berkesan
+2. Event Organizer (EO) & Wedding Organizer (WO) di Wilayah Soloraya
+3. Perusahaan/Instansi Penyelenggara Seminar, Gala Dinner, & Tamu VIP
+4. Vendor Percetakan Undangan yang Membutuhkan Layanan White-Label Digital`,
+  costStructure: `1. Biaya Cetak Kartu Phygital + Tag NFC/QR (Rp 180.000 per paket 100 kartu)
+2. Biaya Pemodelan Aset 3D Blender & Kustomisasi Tema (Rp 150.000/proyek)
+3. Biaya Server Cloud, Domain, & Basis Data RSVP (Rp 50.000/acara)
+4. Biaya Pemasaran Digital & Komisi Mitra EO (Rp 70.000/paket)
+Total HPP: ~Rp 450.000 per paket`,
+  revenueStreams: `1. Penjualan Paket Undangan Digital Web AR (Rp 1.500.000/paket, Margin Laba Kotor 70%)
+2. Biaya Langganan Sistem Manajemen Tamu & Dasbor RSVP Acara (SaaS)
+3. Jasa Kustomisasi Tema Desain & Model 3D Venue Khusus
+4. Paket Bundling Dokumentasi & Event Organizer PT WD Group Solo`
 };
 
 export default function BmcWorkspacePage({ setActivePage }) {
@@ -123,10 +123,10 @@ export default function BmcWorkspacePage({ setActivePage }) {
               <span>OSTERWALDER BUSINESS MODEL CANVAS // TECHNOPRENEURSHIP</span>
             </div>
             <h1 className="text-2xl sm:text-3xl font-black text-white tracking-tight">
-              Kanvas Pemodelan Bisnis Produk Rekayasa
+              Kanvas Pemodelan Bisnis Produk Digital
             </h1>
             <p className="text-xs text-zinc-400 leading-relaxed">
-              Petakan kelayakan pasar, analisis kemitraan industri, struktur biaya, dan aliran pendapatan dari produk inovasi hardware cerdas Anda.
+              Petakan kelayakan pasar, analisis kemitraan industri, struktur biaya, dan aliran pendapatan dari produk inovasi digital/phygital Anda.
             </p>
           </div>
 
@@ -135,7 +135,7 @@ export default function BmcWorkspacePage({ setActivePage }) {
             <button
               onClick={handleLoadSample}
               className="px-3.5 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-lg transition-colors flex items-center gap-1.5 shadow-sm"
-              title="Muat contoh lengkap BMC produk Smart Stage Lighting Controller"
+              title="Muat contoh lengkap BMC produk Undangan Digital Web AR (AR Pop-Up Card)"
             >
               <span>MUAT CONTOH WD GROUP</span>
             </button>
@@ -198,8 +198,8 @@ export default function BmcWorkspacePage({ setActivePage }) {
               title="Key Partners"
               subTitle="Mitra Kunci Strategis"
               icon={Building}
-              questionPrompt="Siapa mitra pihak luar penentu pasokan komponen & perakitan?"
-              examples="PT WD Group Solo, supplier IC MAX485, vendor PCB, asosiasi EO."
+              questionPrompt="Siapa mitra pihak luar penentu pasokan cetak, teknologi, & distribusi?"
+              examples="PT WD Group Solo, percetakan digital, supplier tag NFC, asosiasi WO/EO."
               value={bmcData.keyPartners}
               onChange={handleChange}
               colorScheme="purple"
@@ -213,8 +213,8 @@ export default function BmcWorkspacePage({ setActivePage }) {
               title="Key Activities"
               subTitle="Aktivitas Kunci"
               icon={Activity}
-              questionPrompt="Aktivitas vital apa yang wajib dilakukan untuk memproduksi & menguji alat?"
-              examples="Perakitan sirkuit, pemrograman firmware, uji lonjakan genset."
+              questionPrompt="Aktivitas vital apa yang wajib dilakukan untuk merancang & menjalankan layanan?"
+              examples="Pemodelan 3D Blender, integrasi Web AR & RSVP, uji coba lintas perangkat."
               value={bmcData.keyActivities}
               onChange={handleChange}
               colorScheme="blue"
@@ -225,8 +225,8 @@ export default function BmcWorkspacePage({ setActivePage }) {
               title="Key Resources"
               subTitle="Sumber Daya Kunci"
               icon={Layers}
-              questionPrompt="Aset fisik, skema PCB, dan keahlian teknis apa yang mutlak dimiliki?"
-              examples="Alat solder presisi, rig moving head, lisensi firmware, aset Web AR."
+              questionPrompt="Aset digital, infrastruktur web, dan keahlian apa yang mutlak dimiliki?"
+              examples="Template aset 3D, server/cloud RSVP, keahlian UI/UX, media Web AR."
               value={bmcData.keyResources}
               onChange={handleChange}
               colorScheme="blue"
@@ -241,7 +241,7 @@ export default function BmcWorkspacePage({ setActivePage }) {
               subTitle="Proposisi Nilai Unik"
               icon={Award}
               questionPrompt="Apa keunggulan mutlak yang membuat konsumen memilih produk kita?"
-              examples="Harga 60% lebih terjangkau, tahan lonjakan listrik, garansi suku cadang lokal 24 jam."
+              examples="Undangan Web AR tanpa instal aplikasi, hemat kertas 70%, RSVP & peta otomatis."
               value={bmcData.valuePropositions}
               onChange={handleChange}
               colorScheme="amber"
@@ -256,7 +256,7 @@ export default function BmcWorkspacePage({ setActivePage }) {
               subTitle="Hubungan Pelanggan"
               icon={HeartHandshake}
               questionPrompt="Bagaimana menjaga loyalitas pembeli dan melayani purna jual?"
-              examples="Garansi ganti unit 6 bulan, update firmware gratis seumur hidup, konsultasi DMX."
+              examples="Revisi desain hingga hari-H, pantau RSVP real-time, bundling paket dokumentasi."
               value={bmcData.customerRelationships}
               onChange={handleChange}
               colorScheme="emerald"
@@ -267,8 +267,8 @@ export default function BmcWorkspacePage({ setActivePage }) {
               title="Channels"
               subTitle="Saluran Distribusi"
               icon={Truck}
-              questionPrompt="Lewat kanal apa calon pembeli mengenal dan memesan alat ini?"
-              examples="Live demo panggung konser PT WD Group, Web AR 1:1, toko musik Jawa Tengah."
+              questionPrompt="Lewat kanal apa calon pembeli mengenal dan memesan produk ini?"
+              examples="Bundling WD Sky Organizer, demo Web AR 1:1, Instagram/TikTok, wedding expo."
               value={bmcData.channels}
               onChange={handleChange}
               colorScheme="emerald"
@@ -283,7 +283,7 @@ export default function BmcWorkspacePage({ setActivePage }) {
               subTitle="Segmen Pelanggan"
               icon={Users}
               questionPrompt="Siapa target pengguna yang paling membutuhkan produk ini?"
-              examples="Rental sound/lighting panggung Soloraya, EO konser musik, aula sekolah/gedung."
+              examples="Calon pengantin Soloraya, EO/WO, perusahaan acara VIP, vendor percetakan."
               value={bmcData.customerSegments}
               onChange={handleChange}
               colorScheme="rose"
@@ -300,7 +300,7 @@ export default function BmcWorkspacePage({ setActivePage }) {
             subTitle="Struktur Biaya Pengeluaran (HPP)"
             icon={CreditCard}
             questionPrompt="Komponen biaya terbesar apa saja dalam memproduksi dan memasarkan produk?"
-            examples="BOM elektronika (Rp 420 rb), casing akrilik (Rp 130 rb), tenaga perakitan (Rp 100 rb)."
+            examples="Cetak & tag NFC (Rp 180 rb), desain 3D (Rp 150 rb), cloud/server RSVP (Rp 50 rb)."
             value={bmcData.costStructure}
             onChange={handleChange}
             colorScheme="rose"
@@ -312,7 +312,7 @@ export default function BmcWorkspacePage({ setActivePage }) {
             subTitle="Aliran Pendapatan Masuk"
             icon={DollarSign}
             questionPrompt="Bagaimana model bisnis menghasilkan kas masuk secara berkelanjutan?"
-            examples="Penjualan unit hardware (Rp 1.850.000/unit), jasa custom preset DMX, sewa per event."
+            examples="Paket Undangan Digital Web AR (Rp 1,5 jt), langganan dasbor RSVP, custom venue 3D."
             value={bmcData.revenueStreams}
             onChange={handleChange}
             colorScheme="emerald"

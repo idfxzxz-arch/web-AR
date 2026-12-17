@@ -186,8 +186,8 @@
 
   <!-- Top Academic Metadata -->
   <div class="header">
-    <div class="badge" id="prod-code">WD-LC-01</div>
-    <h1 id="prod-name">Smart Stage Lighting Controller</h1>
+    <div class="badge" id="prod-code">WD-UD-01</div>
+    <h1 id="prod-name">Undangan Digital Web AR (AR Pop-Up Card)</h1>
     <p class="sub">Validasi Spasial Meja Fisik Kelas (Skala 1:1)</p>
   </div>
 
@@ -197,12 +197,13 @@
     <!-- 3D Interactive Model Viewer with WebXR & Scene Viewer Native Integration -->
     <model-viewer
       id="main-viewer"
-      src="https://www.idxcodes.my.id/models/lighting-controller.glb"
-      ios-src="https://www.idxcodes.my.id/models/lighting-controller.usdz"
+      src="/models/ar-popup-card.glb"
+      ios-src="/models/ar-popup-card.usdz"
       alt="Prototipe 3D KREAR"
       ar
       ar-modes="webxr scene-viewer quick-look"
       ar-scale="auto"
+      autoplay
       camera-controls
       touch-action="pan-y"
       auto-rotate
@@ -258,6 +259,11 @@
         </p>
       </div>
 
+      <!-- Live WD Group Digital Invitation Link -->
+      <a href="https://rsvp.wdgroupcompany.biz.id/invitation/steven-bunga?theme=split-floral&demo=true" target="_blank" rel="noopener noreferrer" class="ar-launch-btn" style="background: #2c2217; border-color: #c6a253; color: #f5f0e6; font-size: 12px; padding: 12px 14px; box-shadow: none;">
+        <span>💌 Buka Undangan Web & RSVP (Steven & Bunga)</span>
+      </a>
+
       <!-- Secondary Web Dashboard Fallback -->
       <a id="full-dashboard-btn" href="/" class="ar-launch-btn" style="background: #1f2937; border-color: #374151; font-size: 12px; padding: 12px 14px; box-shadow: none;">
         <span>🌐 Buka Mode 3D & Kuis Lengkap di Browser</span>
@@ -280,31 +286,23 @@
   </div>
 
   <script>
+    const origin = (window.location.hostname === 'idxcodes.my.id' || window.location.hostname === 'www.idxcodes.my.id')
+      ? 'https://www.idxcodes.my.id'
+      : window.location.origin;
+
     const products = {
-      'lighting-controller': {
-        code: 'WD-LC-01',
-        name: 'Smart Stage Lighting Controller',
-        usdz: 'https://www.idxcodes.my.id/models/lighting-controller.usdz',
-        glb: 'https://www.idxcodes.my.id/models/lighting-controller.glb'
-      },
-      'event-access': {
-        code: 'WD-EA-02',
-        name: 'IoT Smart Event Access Controller',
-        usdz: 'https://www.idxcodes.my.id/models/event-access.usdz',
-        glb: 'https://www.idxcodes.my.id/models/event-access.glb'
-      },
-      'audio-monitor': {
-        code: 'WD-AM-03',
-        name: 'Digital Audio Level & Acoustic Monitor',
-        usdz: 'https://www.idxcodes.my.id/models/audio-monitor.usdz',
-        glb: 'https://www.idxcodes.my.id/models/audio-monitor.glb'
+      'ar-popup-card': {
+        code: 'WD-UD-01',
+        name: 'Undangan Digital Web AR (AR Pop-Up Card)',
+        usdz: `${origin}/models/ar-popup-card.usdz`,
+        glb: `${origin}/models/ar-popup-card.glb`
       }
     };
 
     // Parse URL params
     const params = new URLSearchParams(window.location.search);
-    const prodId = params.get('id') || params.get('product') || 'lighting-controller';
-    const prod = products[prodId] || products['lighting-controller'];
+    const prodId = params.get('id') || params.get('product') || 'ar-popup-card';
+    const prod = products[prodId] || products['ar-popup-card'];
 
     // Update UI elements
     document.getElementById('prod-code').textContent = prod.code;

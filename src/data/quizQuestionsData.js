@@ -11,7 +11,7 @@ export const quizQuestionsData = [
       { key: "D", text: "Jumlah pekerja manual" }
     ],
     correctAnswer: "B",
-    explanation: "Technopreneurship bertumpu pada pemanfaatan teknologi (seperti mikrokontroler, IoT, dan aplikasi digital) untuk memberi nilai pembeda dan solusi masalah yang lebih efisien dibanding usaha biasa."
+    explanation: "Technopreneurship bertumpu pada pemanfaatan inovasi teknologi (seperti Web AR 3D, QR/NFC, dan sistem web terintegrasi) untuk memberi nilai pembeda dan solusi masalah yang lebih efisien dibanding usaha biasa."
   },
   {
     id: 2,
@@ -31,7 +31,7 @@ export const quizQuestionsData = [
     id: 3,
     moduleId: 1,
     moduleTitle: "Modul 1 (Minggu 2–3): Identifikasi Peluang & BMC",
-    question: "Jika tim merancang solusi untuk pengelola gedung acara WD Sky Organizer guna mencegah antrean pintu masuk, maka entitas tersebut dicatat pada blok BMC...",
+    question: "Jika tim merancang solusi untuk pengelola gedung acara WD Sky Organizer guna mencegah antrean tamu dan mempermudah RSVP, maka entitas tersebut dicatat pada blok BMC...",
     options: [
       { key: "A", text: "Customer Segments" },
       { key: "B", text: "Key Resources" },
@@ -73,11 +73,11 @@ export const quizQuestionsData = [
     id: 6,
     moduleId: 2,
     moduleTitle: "Modul 2 (Minggu 4–5): Ekosistem & Digital Marketing",
-    question: "Strategi promosi digital yang paling efektif untuk memperkenalkan jasa kursus WD Music Class dan produk alat audio PT WD Group melalui website adalah...",
+    question: "Strategi promosi digital yang paling efektif untuk memperkenalkan layanan WD Sky Organizer dan produk undangan digital 3D/Web AR PT WD Group melalui website adalah...",
     options: [
-      { key: "A", text: "Mengirim brosur fisik tanpa tautan web" },
+      { key: "A", text: "Mengirim brosur cetak tanpa tautan web" },
       { key: "B", text: "Konten demonstrasi masalah-solusi disertai tautan demo Web AR interaktif dan optimasi pencarian lokal" },
-      { key: "C", text: "Menyembunyikan spesifikasi teknis alat" },
+      { key: "C", text: "Menyembunyikan contoh desain dan fitur undangan" },
       { key: "D", text: "Menggunakan format aplikasi berukuran > 300 MB" }
     ],
     correctAnswer: "B",
@@ -87,7 +87,7 @@ export const quizQuestionsData = [
     id: 7,
     moduleId: 3,
     moduleTitle: "Modul 3 (Minggu 6–7): Proposal & Pitch Deck",
-    question: "Dalam struktur tim proyek rintisan startup digital, peran anggota yang berfokus merancang arsitektur perangkat keras, perangkat lunak, dan integrasi sistem disebut...",
+    question: "Dalam struktur tim proyek rintisan startup digital, peran anggota yang berfokus merancang arsitektur sistem, pemrograman web/database, dan integrasi teknologi disebut...",
     options: [
       { key: "A", text: "Hustler" },
       { key: "B", text: "Hipster" },
@@ -95,7 +95,7 @@ export const quizQuestionsData = [
       { key: "D", text: "Auditor eksternal" }
     ],
     correctAnswer: "C",
-    explanation: "Dalam tim startup (Hacker–Hipster–Hustler), Hacker memegang sisi rekayasa teknis (perangkat keras, coding, dan integrasi sistem), Hipster mengurus desain tampilan/pengalaman pengguna, dan Hustler fokus pada bisnis serta pemasaran."
+    explanation: "Dalam tim startup (Hacker–Hipster–Hustler), Hacker memegang sisi rekayasa teknis (arsitektur sistem, coding web/database, dan integrasi fitur), Hipster mengurus desain visual 3D/UI-UX, dan Hustler fokus pada bisnis serta pemasaran."
   },
   {
     id: 8,
@@ -123,7 +123,7 @@ export const quizQuestionsData = [
       { key: "D", text: "Menutup kemungkinan tanya jawab penguji" }
     ],
     correctAnswer: "A",
-    explanation: "Menunjukkan wujud 3D/AR saat presentasi membantu mitra atau calon investor langsung melihat ukuran asli alat, tata letak tombol, dan kesiapan desain sebelum barang diproduksi."
+    explanation: "Menunjukkan wujud 3D/AR saat presentasi membantu mitra atau calon investor langsung melihat bentuk nyata produk phygital, tata letak fitur QR/NFC, dan kesiapan konsep sebelum diproduksi."
   },
   {
     id: 10,
@@ -143,15 +143,15 @@ export const quizQuestionsData = [
     id: 11,
     moduleId: 4,
     moduleTitle: "Modul 4 (Minggu 13): Integrasi Teknologi & Web AR",
-    question: "Komponen utama pada Smart Stage Lighting Controller (WD Production & IT) yang mengonversi sinyal UART mikrokontroler menjadi protokol komunikasi standar industri panggung DMX-512 adalah...",
+    question: "Fitur utama pada produk Undangan Digital Web AR (AR Pop-Up Card) PT WD Group yang memungkinkan tamu langsung membuka proyeksi Web AR di browser serta mencatat kehadiran otomatis ke database acara adalah...",
     options: [
-      { key: "A", text: "IC Driver Transceiver MAX485" },
-      { key: "B", text: "Solenoid lock" },
-      { key: "C", text: "Sensor mikrofon kondensor" },
-      { key: "D", text: "Pembaca kartu RFID" }
+      { key: "A", text: "Integrasi QR Code / tag NFC dan modul RSVP berbasis web" },
+      { key: "B", text: "Pengaturan warna teks statis pada brosur PDF" },
+      { key: "C", text: "Pengiriman berkas cetak mentah tanpa tautan web" },
+      { key: "D", text: "Penggunaan file instalasi aplikasi berukuran > 300 MB" }
     ],
     correctAnswer: "A",
-    explanation: "IC MAX485 mengubah sinyal serial UART mikrokontroler menjadi sinyal diferensial RS-485 yang menjadi standar komunikasi DMX-512 pada lampu panggung profesional."
+    explanation: "Kombinasi QR Code / tag NFC memicu tautan Web AR secara instan di browser ponsel tamu, sedangkan modul RSVP web langsung merekam konfirmasi kehadiran tamu ke basis data acara."
   },
   {
     id: 12,
@@ -179,13 +179,13 @@ export const quizQuestionsData = [
       { key: "D", text: "Hibah gratis tanpa layanan" }
     ],
     correctAnswer: "B",
-    explanation: "Value-Based Pricing menetapkan harga produk berdasarkan seberapa besar manfaat, penghematan biaya, dan pemecahan masalah yang diterima pelanggan."
+    explanation: "Value-Based Pricing menetapkan harga produk berdasarkan seberapa besar manfaat, penghematan biaya, dan pengalaman unik yang dirasakan pelanggan."
   },
   {
     id: 14,
     moduleId: 5,
     moduleTitle: "Modul 5 (Minggu 14–15): Finalisasi & Kelayakan Usaha",
-    question: "Skema aliran pendapatan (Revenue Streams) yang memadukan penjualan unit perangkat keras IoT Smart Event Access Controller dengan biaya langganan pemeliharaan dasbor acara dikategorikan sebagai...",
+    question: "Skema aliran pendapatan (Revenue Streams) yang memadukan penjualan paket cetak kartu phygital Undangan Digital Web AR dengan biaya langganan sistem manajemen tamu serta dasbor RSVP acara dikategorikan sebagai...",
     options: [
       { key: "A", text: "Hybrid revenue model (asset sale + recurring subscription)" },
       { key: "B", text: "Donasi sukarela" },
@@ -193,7 +193,7 @@ export const quizQuestionsData = [
       { key: "D", text: "Penjualan bahan mentah" }
     ],
     correctAnswer: "A",
-    explanation: "Penggabungan pemasukan dari penjualan perangkat keras sekali bayar dan biaya langganan layanan pemeliharaan sistem/dasbor disebut model pendapatan hibrida (Hybrid revenue model)."
+    explanation: "Penggabungan pemasukan dari penjualan paket produk fisik/cetak sekali bayar dan biaya langganan sistem/dasbor acara berulang disebut model pendapatan hibrida (Hybrid revenue model)."
   },
   {
     id: 15,

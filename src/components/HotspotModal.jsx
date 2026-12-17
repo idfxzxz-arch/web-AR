@@ -25,7 +25,7 @@ export default function HotspotModal({ hotspot, onClose, productName }) {
           
           <div className="flex items-center gap-2 mb-1 text-cyan-400 text-[10px] font-mono uppercase tracking-widest">
             <Cpu className="w-3.5 h-3.5" />
-            <span className="truncate">Hardware Teardown // {productName}</span>
+            <span className="truncate">Inspeksi Komponen // {productName}</span>
           </div>
           <h3 className="text-base sm:text-lg font-bold text-white tracking-tight">
             {hotspot.title}
@@ -37,10 +37,10 @@ export default function HotspotModal({ hotspot, onClose, productName }) {
 
         {/* Content Body */}
         <div className="p-4 sm:p-6 space-y-3 sm:space-y-4 max-h-[78vh] overflow-y-auto">
-          {/* Physical Hardware Part */}
+          {/* Product Component Part */}
           <div className="p-3 bg-zinc-50 rounded-xl border border-zinc-200">
             <div className="text-[10px] font-mono font-bold text-zinc-500 uppercase tracking-wider mb-0.5">
-              Komponen Fisik & Seri Part
+              Komponen / Modul Utama
             </div>
             <div className="text-xs sm:text-sm font-bold text-zinc-900 font-mono">
               {hotspot.component}
@@ -51,7 +51,7 @@ export default function HotspotModal({ hotspot, onClose, productName }) {
           <div className="space-y-1">
             <div className="flex items-center gap-1.5 text-xs font-bold text-blue-900 uppercase tracking-wider">
               <Wrench className="w-3.5 h-3.5 text-blue-600" />
-              <span>Spesifikasi Rekayasa Sirkuit</span>
+              <span>Spesifikasi Teknis & Alur Kerja</span>
             </div>
             <p className="text-[11px] sm:text-xs text-zinc-700 leading-relaxed bg-blue-50/60 p-3 rounded-xl border border-blue-200/80">
               {hotspot.technicalDetail}
@@ -70,7 +70,7 @@ export default function HotspotModal({ hotspot, onClose, productName }) {
               </p>
               <div className="text-[10px] sm:text-[11px] text-emerald-800 mt-2 flex items-center gap-1.5 pt-2 border-t border-emerald-200/60">
                 <CheckCircle className="w-3.5 h-3.5 flex-shrink-0 text-emerald-600" />
-                <span>Titik ini menghubungkan logika sirkuit dengan efisiensi biaya operasional.</span>
+                <span>Titik ini menghubungkan fitur teknis dengan efisiensi biaya dan nilai bisnis.</span>
               </div>
             </div>
           </div>

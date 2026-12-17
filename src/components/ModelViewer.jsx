@@ -267,6 +267,7 @@ export default function ModelViewer({ product, onSelectHotspot }) {
           ar
           ar-modes="webxr scene-viewer quick-look"
           ar-scale="auto"
+          autoplay
           camera-controls
           touch-action="pan-y"
           auto-rotate={autoRotate}

@@ -32,8 +32,8 @@ export default function App() {
       const prodParam = params.get('product');
       if (prodParam && validIds.has(prodParam)) return prodParam;
     }
-    const stored = getItem(STORAGE_KEYS.ACTIVE_PRODUCT, 'lighting-controller');
-    return validIds.has(stored) ? stored : 'lighting-controller';
+    const stored = getItem(STORAGE_KEYS.ACTIVE_PRODUCT, 'ar-popup-card');
+    return validIds.has(stored) ? stored : 'ar-popup-card';
   });
 
   // Keep active product persisted

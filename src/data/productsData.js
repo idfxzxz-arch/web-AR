@@ -26,7 +26,7 @@ export const productsData = [
     usdzUrl: "/models/ar-popup-card.usdz",
     poster: "/models/posters/ar-popup-card.jpg",
     cameraDefaults: {
-      orbit: "18deg 66deg auto",
+      orbit: "10deg 68deg auto",
       target: "auto auto auto"
     },
     hotspots: [

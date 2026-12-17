@@ -110,10 +110,27 @@ export default function ModelViewer({ product, onSelectHotspot }) {
         setLoadingError(true);
       };
 
+      let activeVideoEl = null;
+
       const handleLoad = () => {
         setLoadingError(false);
         viewer.cameraOrbit = defaultOrbit;
         viewer.cameraTarget = 'auto auto auto';
+
+        // Bind live MP4 video overlay onto 3D VideoScreenMat stand next to the 3D card
+        try {
+          if (typeof viewer.createVideoTexture === 'function' && viewer.model?.materials) {
+            const videoMat = viewer.model.materials.find((m) => m.name === 'VideoScreenMat');
+            if (videoMat) {
+              const videoTex = viewer.createVideoTexture('/videos/steven-bunga-overlay.mp4');
+              activeVideoEl = videoTex?.source?.element || null;
+              videoMat.pbrMetallicRoughness?.baseColorTexture?.setTexture(videoTex);
+              videoMat.emissiveTexture?.setTexture(videoTex);
+            }
+          }
+        } catch (err) {
+          console.warn('VideoTexture bind fallback to poster:', err);
+        }
       };
 
       viewer.addEventListener('camera-change', handleCameraChange);
@@ -124,6 +141,9 @@ export default function ModelViewer({ product, onSelectHotspot }) {
         viewer.removeEventListener('camera-change', handleCameraChange);
         viewer.removeEventListener('error', handleError);
         viewer.removeEventListener('load', handleLoad);
+        if (activeVideoEl && typeof activeVideoEl.pause === 'function') {
+          activeVideoEl.pause();
+        }
       };
     }
   }, [product, defaultOrbit]);

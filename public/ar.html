@@ -334,6 +334,24 @@
     const viewer = document.getElementById('main-viewer');
     viewer.src = prod.glb;
     viewer.iosSrc = prod.usdz;
+    viewer.addEventListener('load', () => {
+      try {
+        if (typeof viewer.createVideoTexture === 'function' && viewer.model && viewer.model.materials) {
+          const videoMat = viewer.model.materials.find((m) => m.name === 'VideoScreenMat');
+          if (videoMat) {
+            const videoTex = viewer.createVideoTexture(`${origin}/videos/steven-bunga-overlay.mp4`);
+            if (videoMat.pbrMetallicRoughness && videoMat.pbrMetallicRoughness.baseColorTexture) {
+              videoMat.pbrMetallicRoughness.baseColorTexture.setTexture(videoTex);
+            }
+            if (videoMat.emissiveTexture) {
+              videoMat.emissiveTexture.setTexture(videoTex);
+            }
+          }
+        }
+      } catch (e) {
+        console.warn('VideoTexture fallback:', e);
+      }
+    });
 
     // Device detection
     const ua = navigator.userAgent || navigator.vendor || window.opera;

@@ -29,7 +29,7 @@ export default function ArGalleryPage({ activeProductId, setActiveProductId, set
   );
   const [activeHotspot, setActiveHotspot] = useState(null);
   const [mobileTab, setMobileTab] = useState('specs'); // 'specs' or 'business'
-  const [scanContentMode, setScanContentMode] = useState('3d'); // '3d' or 'video'
+  const [scanContentMode, setScanContentMode] = useState('both'); // 'both', '3d', or 'video'
   const [videoPlaying, setVideoPlaying] = useState(false);
 
   useEffect(() => {
@@ -112,142 +112,182 @@ export default function ArGalleryPage({ activeProductId, setActiveProductId, set
             </span>
           </div>
         </div>
-        <div className="flex items-center gap-1.5 bg-zinc-200/80 p-1 rounded-lg font-mono text-[11px] shrink-0">
+        <div className="flex flex-wrap items-center gap-1.5 bg-zinc-200/80 p-1 rounded-lg font-mono text-[11px] shrink-0">
+          <button
+            onClick={() => setScanContentMode('both')}
+            className={`px-2.5 py-1.5 rounded-md font-bold flex items-center gap-1.5 transition-all ${
+              scanContentMode === 'both'
+                ? 'bg-zinc-950 text-white shadow-sm'
+                : 'text-zinc-600 hover:text-zinc-900'
+            }`}
+          >
+            <Layers className="w-3.5 h-3.5 text-cyan-400" />
+            <span>Berdampingan (3D + Video)</span>
+          </button>
           <button
             onClick={() => setScanContentMode('3d')}
-            className={`px-3 py-1.5 rounded-md font-bold flex items-center gap-1.5 transition-all ${
+            className={`px-2.5 py-1.5 rounded-md font-bold flex items-center gap-1.5 transition-all ${
               scanContentMode === '3d'
                 ? 'bg-zinc-950 text-cyan-300 shadow-sm'
                 : 'text-zinc-600 hover:text-zinc-900'
             }`}
           >
             <Sparkles className="w-3.5 h-3.5" />
-            <span>Animasi 3D (Web AR)</span>
+            <span>Fokus 3D AR</span>
           </button>
           <button
             onClick={() => setScanContentMode('video')}
-            className={`px-3 py-1.5 rounded-md font-bold flex items-center gap-1.5 transition-all ${
+            className={`px-2.5 py-1.5 rounded-md font-bold flex items-center gap-1.5 transition-all ${
               scanContentMode === 'video'
                 ? 'bg-zinc-950 text-amber-300 shadow-sm'
                 : 'text-zinc-600 hover:text-zinc-900'
             }`}
           >
             <Film className="w-3.5 h-3.5" />
-            <span>Konten Video Personal</span>
+            <span>Fokus Video Overlay</span>
           </button>
         </div>
       </div>
 
-      {/* 3D Calibration Viewport OR Video Personal Preview */}
-      {scanContentMode === '3d' ? (
-        <div className="space-y-1.5 sm:space-y-2">
-          <div className="flex justify-between items-center px-1 text-[10px] sm:text-xs font-mono">
-            <span className="font-bold text-zinc-700 uppercase tracking-wider flex items-center gap-1.5">
-              <Box className="w-3.5 h-3.5 text-zinc-900 shrink-0" />
-              <span>OPSI 2: VISUALISASI &amp; ANIMASI 3D PASANGAN PENGANTIN</span>
-            </span>
-            <span className="text-zinc-500 text-[10px] sm:text-xs whitespace-nowrap">
-              DIM: <strong className="text-zinc-900 font-bold">{selectedProduct.dimensions}</strong>
-            </span>
-          </div>
-
-          <ModelViewer 
-            product={selectedProduct} 
-            onSelectHotspot={(hotspot) => setActiveHotspot(hotspot)} 
-          />
-        </div>
-      ) : (
-        <div className="bg-zinc-950 rounded-2xl border border-zinc-800 p-4 sm:p-6 text-white space-y-4 shadow-lg">
-          <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-zinc-800 pb-3">
-            <div>
-              <span className="text-[10px] font-mono font-bold text-amber-400 uppercase tracking-wider">
-                OPSI 1 SCAN QR // KONTEN VIDEO PERSONAL WD IT
+      {/* Side-by-Side (Default) or Focused 3D Calibration Viewport + AR Video Overlay */}
+      <div className={scanContentMode === 'both' ? 'grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch' : 'space-y-4'}>
+        {(scanContentMode === 'both' || scanContentMode === '3d') && (
+          <div className={`${scanContentMode === 'both' ? 'xl:col-span-7' : ''} flex flex-col space-y-1.5 sm:space-y-2`}>
+            <div className="flex justify-between items-center px-1 text-[10px] sm:text-xs font-mono">
+              <span className="font-bold text-zinc-700 uppercase tracking-wider flex items-center gap-1.5">
+                <Box className="w-3.5 h-3.5 text-zinc-900 shrink-0" />
+                <span>OPSI 2: VISUALISASI &amp; ANIMASI 3D (TIER PREMIUM)</span>
               </span>
-              <h3 className="text-base sm:text-lg font-bold text-white mt-0.5">
-                Pratinjau Video Ucapan &amp; Undangan Digital — Steven &amp; Bunga
-              </h3>
+              <span className="text-zinc-500 text-[10px] sm:text-xs whitespace-nowrap">
+                DIM: <strong className="text-zinc-900 font-bold">{selectedProduct.dimensions}</strong>
+              </span>
             </div>
-            <a
-              href="https://rsvp.wdgroupcompany.biz.id/invitation/steven-bunga?theme=split-floral&demo=true"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-300 hover:bg-amber-500/25 font-mono text-[11px] font-bold self-start sm:self-auto"
-            >
-              <span>Buka Demo RSVP Live WD IT</span>
-              <ExternalLink className="w-3.5 h-3.5" />
-            </a>
-          </div>
 
-          <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-center">
-            <div className="md:col-span-7 relative rounded-xl overflow-hidden border border-amber-500/30 bg-gradient-to-br from-[#231910] via-[#18120c] to-zinc-950 aspect-video flex flex-col items-center justify-center p-5 text-center">
-              <div className="text-[10px] font-mono uppercase tracking-[0.22em] text-amber-300/80 mb-1.5">
-                AR Video Overlay // Menempel di Atas Kartu Cetak (.mp4 30–60 dtk)
+            <div className="flex-1 flex flex-col">
+              <ModelViewer 
+                product={selectedProduct} 
+                onSelectHotspot={(hotspot) => setActiveHotspot(hotspot)} 
+              />
+            </div>
+
+            {/* Compact Ketentuan Opsi 2 (3D AR) */}
+            <div className="bg-zinc-950 text-zinc-200 rounded-xl p-3 border border-zinc-800 text-[11px] flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+              <div>
+                <span className="font-mono font-bold text-cyan-400 uppercase text-[10px] block">
+                  Ketentuan AR 3D Miniatur (Value-Based Pricing)
+                </span>
+                <p className="text-zinc-300 leading-snug mt-0.5">
+                  Model Blender <em>stylized low-poly</em> (.glb Draco &le; 5 MB &amp; .usdz iOS) dengan animasi salam, aksen partikel ringan, &amp; <em>floating text</em> 360° tanpa instalasi aplikasi.
+                </p>
               </div>
-              <div className="text-2xl sm:text-3xl font-serif font-bold text-[#f5ecd9] tracking-wide">
-                Steven &amp; Bunga
-              </div>
-              <p className="text-xs text-amber-200/80 mt-1 font-mono">
-                Sapaan Lisan Pengantin • Cuplikan Pre-Wedding • Graha Saba Buana, 12 Des 2026
-              </p>
-              <div className="mt-3.5 flex flex-wrap items-center justify-center gap-2">
-                <button
-                  onClick={() => setVideoPlaying((prev) => !prev)}
-                  className="px-4 py-2 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-mono text-xs font-bold flex items-center gap-1.5 transition-colors"
-                >
-                  <Film className="w-3.5 h-3.5" />
-                  <span>{videoPlaying ? 'Jeda Simulasi Overlay' : 'Putar AR Video Overlay'}</span>
-                </button>
-                <a
-                  href="https://maps.google.com/?q=Graha+Saba+Buana+Solo"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-emerald-300 font-mono text-[11px] font-bold border border-emerald-500/30"
-                >
-                  Overlay: Buka Google Maps
-                </a>
+              <span className="font-mono text-[10px] px-2.5 py-1 rounded bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 font-bold shrink-0 self-start sm:self-center">
+                Paket Tier Premium
+              </span>
+            </div>
+          </div>
+        )}
+
+        {(scanContentMode === 'both' || scanContentMode === 'video') && (
+          <div className={`${scanContentMode === 'both' ? 'xl:col-span-5' : ''} bg-zinc-950 rounded-2xl border border-zinc-800 p-4 text-white flex flex-col justify-between gap-3.5 shadow-lg`}>
+            <div className="space-y-3">
+              <div className="flex flex-wrap items-start justify-between gap-2 border-b border-zinc-800 pb-2.5">
+                <div>
+                  <span className="text-[10px] font-mono font-bold text-amber-400 uppercase tracking-wider">
+                    OPSI 1 SCAN QR // AR VIDEO OVERLAY (TIER EKONOMIS)
+                  </span>
+                  <h3 className="text-sm sm:text-base font-bold text-white mt-0.5">
+                    Konten Video Personal — Steven &amp; Bunga
+                  </h3>
+                </div>
                 <a
                   href="https://rsvp.wdgroupcompany.biz.id/invitation/steven-bunga?theme=split-floral&demo=true"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="px-3 py-2 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-cyan-300 font-mono text-[11px] font-bold border border-cyan-500/30"
+                  className="inline-flex items-center gap-1 px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-400/40 text-amber-300 hover:bg-amber-500/25 font-mono text-[10px] font-bold"
                 >
-                  Overlay: Konfirmasi RSVP
+                  <span>Demo RSVP</span>
+                  <ExternalLink className="w-3 h-3" />
                 </a>
               </div>
-              {videoPlaying && (
-                <div className="mt-3 px-3 py-1.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[11px] font-mono">
-                  ▶ Simulasi AR Video Overlay aktif: bingkai .mp4 terputar di atas penanda kartu + tombol cepat Maps &amp; RSVP.
-                </div>
-              )}
-            </div>
 
-            <div className="md:col-span-5 space-y-2.5 text-xs">
-              <div className="p-3 rounded-xl bg-zinc-900 border border-zinc-800 space-y-1">
-                <strong className="text-amber-300 font-mono text-[11px] block">
-                  1. Paket Video Personal (Tier Ekonomis)
-                </strong>
-                <p className="text-zinc-300 leading-relaxed text-[11px]">
-                  Menggunakan 1 berkas <code className="text-amber-200">.mp4</code> ringan (30–60 detik) yang menempel di atas kartu saat dipindai kamera. Cepat diproduksi dari stok video klien &amp; hemat kertas.
+              {/* Video Overlay Card Simulation */}
+              <div className="relative rounded-xl overflow-hidden border border-amber-500/30 bg-gradient-to-br from-[#231910] via-[#18120c] to-zinc-950 p-4 text-center space-y-2.5">
+                <div className="text-[9px] font-mono uppercase tracking-[0.2em] text-amber-300/80">
+                  Video Menempel di Atas Kartu Cetak (.mp4 30–60 dtk)
+                </div>
+                <div className="text-xl sm:text-2xl font-serif font-bold text-[#f5ecd9] tracking-wide">
+                  Steven &amp; Bunga
+                </div>
+                <p className="text-[11px] text-amber-200/80 font-mono">
+                  Sapaan Pengantin • Pre-Wedding • Graha Saba Buana, 12 Des 2026
                 </p>
+
+                <div className="pt-1 flex flex-wrap items-center justify-center gap-1.5">
+                  <button
+                    onClick={() => setVideoPlaying((prev) => !prev)}
+                    className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-mono text-[11px] font-bold flex items-center gap-1.5 transition-colors"
+                  >
+                    <Film className="w-3.5 h-3.5" />
+                    <span>{videoPlaying ? 'Jeda Overlay' : 'Putar Video Overlay'}</span>
+                  </button>
+                  <a
+                    href="https://maps.google.com/?q=Graha+Saba+Buana+Solo"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-emerald-300 font-mono text-[10px] font-bold border border-emerald-500/30"
+                  >
+                    Google Maps
+                  </a>
+                  <a
+                    href="https://rsvp.wdgroupcompany.biz.id/invitation/steven-bunga?theme=split-floral&demo=true"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-cyan-300 font-mono text-[10px] font-bold border border-cyan-500/30"
+                  >
+                    Konfirmasi RSVP
+                  </a>
+                </div>
+
+                {videoPlaying && (
+                  <div className="mt-2 px-2.5 py-1.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-mono">
+                    ▶ Simulasi aktif: bingkai .mp4 terputar di atas marker kartu + tombol cepat Maps &amp; RSVP.
+                  </div>
+                )}
               </div>
-              <div className="p-3 rounded-xl bg-zinc-900 border border-zinc-800 space-y-1">
-                <strong className="text-cyan-300 font-mono text-[11px] block">
-                  2. Bandingkan dengan Paket Animasi 3D (Tier Premium)
-                </strong>
-                <p className="text-zinc-300 leading-relaxed text-[11px]">
-                  Paket 3D memakai miniatur <em>stylized low-poly</em> (<code className="text-cyan-200">.glb/.usdz &lt;= 5 MB</code>) beranimasi salam, partikel &amp; <em>floating text</em> 360° untuk strategi <em>Value-Based Pricing</em>.
-                </p>
+
+              {/* Ketentuan Video Overlay & Perbandingan 2 Tier */}
+              <div className="space-y-2 text-[11px]">
+                <div className="p-2.5 rounded-xl bg-zinc-900 border border-zinc-800 space-y-1">
+                  <strong className="text-amber-300 font-mono text-[10px] uppercase block">
+                    Ketentuan AR Video Overlay (Tier Ekonomis)
+                  </strong>
+                  <ul className="text-zinc-300 space-y-0.5 leading-snug list-disc pl-4">
+                    <li>Bingkai video (.mp4 ringan 30–60 dtk) menempel langsung di atas kartu cetak lewat kamera HP (bukan tab baru).</li>
+                    <li>Berisi sapaan lisan, storytelling <em>pre-wedding</em>, jadwal/lokasi, serta <em>overlay button</em> Google Maps &amp; RSVP.</li>
+                    <li>Produksi cepat &amp; fleksibel mengikuti video klien untuk melatih hitungan <strong>paket harga dasar</strong> di BMC.</li>
+                  </ul>
+                </div>
+
+                <div className="p-2.5 rounded-xl bg-zinc-900/70 border border-zinc-800">
+                  <div className="font-mono text-[10px] font-bold text-cyan-300 uppercase mb-1">
+                    Perbandingan Nilai Bisnis (Technopreneurship)
+                  </div>
+                  <div className="grid grid-cols-2 gap-2 text-[10px]">
+                    <div className="p-2 rounded-lg bg-amber-500/10 border border-amber-500/25">
+                      <span className="font-bold text-amber-300 block">Video Overlay (.mp4)</span>
+                      <span className="text-zinc-300">Tier Ekonomis • Hemat kertas &amp; cepat diproduksi.</span>
+                    </div>
+                    <div className="p-2 rounded-lg bg-cyan-500/10 border border-cyan-500/25">
+                      <span className="font-bold text-cyan-300 block">Animasi 3D (.glb/.usdz)</span>
+                      <span className="text-zinc-300">Tier Premium • Efek <em>wow</em> 360° (<em>Value-Based Pricing</em>).</span>
+                    </div>
+                  </div>
+                </div>
               </div>
-              <button
-                onClick={() => setScanContentMode('3d')}
-                className="w-full py-2 rounded-lg bg-zinc-800 hover:bg-zinc-700 text-cyan-300 font-mono text-[11px] font-bold border border-zinc-700 transition-colors"
-              >
-                ← Kembali ke Visualisasi / Animasi 3D (Web AR)
-              </button>
             </div>
           </div>
-        </div>
-      )}
+        )}
+      </div>
 
       {/* Component Bench Strip (Direct Access) */}
       <div className="bg-white rounded-xl p-3 sm:p-4 border border-zinc-200 space-y-2 sm:space-y-3 shadow-sm">

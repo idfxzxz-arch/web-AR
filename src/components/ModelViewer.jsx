@@ -185,13 +185,13 @@ export default function ModelViewer({ product, onSelectHotspot }) {
       {/* Top Engineering HUD Telemetry Bar */}
       <div className="absolute top-2 left-2 right-2 sm:top-3 sm:left-3 sm:right-3 z-20 flex justify-between items-center gap-1.5 pointer-events-none">
         {/* Device Telemetry Tag */}
-        <div className="pointer-events-auto bg-zinc-900/95 border border-zinc-800 px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg text-white font-mono text-[10px] sm:text-[11px] flex items-center gap-1.5 sm:gap-2 shadow-sm shrink-0">
-          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>
-          <span className="font-bold text-zinc-100">{product.code}</span>
+        <div className="pointer-events-auto bg-zinc-900/95 border border-zinc-800 px-2 py-1 sm:px-3 sm:py-1.5 rounded-lg text-white font-mono text-[10px] sm:text-[11px] flex items-center gap-1.5 sm:gap-2 shadow-sm min-w-0">
+          <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 shrink-0"></span>
+          <span className="font-bold text-zinc-100 shrink-0">{product.code}</span>
           <span className="text-zinc-600 hidden sm:inline">|</span>
-          <span className="text-zinc-400 font-sans hidden sm:inline truncate max-w-[160px]">{product.name}</span>
-          <span className="text-zinc-600 hidden md:inline">|</span>
-          <span className="text-cyan-400 font-semibold hidden md:inline">{product.dimensions}</span>
+          <span className="text-zinc-400 font-sans hidden sm:inline truncate max-w-[140px]">{product.name}</span>
+          <span className="text-zinc-600 hidden 2xl:inline">|</span>
+          <span className="text-cyan-400 font-semibold hidden 2xl:inline shrink-0">{product.dimensions}</span>
         </div>
 
         {/* Camera Preset Quick Viewers */}

@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { 
   Box, 
   Smartphone, 
@@ -30,7 +30,19 @@ export default function ArGalleryPage({ activeProductId, setActiveProductId, set
   const [activeHotspot, setActiveHotspot] = useState(null);
   const [mobileTab, setMobileTab] = useState('specs'); // 'specs' or 'business'
   const [scanContentMode, setScanContentMode] = useState('both'); // 'both', '3d', or 'video'
-  const [videoPlaying, setVideoPlaying] = useState(false);
+  const [videoPlaying, setVideoPlaying] = useState(true);
+  const videoRef = useRef(null);
+
+  const handleToggleVideo = () => {
+    if (!videoRef.current) return;
+    if (videoRef.current.paused) {
+      videoRef.current.play();
+      setVideoPlaying(true);
+    } else {
+      videoRef.current.pause();
+      setVideoPlaying(false);
+    }
+  };
 
   useEffect(() => {
     if (activeProductId) {
@@ -210,49 +222,55 @@ export default function ArGalleryPage({ activeProductId, setActiveProductId, set
                 </a>
               </div>
 
-              {/* Video Overlay Card Simulation */}
-              <div className="relative rounded-xl overflow-hidden border border-amber-500/30 bg-gradient-to-br from-[#231910] via-[#18120c] to-zinc-950 p-4 text-center space-y-2.5">
-                <div className="text-[9px] font-mono uppercase tracking-[0.2em] text-amber-300/80">
-                  Video Menempel di Atas Kartu Cetak (.mp4 30–60 dtk)
+              {/* Real MP4 Video Overlay Player */}
+              <div className="rounded-xl overflow-hidden border border-amber-500/40 bg-black shadow-inner">
+                <div className="relative aspect-video bg-zinc-950">
+                  <video
+                    ref={videoRef}
+                    src="/videos/steven-bunga-overlay.mp4"
+                    poster="/models/textures/popup_card_main.png"
+                    controls
+                    autoPlay
+                    muted
+                    loop
+                    playsInline
+                    onPlay={() => setVideoPlaying(true)}
+                    onPause={() => setVideoPlaying(false)}
+                    className="w-full h-full object-cover"
+                  />
+                  <span className="pointer-events-none absolute top-2 left-2 px-2 py-0.5 rounded bg-black/75 border border-amber-400/40 text-amber-300 font-mono text-[9px] font-bold">
+                    AR VIDEO OVERLAY (.MP4)
+                  </span>
                 </div>
-                <div className="text-xl sm:text-2xl font-serif font-bold text-[#f5ecd9] tracking-wide">
-                  Steven &amp; Bunga
-                </div>
-                <p className="text-[11px] text-amber-200/80 font-mono">
-                  Sapaan Pengantin • Pre-Wedding • Graha Saba Buana, 12 Des 2026
-                </p>
 
-                <div className="pt-1 flex flex-wrap items-center justify-center gap-1.5">
+                {/* Overlay Interactive Action Buttons below video */}
+                <div className="p-2.5 bg-[#1a130c] border-t border-amber-500/20 flex flex-wrap items-center justify-between gap-1.5">
                   <button
-                    onClick={() => setVideoPlaying((prev) => !prev)}
-                    className="px-3 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-mono text-[11px] font-bold flex items-center gap-1.5 transition-colors"
+                    onClick={handleToggleVideo}
+                    className="px-2.5 py-1.5 rounded-lg bg-amber-500 hover:bg-amber-400 text-zinc-950 font-mono text-[10px] font-bold flex items-center gap-1 transition-colors"
                   >
-                    <Film className="w-3.5 h-3.5" />
-                    <span>{videoPlaying ? 'Jeda Overlay' : 'Putar Video Overlay'}</span>
+                    <Film className="w-3 h-3" />
+                    <span>{videoPlaying ? 'Jeda Video' : 'Putar Video'}</span>
                   </button>
-                  <a
-                    href="https://maps.google.com/?q=Graha+Saba+Buana+Solo"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-emerald-300 font-mono text-[10px] font-bold border border-emerald-500/30"
-                  >
-                    Google Maps
-                  </a>
-                  <a
-                    href="https://rsvp.wdgroupcompany.biz.id/invitation/steven-bunga?theme=split-floral&demo=true"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-cyan-300 font-mono text-[10px] font-bold border border-cyan-500/30"
-                  >
-                    Konfirmasi RSVP
-                  </a>
-                </div>
-
-                {videoPlaying && (
-                  <div className="mt-2 px-2.5 py-1.5 rounded-md bg-emerald-500/15 border border-emerald-400/30 text-emerald-300 text-[10px] font-mono">
-                    ▶ Simulasi aktif: bingkai .mp4 terputar di atas marker kartu + tombol cepat Maps &amp; RSVP.
+                  <div className="flex items-center gap-1.5">
+                    <a
+                      href="https://maps.google.com/?q=Graha+Saba+Buana+Solo"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-emerald-300 font-mono text-[10px] font-bold border border-emerald-500/30"
+                    >
+                      Buka Google Maps
+                    </a>
+                    <a
+                      href="https://rsvp.wdgroupcompany.biz.id/invitation/steven-bunga?theme=split-floral&demo=true"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="px-2.5 py-1.5 rounded-lg bg-zinc-900 hover:bg-zinc-800 text-cyan-300 font-mono text-[10px] font-bold border border-cyan-500/30"
+                    >
+                      Konfirmasi RSVP
+                    </a>
                   </div>
-                )}
+                </div>
               </div>
 
               {/* Ketentuan Video Overlay & Perbandingan 2 Tier */}

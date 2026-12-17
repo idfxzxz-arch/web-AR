@@ -1,0 +1,481 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>AR Video Overlay (Scan Kartu) | KREAR — WD IT</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "/vendor/three/build/three.module.js",
+        "three/addons/": "/vendor/three/examples/jsm/"
+      }
+    }
+  </script>
+  <style>
+    * { box-sizing: border-box; }
+    html, body {
+      margin: 0;
+      padding: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      background: #090d16;
+      color: #f8fafc;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    #ar-container {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      z-index: 1;
+    }
+
+    /* Top HUD */
+    .top-hud {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      z-index: 20;
+      padding: 12px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      background: linear-gradient(180deg, rgba(9, 13, 22, 0.85) 0%, rgba(9, 13, 22, 0) 100%);
+      pointer-events: none;
+    }
+    .top-hud > * { pointer-events: auto; }
+
+    .badge-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.85);
+      border: 1px solid rgba(234, 179, 8, 0.45);
+      color: #fde68a;
+      font-size: 11px;
+      font-weight: 700;
+      backdrop-filter: blur(8px);
+      font-family: ui-monospace, Menlo, Consolas, monospace;
+    }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #f59e0b;
+      box-shadow: 0 0 8px #f59e0b;
+    }
+    .dot.locked {
+      background: #10b981;
+      box-shadow: 0 0 10px #10b981;
+    }
+
+    .hud-actions {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .hud-btn {
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(15, 23, 42, 0.85);
+      color: #f8fafc;
+      border-radius: 10px;
+      padding: 7px 11px;
+      font-size: 11px;
+      font-weight: 700;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      backdrop-filter: blur(8px);
+    }
+    .hud-btn.active {
+      border-color: rgba(16, 185, 129, 0.6);
+      background: rgba(6, 78, 59, 0.88);
+      color: #a7f3d0;
+    }
+
+    /* Scanning Reticle Overlay */
+    #scanning-ui, #loading-ui {
+      position: fixed;
+      inset: 0;
+      z-index: 15;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      pointer-events: none;
+      padding: 24px;
+      text-align: center;
+    }
+    #loading-ui {
+      background: rgba(9, 13, 22, 0.92);
+      z-index: 30;
+      pointer-events: auto;
+    }
+    .hidden { display: none !important; }
+
+    .scan-box {
+      width: min(68vw, 250px);
+      height: min(94vw, 350px);
+      border: 2px dashed rgba(234, 179, 8, 0.75);
+      border-radius: 18px;
+      box-shadow: 0 0 0 9999px rgba(9, 13, 22, 0.35);
+      position: relative;
+      display: flex;
+      align-items: flex-end;
+      justify-content: center;
+      padding: 12px;
+    }
+    .scan-label {
+      background: rgba(9, 13, 22, 0.85);
+      color: #fef08a;
+      font-size: 11px;
+      font-weight: 600;
+      padding: 7px 11px;
+      border-radius: 10px;
+      border: 1px solid rgba(234, 179, 8, 0.4);
+      line-height: 1.4;
+    }
+
+    /* Bottom Overlay Buttons Bar (Maps, RSVP, Sound, Card Marker) */
+    .bottom-hud {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 22;
+      padding: 14px 14px calc(14px + env(safe-area-inset-bottom));
+      background: linear-gradient(0deg, rgba(9, 13, 22, 0.94) 0%, rgba(9, 13, 22, 0.75) 75%, rgba(9, 13, 22, 0) 100%);
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      max-width: 560px;
+      margin: 0 auto;
+    }
+    .overlay-title {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: #cbd5e1;
+      padding: 0 2px;
+    }
+    .overlay-title strong { color: #fde68a; }
+
+    .btn-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .action-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      padding: 12px 10px;
+      border-radius: 12px;
+      font-size: 12px;
+      font-weight: 800;
+      text-decoration: none;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease;
+    }
+    .action-btn:active { transform: scale(0.97); }
+    .btn-maps {
+      background: linear-gradient(135deg, #059669 0%, #047857 100%);
+      color: #ecfdf5;
+      border-color: rgba(110, 231, 183, 0.35);
+      box-shadow: 0 4px 14px rgba(5, 150, 105, 0.35);
+    }
+    .btn-rsvp {
+      background: linear-gradient(135deg, #d97706 0%, #b45309 100%);
+      color: #fffbeb;
+      border-color: rgba(253, 230, 138, 0.45);
+      box-shadow: 0 4px 14px rgba(217, 119, 6, 0.35);
+    }
+    .btn-secondary-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 8px;
+    }
+    .btn-ghost {
+      background: rgba(30, 41, 59, 0.85);
+      color: #e2e8f0;
+      border: 1px solid rgba(148, 163, 184, 0.25);
+      padding: 9px 10px;
+      border-radius: 10px;
+      font-size: 11px;
+      font-weight: 700;
+      text-decoration: none;
+      text-align: center;
+      cursor: pointer;
+    }
+
+    /* Marker Modal & Fallback Video Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      z-index: 40;
+      background: rgba(9, 13, 22, 0.92);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+    }
+    .modal-card {
+      background: #111827;
+      border: 1px solid #334155;
+      border-radius: 18px;
+      max-width: 420px;
+      width: 100%;
+      padding: 16px;
+      text-align: center;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+    .modal-card img {
+      width: 100%;
+      max-height: 55vh;
+      object-fit: contain;
+      border-radius: 10px;
+      border: 1px solid rgba(212, 175, 95, 0.4);
+    }
+    .fallback-box {
+      position: fixed;
+      inset: 0;
+      z-index: 18;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 72px 16px 160px;
+      background: radial-gradient(circle at top, #1e160e 0%, #090d16 70%);
+      text-align: center;
+      gap: 10px;
+    }
+    .fallback-box video {
+      width: 100%;
+      max-width: 540px;
+      border-radius: 14px;
+      border: 2px solid rgba(212, 175, 95, 0.5);
+      background: #000;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- MindAR Three Container -->
+  <div id="ar-container"></div>
+
+  <!-- Top HUD -->
+  <div class="top-hud">
+    <div class="badge-pill">
+      <span id="status-dot" class="dot"></span>
+      <span id="status-text">MEMUAT KAMERA AR...</span>
+    </div>
+    <div class="hud-actions">
+      <button id="audio-toggle-btn" class="hud-btn" type="button">🔇 Aktifkan Suara</button>
+      <a href="/?page=ar-gallery" class="hud-btn">← Kembali</a>
+    </div>
+  </div>
+
+  <!-- Loading Overlay -->
+  <div id="loading-ui">
+    <div style="font-size: 28px; margin-bottom: 10px;">📷</div>
+    <div style="font-size: 14px; font-weight: 800; color: #fde68a;">Menyiapkan Kamera Pelacak Kartu (MindAR)</div>
+    <p style="font-size: 12px; color: #94a3b8; max-width: 280px; line-height: 1.5; margin-top: 6px;">
+      Izinkan akses kamera pada browser HP agar video undangan 30 detik dapat menempel langsung di atas kartu cetak.
+    </p>
+  </div>
+
+  <!-- Scanning Reticle -->
+  <div id="scanning-ui" class="hidden">
+    <div class="scan-box">
+      <div class="scan-label">
+        Arahkan kamera ke <strong>Kartu Undangan Split-Floral</strong><br>
+        untuk memunculkan Video AR 30 detik di atas kertas
+      </div>
+    </div>
+  </div>
+
+  <!-- No-Camera Desktop/Permission Fallback -->
+  <div id="fallback-view" class="fallback-box hidden">
+    <div style="font-size: 11px; font-family: monospace; color: #fde68a; font-weight: 700;">
+      MODE PRATINJAU VIDEO OVERLAY (KAMERA TIDAK TERSEDIA / DITOLAK)
+    </div>
+    <video id="fallback-video" src="/videos/steven-bunga-overlay.mp4" controls playsinline loop muted></video>
+    <p style="font-size: 11px; color: #94a3b8; max-width: 440px; margin: 0;">
+      Gunakan kamera smartphone (Android Chrome / iOS Safari) dan arahkan ke <strong style="color: #fff;">Kartu Penanda</strong> agar video menempel langsung di atas kertas kartu fisik.
+    </p>
+  </div>
+
+  <!-- Bottom Persistent Overlay Action Bar inside Full AR Screen -->
+  <div class="bottom-hud">
+    <div class="overlay-title">
+      <span><strong>Steven &amp; Bunga</strong> • 12 Des 2026</span>
+      <span>Overlay AR (30 dtk)</span>
+    </div>
+    <div class="btn-row">
+      <a href="https://maps.google.com/?q=Graha+Saba+Buana+Solo" target="_blank" rel="noopener noreferrer" class="action-btn btn-maps">
+        <span>📍 Buka Google Maps</span>
+      </a>
+      <a href="https://rsvp.wdgroupcompany.biz.id/invitation/steven-bunga?theme=split-floral&demo=true" target="_blank" rel="noopener noreferrer" class="action-btn btn-rsvp">
+        <span>💌 Konfirmasi RSVP</span>
+      </a>
+    </div>
+    <div class="btn-secondary-row">
+      <button id="show-marker-btn" type="button" class="btn-ghost">🖨 Lihat / Unduh Kartu Marker</button>
+      <a href="/ar.html" class="btn-ghost">🧊 Buka Mode 3D Web AR</a>
+    </div>
+  </div>
+
+  <!-- Printable Card Marker Modal -->
+  <div id="marker-modal" class="modal-backdrop hidden">
+    <div class="modal-card">
+      <div style="display: flex; justify-content: space-between; align-items: center;">
+        <strong style="font-size: 13px; color: #fde68a;">Kartu Undangan Penanda (Marker AR)</strong>
+        <button id="close-marker-btn" type="button" class="hud-btn" style="padding: 4px 9px;">✕</button>
+      </div>
+      <img src="/models/card-marker.png" alt="Kartu Undangan Split-Floral Penanda AR" />
+      <p style="font-size: 11px; color: #cbd5e1; margin: 0; line-height: 1.45;">
+        Cetak kartu ini atau tampilkan di layar laptop, lalu arahkan kamera HP pada halaman ini ke gambar kartu untuk mengunci video 30 detik di atasnya.
+      </p>
+      <a href="/models/card-marker.png" download="Kartu-Undangan-WD-IT-Marker.png" class="action-btn btn-rsvp" style="padding: 10px;">
+        ⬇ Unduh Kartu Cetak (PNG Siap Scan)
+      </a>
+    </div>
+  </div>
+
+  <!-- Hidden DOM Video Element bound to MindAR 3D Plane -->
+  <video
+    id="ar-video-el"
+    src="/videos/steven-bunga-overlay.mp4"
+    preload="auto"
+    loop
+    muted
+    playsinline
+    webkit-playsinline
+    style="position: fixed; bottom: 0; left: 0; width: 1px; height: 1px; opacity: 0.01; pointer-events: none;"
+  ></video>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { MindARThree } from '/vendor/mindar/mindar-image-three.prod.js';
+
+    const statusDot = document.getElementById('status-dot');
+    const statusText = document.getElementById('status-text');
+    const loadingUi = document.getElementById('loading-ui');
+    const scanningUi = document.getElementById('scanning-ui');
+    const audioBtn = document.getElementById('audio-toggle-btn');
+    const videoEl = document.getElementById('ar-video-el');
+    const fallbackView = document.getElementById('fallback-view');
+    const fallbackVideo = document.getElementById('fallback-video');
+
+    const markerModal = document.getElementById('marker-modal');
+    document.getElementById('show-marker-btn').addEventListener('click', () => markerModal.classList.remove('hidden'));
+    document.getElementById('close-marker-btn').addEventListener('click', () => markerModal.classList.add('hidden'));
+
+    let isMuted = true;
+    const syncAudioButton = () => {
+      audioBtn.textContent = isMuted ? '🔇 Aktifkan Suara' : '🔊 Suara Aktif';
+      audioBtn.classList.toggle('active', !isMuted);
+    };
+    audioBtn.addEventListener('click', () => {
+      isMuted = !isMuted;
+      videoEl.muted = isMuted;
+      fallbackVideo.muted = isMuted;
+      if (!isMuted) {
+        if (!fallbackView.classList.contains('hidden')) {
+          fallbackVideo.play().catch(() => {});
+        } else {
+          videoEl.play().catch(() => {});
+        }
+      }
+      syncAudioButton();
+    });
+    syncAudioButton();
+
+    const startAR = async () => {
+      try {
+        const mindarThree = new MindARThree({
+          container: document.querySelector('#ar-container'),
+          imageTargetSrc: '/models/card-target.mind',
+          uiScanning: '#scanning-ui',
+          uiLoading: '#loading-ui',
+          filterMinCF: 0.0005,
+          filterBeta: 0.01
+        });
+
+        const { renderer, scene, camera } = mindarThree;
+        const anchor = mindarThree.addAnchor(0);
+
+        const texture = new THREE.VideoTexture(videoEl);
+        if (THREE.SRGBColorSpace && 'colorSpace' in texture) {
+          texture.colorSpace = THREE.SRGBColorSpace;
+        } else if (THREE.sRGBEncoding) {
+          texture.encoding = THREE.sRGBEncoding;
+        }
+
+        // Gold border backdrop slightly behind video overlay
+        const borderGeo = new THREE.PlaneGeometry(1.04, 0.6025);
+        const borderMat = new THREE.MeshBasicMaterial({ color: 0xc6a253 });
+        const borderMesh = new THREE.Mesh(borderGeo, borderMat);
+        borderMesh.position.set(0, 0.06, 0.01);
+        anchor.group.add(borderMesh);
+
+        // 16:9 AR Video Overlay plane locked above printed invitation card
+        const planeGeo = new THREE.PlaneGeometry(1.0, 0.5625);
+        const planeMat = new THREE.MeshBasicMaterial({ map: texture });
+        const videoMesh = new THREE.Mesh(planeGeo, planeMat);
+        videoMesh.position.set(0, 0.06, 0.02);
+        anchor.group.add(videoMesh);
+
+        anchor.onTargetFound = () => {
+          statusDot.classList.add('locked');
+          statusText.textContent = 'KARTU TERDETEKSI • VIDEO AR AKTIF';
+          videoEl.muted = isMuted;
+          videoEl.play().catch(() => {});
+        };
+
+        anchor.onTargetLost = () => {
+          statusDot.classList.remove('locked');
+          statusText.textContent = 'MENCARI KARTU PENANDA...';
+          videoEl.pause();
+        };
+
+        await mindarThree.start();
+        loadingUi.classList.add('hidden');
+        scanningUi.classList.remove('hidden');
+        statusText.textContent = 'ARAHKAN KAMERA KE KARTU';
+
+        renderer.setAnimationLoop(() => {
+          renderer.render(scene, camera);
+        });
+      } catch (err) {
+        console.warn('MindAR camera start failed, switching to preview fallback:', err);
+        loadingUi.classList.add('hidden');
+        scanningUi.classList.add('hidden');
+        statusText.textContent = 'MODE PRATINJAU (NON-KAMERA)';
+        fallbackView.classList.remove('hidden');
+        fallbackVideo.play().catch(() => {});
+      }
+    };
+
+    startAR();
+  </script>
+</body>
+</html>

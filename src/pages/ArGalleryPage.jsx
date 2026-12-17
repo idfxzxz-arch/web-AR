@@ -122,8 +122,24 @@ export default function ArGalleryPage({ activeProductId, setActiveProductId, set
               </span>
             </div>
             <p className="text-zinc-300 leading-snug">
-              Video personal (.mp4 terkompresi ringan 30–60 detik) tampil langsung di layar AR samping kartu—berisi sapaan pengantin, storytelling, jadwal &amp; lokasi, serta tautan cepat <a href="https://maps.google.com/?q=Graha+Saba+Buana+Solo" target="_blank" rel="noopener noreferrer" className="text-emerald-300 underline">Google Maps</a> dan <a href="https://rsvp.wdgroupcompany.biz.id/invitation/steven-bunga?theme=split-floral&demo=true" target="_blank" rel="noopener noreferrer" className="text-cyan-300 underline">RSVP</a>.
+              Video personal (.mp4 beraudio 30 detik) menempel langsung saat memindai kartu cetak maupun tampil di layar 3D—lengkap dengan <a href="https://maps.google.com/?q=Graha+Saba+Buana+Solo" target="_blank" rel="noopener noreferrer" className="text-emerald-300 underline">Google Maps</a> dan <a href="https://rsvp.wdgroupcompany.biz.id/invitation/steven-bunga?theme=split-floral&demo=true" target="_blank" rel="noopener noreferrer" className="text-cyan-300 underline">RSVP</a>.
             </p>
+            <div className="pt-1 flex flex-wrap items-center gap-2">
+              <a
+                href="/ar-video.html"
+                className="px-2.5 py-1 rounded-md bg-amber-500 hover:bg-amber-400 text-zinc-950 font-mono text-[10px] font-bold transition-colors"
+              >
+                📷 Scan Kartu Fisik (MindAR)
+              </a>
+              <a
+                href="/models/card-marker.png"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="px-2.5 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 text-amber-200 border border-amber-500/30 font-mono text-[10px] font-bold transition-colors"
+              >
+                🖨 Lihat / Cetak Kartu Marker
+              </a>
+            </div>
           </div>
 
           <div className="bg-zinc-950 text-zinc-200 rounded-xl p-3 border border-zinc-800 flex flex-col justify-between gap-1.5">

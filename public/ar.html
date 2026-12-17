@@ -259,16 +259,6 @@
         </p>
       </div>
 
-      <!-- Opsi 1: Video Personal Interactive Toggle -->
-      <button id="video-option-btn" type="button" class="ar-launch-btn" style="background: #3f2b12; border-color: #eab308; color: #fef08a; font-size: 12px; padding: 12px 14px; box-shadow: none;">
-        <span>🎬 Opsi 1: Pratinjau AR Video Overlay (Tier Ekonomis)</span>
-      </button>
-      <div id="video-option-card" class="lens-notice hidden" style="background: rgba(234, 179, 8, 0.1); border-color: rgba(234, 179, 8, 0.4); color: #fef3c7;">
-        <strong>🎬 AR Video Overlay (.mp4) — Steven &amp; Bunga</strong><br>
-        <video src="/videos/steven-bunga-overlay.mp4" poster="/models/textures/popup_card_main.png" controls muted loop playsinline style="width: 100%; border-radius: 8px; margin: 8px 0; background: #000;"></video>
-        Saat QR/marker dipindai, bingkai video sapaan pengantin &amp; cuplikan pre-wedding menempel langsung di atas kartu cetak lengkap dengan tombol overlay <strong>Buka Google Maps</strong> &amp; <strong>RSVP</strong>, atau pilih <strong>AR 3D Miniatur (Tier Premium)</strong> di atas.
-      </div>
-
       <!-- Live WD Group Digital Invitation Link -->
       <a href="https://rsvp.wdgroupcompany.biz.id/invitation/steven-bunga?theme=split-floral&demo=true" target="_blank" rel="noopener noreferrer" class="ar-launch-btn" style="background: #2c2217; border-color: #c6a253; color: #f5f0e6; font-size: 12px; padding: 12px 14px; box-shadow: none;">
         <span>💌 Buka Undangan Web & RSVP (Steven & Bunga)</span>
@@ -308,14 +298,6 @@
         glb: `${origin}/models/ar-popup-card.glb`
       }
     };
-
-    const videoOptionBtn = document.getElementById('video-option-btn');
-    const videoOptionCard = document.getElementById('video-option-card');
-    if (videoOptionBtn && videoOptionCard) {
-      videoOptionBtn.addEventListener('click', () => {
-        videoOptionCard.classList.toggle('hidden');
-      });
-    }
 
     // Parse URL params
     const params = new URLSearchParams(window.location.search);

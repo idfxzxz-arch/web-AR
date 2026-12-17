@@ -20,10 +20,10 @@ export default function TutorialPage({ setActivePage }) {
       title: "Studi Kasus & Fotogrametri",
       subtitle: "Pengukuran Fisik & Dokumentasi 360°",
       icon: Camera,
-      content: `Langkah awal digitalisasi produk undangan digital phygital adalah menyiapkan acuan ukuran fisik dan konsep visual 3D di workshop PT WD Group Solo:
-- **Pengukuran Proporsi Nyata**: Menentukan ukuran standar kartu undangan A5 (15 × 21 cm) dan tinggi miniatur *pop-up* venue 3D (12 cm) agar saat diproyeksikan skala 1:1 di meja tampak proporsional.
-- **Referensi Visual & Tekstur**: Mengumpulkan palet warna, ornamen tipografi undangan, ikon NFC, serta kode QR yang tajam untuk ditempel sebagai tekstur permukaan kartu.
-- **Sketsa Struktur Pop-Up 3D**: Merancang tata letak objek arsitektur/pelaminan panggung mini 3D yang muncul di atas kartu.`
+      content: `Langkah awal digitalisasi produk Undangan Digital Berbasis AR (studi kasus WD IT) adalah menyiapkan acuan ukuran fisik dan konsep visual 3D di PT WD Group Solo:
+- **Pengukuran Proporsi Nyata**: Menentukan ukuran kartu cetak ringkas (15 × 21 cm) dengan tinggi total komposisi 3D sekitar 15 cm beserta layar video 16:9 di sampingnya agar proporsional saat diproyeksikan skala 1:1 di atas meja.
+- **Referensi Visual & Tekstur**: Mengumpulkan palet warna Split-Floral (espresso & emas champagne), tipografi undangan Steven & Bunga, kode QR dinamis, serta aset kartu RSVP & peta lokasi.
+- **Sketsa Struktur Kartu & Layar AR**: Merancang tata letak kartu berdiri Split-Floral, cincin emas berputar, kartu RSVP & peta melayang, serta dudukan layar AR Video Overlay (.mp4).`
     },
     {
       step: 2,
@@ -31,9 +31,9 @@ export default function TutorialPage({ setActivePage }) {
       subtitle: "Retopologi, Beveling, & UV Mapping",
       icon: Layers,
       content: `Model 3D mentah yang terlalu padat membuat halaman web lambat dimuat. Diperlukan pemodelan efisien (*low-poly*) di Blender 4.x:
-- **Target Poligon Rendah**: Pertahankan jumlah poligon di bawah 20.000 segitiga (*triangles*) agar dapat dirender pada 60 FPS di ponsel Android kelas menengah.
-- **Komponen Modular**: Pisahkan bagian utama seperti dasar kartu undangan, struktur *pop-up* pelaminan 3D, pemicu NFC, tombol RSVP, dan pin navigasi peta agar mudah diatur materialnya.
-- **UV Unwrapping Efisien**: Menandai *Seam* dan melakukan unwrap dengan memaksimalkan penggunaan area peta tekstur (0–1 UV space) sehingga tulisan undangan dan kode QR terbaca tajam.`
+- **Target Poligon Rendah**: Pertahankan jumlah poligon di bawah 20.000 segitiga (*triangles*) agar dapat dirender pada 60 FPS di ponsel Android maupun iPhone.
+- **Komponen Modular**: Pisahkan bagian utama seperti dasar kartu ber-QR, panel Split-Floral, cincin berputar, kartu RSVP & peta lokasi 3D, serta dudukan layar video 16:9 (\`VideoScreenMat\`).
+- **UV Unwrapping Efisien**: Menandai *Seam* dan memaksimalkan area peta tekstur (0–1 UV space) sehingga tulisan undangan, kode QR, dan tampilan layar video terbaca tajam.`
     },
     {
       step: 3,
@@ -51,9 +51,9 @@ export default function TutorialPage({ setActivePage }) {
       subtitle: "WebXR, Android Scene Viewer, & iOS Safari Quick Look",
       icon: Code,
       content: `Agar prototipe dapat diproyeksikan langsung di atas meja kelas tanpa menginstal file APK:
-- **Konversi ke USDZ**: Gunakan alat Apple \`usdzconvert\` atau pustaka web untuk menghasilkan format .usdz yang terbaca langsung oleh AR Quick Look di Safari iOS.
-- **Implementasi Google Model Viewer**: Pasang tag kustom \`<model-viewer>\` dengan atribut \`ar-modes="webxr scene-viewer quick-look"\`.
-- **Penempatan Titik Komponen Spasial**: Tambahkan atribut \`slot="hotspot-X"\` lengkap dengan \`data-position\` dan \`data-normal\` koordinat 3D di atas titik QR/NFC, miniatur *pop-up*, panel RSVP, dan fitur bisnis lainnya.`
+- **Konversi ke USDZ**: Menghasilkan format \`.usdz\` beranimasi agar terbaca langsung oleh Apple AR Quick Look di Safari iOS (termasuk rangkaian *slide* layar undangan).
+- **Implementasi Google Model Viewer**: Pasang tag kustom \`<model-viewer>\` dengan atribut \`ar-modes="webxr scene-viewer quick-look"\` dan ikatkan tekstur video \`.mp4\` ke \`VideoScreenMat\`.
+- **Penempatan Titik Komponen Spasial**: Tambahkan atribut \`slot="hotspot-X"\` lengkap dengan \`data-position\` dan \`data-normal\` koordinat 3D di atas titik QR/barcode, panel Split-Floral & video, kartu RSVP, dan peta lokasi.`
     }
   ];
 
@@ -70,7 +70,7 @@ export default function TutorialPage({ setActivePage }) {
             Pipeline Digitalisasi 3D & Deployment Web AR
           </h1>
           <p className="text-xs text-zinc-400 leading-relaxed">
-            Panduan teknis langkah demi langkah mengubah konsep produk undangan digital phygital PT WD Group Solo menjadi aset 3D WebXR berstandar web dengan ukuran berkas di bawah 5 MB.
+            Panduan teknis langkah demi langkah mengubah studi kasus Undangan Digital WD IT (PT WD Group Solo) menjadi aset 3D &amp; layar Video Overlay WebXR dengan ukuran berkas di bawah 5 MB.
           </p>
         </div>
       </div>

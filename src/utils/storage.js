@@ -1,11 +1,21 @@
 // Storage keys
 export const STORAGE_KEYS = {
-  BMC_DATA: 'krear_bmc_data',
+  BMC_DATA: 'krear_bmc_data_undangan_v2',
   QUIZ_RESULT: 'krear_quiz_result',
   ASSESSMENT_RADAR: 'krear_assessment_radar',
   ACTIVE_PRODUCT: 'krear_active_product_id',
   COMPLETED_MODULES: 'krear_completed_modules'
 };
+
+// Bersihkan cache BMC versi lama (3 produk IoT) secara otomatis agar tidak tampil lagi
+if (typeof window !== 'undefined' && typeof localStorage !== 'undefined') {
+  try {
+    const legacyBmc = localStorage.getItem('krear_bmc_data');
+    if (legacyBmc) localStorage.removeItem('krear_bmc_data');
+  } catch {
+    // ignore storage access error
+  }
+}
 
 /**
  * Get item from LocalStorage with fallback

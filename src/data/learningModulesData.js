@@ -6,10 +6,10 @@ export const learningModulesData = [
     title: "Identifikasi Peluang Bisnis Digital & Business Model Canvas (BMC)",
     badge: "Peluang Usaha & BMC",
     duration: "2 x 150 Menit",
-    summary: "Memahami perbedaan usaha konvensional dan technopreneurship, mencari peluang usaha dari masalah nyata pada layanan PT WD Group Solo, serta menuangkannya ke dalam 9 blok Business Model Canvas (LK-01).",
+    summary: "Memahami perbedaan usaha konvensional dan technopreneurship, mencari peluang usaha dari studi kasus nyata Undangan Digital Berbasis AR (Lini Layanan WD IT — PT WD Group Solo), serta menuangkannya ke dalam 9 blok Business Model Canvas (LK-01).",
     objectives: [
       "Membedakan karakteristik kewirausahaan biasa dengan technopreneurship.",
-      "Menemukan peluang produk teknologi/phygital dari masalah operasional 6 divisi aktif PT WD Group Solo.",
+      "Menemukan peluang inovasi digital pada 1 produk studi kasus nyata: Undangan Digital Berbasis AR (Lini Layanan WD IT, PT WD Group Solo).",
       "Menyusun draf awal 9 blok Business Model Canvas (BMC) pada menu BMC Workspace dan Lembar Kerja LK-01."
     ],
     sections: [
@@ -84,14 +84,14 @@ Fokus utama modul **KREAR** bukan sekadar membuat undangan untuk dijual, melaink
         heading: "1. Pihak Pendukung di Ekosistem Startup",
         content: `Usaha rintisan (startup) tidak berjalan sendirian. Di sekitarnya ada ekosistem yang saling membantu:
 - **Inkubator Kampus & Mentor**: Tempat belajar validasi ide, bimbingan bisnis, dan uji coba produk awal.
-- **Mitra Industri & Penyedia Layanan**: Seperti PT WD Group Solo (WD Sky Organizer & WD Event Organizer sebagai pengguna layanan, WD Workshop untuk produksi kartu phygital, dan WD Production & IT untuk sistem web) serta layanan cloud/percetakan.
+- **Mitra Industri & Penyedia Layanan**: Seperti PT WD Group Solo (Lini Layanan WD IT di ranah e-craft & entertainment), penyedia percetakan kartu ber-QR/barcode, asosiasi WO/EO, serta layanan cloud hosting.
 - **Investor & Pendanaan Awal**: Mulai dari dana hibah kampus (PKM/P2MW), angel investor, hingga modal ventura ketika usaha siap diperluas.`
       },
       {
         heading: "2. Strategi Digital Marketing dengan Bantuan Web AR",
         content: `Penelitian Mardatillah et al. (2024) dan Putri et al. (2024) menunjukkan bahwa menampilkan produk memakai teknologi Augmented Reality membuat promosi digital lebih menarik, membantu calon pembeli membayangkan detail produk lebih dekat, dan memberi keunggulan dibanding sekadar foto 2D biasa.
 
-Pada divisi jasa dan produk kreatif seperti **WD Sky Organizer** (wedding/event), **WD Music Class**, **WD Production & IT** (foto, video, IT), dan **WD Les Pendidikan**, promosi lewat media sosial (Instagram/TikTok) dan Google Lokal dapat digabungkan dengan tautan demo Web AR. Calon pengantin atau klien acara cukup membuka link dari browser HP untuk melihat wujud 3D **Undangan Digital Web AR (AR Pop-Up Card)** sebelum memesan.`
+Pada studi kasus **Undangan Digital Berbasis AR** dari lini layanan **WD IT (PT WD Group Solo)**, promosi lewat media sosial (Instagram/TikTok) dan Google Profil Bisnis dapat digabungkan dengan tautan demo Web AR. Calon pengantin atau klien acara cukup memindai QR atau membuka tautan dari browser HP untuk langsung melihat wujud 3D kartu Split-Floral dan pratinjau Video Personal sebelum memesan.`
       },
       {
         heading: "3. Tugas Lembar Kerja LK-02",
@@ -124,17 +124,17 @@ Pada divisi jasa dan produk kreatif seperti **WD Sky Organizer** (wedding/event)
         content: `Studi Sánchez-Vera & López-Vicent (2024) menunjukkan mahasiswa juga masih perlu latihan menyusun langkah pelaksanaan bisnis secara nyata (capaian baru 42%). Untuk itu, proposal bisnis perlu memuat masalah, uraian fitur produk digital/phygital, analisis pesaing, BMC, tim pelaksana, dan perkiraan biaya HPP.
 
 Dalam proyek kelompok, bagi tugas tim menjadi tiga peran utama:
-- **Hacker**: Mengurus arsitektur sistem web, integrasi QR/NFC, database RSVP/analitik tamu, dan penyematan aset 3D WebXR.
-- **Hipster**: Merancang estetika desain 3D di Blender, tata letak kartu undangan, antarmuka pengguna (UI/UX), dan desain presentasi.
-- **Hustler**: Mengatur perhitungan biaya paket, strategi pemasaran digital, kerja sama dengan mitra EO/percetakan, dan presentasi bisnis.`
+- **Hacker**: Mengurus arsitektur sistem web, integrasi kode QR/barcode & Web AR, database RSVP/lokasi peta, serta penyematan aliran video overlay.
+- **Hipster**: Merancang estetika desain 3D di Blender, tata letak kartu Split-Floral, antarmuka pengguna (UI/UX), dan desain presentasi.
+- **Hustler**: Mengatur perhitungan biaya paket (Tier Ekonomis vs Tier Premium), strategi pemasaran digital, kerja sama dengan mitra WD IT/EO, dan presentasi bisnis.`
       },
       {
         heading: "2. Alur Pitch Deck 10 Slide dalam 5 Menit",
         content: `Agar presentasi di depan dosen penguji dan mitra PT WD Group Solo tetap padat dan jelas:
-1. **Menit 1 — Masalah & Pembuka**: Tunjukkan kendala nyata yang merugikan waktu atau biaya klien acara.
-2. **Menit 2 — Solusi & Demo 3D/AR**: Tampilkan model 3D atau proyeksi Web AR KREAR agar mitra langsung melihat konsep Undangan Digital Web AR.
-3. **Menit 3 — Pasar & 9 Blok BMC**: Jelaskan siapa pembelinya (calon pengantin, korporat, vendor EO) dan kenapa mereka memilih solusi kita.
-4. **Menit 4 — Biaya & Harga Jual**: Paparkan modal produksi (desain 3D, server, cetak/NFC), harga jual paket, dan target balik modal.
+1. **Menit 1 — Masalah & Pembuka**: Tunjukkan kendala biaya cetak undangan konvensional, pemborosan kertas, dan sulitnya pendataan RSVP tamu.
+2. **Menit 2 — Solusi & Demo 3D/AR**: Tampilkan model 3D Split-Floral dan layar Video Overlay di Web AR KREAR agar mitra melihat langsung wujud Undangan Digital WD IT.
+3. **Menit 3 — Pasar & 9 Blok BMC**: Jelaskan segmen pembelinya (calon pengantin, WO/EO, instansi) dan proposisi nilai kedua paket inovasinya.
+4. **Menit 4 — Biaya & Harga Jual**: Paparkan modal produksi (desain 3D/video, server, cetak QR), perbandingan harga Tier Ekonomis vs Tier Premium, dan target balik modal.
 5. **Menit 5 — Tim & Kerja Sama**: Kenalkan peran tim (Hacker–Hipster–Hustler) dan rencana uji coba produk.`
       }
     ],
@@ -149,7 +149,7 @@ Dalam proyek kelompok, bagi tugas tim menjadi tiga peran utama:
     id: 4,
     cpmk: "CPMK 6",
     meeting: "Minggu 13 RPS | LK-04",
-    title: "Integrasi Teknologi (Web AR, QR/NFC, AI, Data) & Eksplorasi Prototipe 3D",
+    title: "Integrasi Teknologi Digital (Web AR, Video Overlay, QR/Barcode) & Eksplorasi 3D",
     badge: "Teknologi Digital & Lab AR",
     duration: "150 Menit",
     summary: "Menganalisis penerapan teknologi digital (Web AR, Video Personal, Animasi 3D, QR/barcode, sistem RSVP) dalam produk bisnis serta menguji langsung studi kasus Undangan Digital WD IT (PT WD Group Solo) di Laboratorium 3D & AR (LK-04).",

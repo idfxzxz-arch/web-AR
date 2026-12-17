@@ -43,7 +43,7 @@ export default function Footer({ setActivePage }) {
               <li className="flex items-start space-x-2">
                 <span className="w-1.5 h-1.5 rounded-full bg-cyan-400 mt-1.5 flex-shrink-0"></span>
                 <span>
-                  <strong className="text-zinc-200">Mitra Industri:</strong> PT WD Group Solo (Music Class, EO & Sky Organizer, Production & IT, Entertainment, Workshop, Les Pendidikan)
+                  <strong className="text-zinc-200">Mitra Industri:</strong> PT WD Group Solo — Lini Layanan WD IT (Studi Kasus Undangan Digital Berbasis AR)
                 </span>
               </li>
               <li className="flex items-start space-x-2">

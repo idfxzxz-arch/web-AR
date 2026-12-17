@@ -11,7 +11,7 @@ export const quizQuestionsData = [
       { key: "D", text: "Jumlah pekerja manual" }
     ],
     correctAnswer: "B",
-    explanation: "Technopreneurship bertumpu pada pemanfaatan inovasi teknologi (seperti Web AR 3D, QR/NFC, dan sistem web terintegrasi) untuk memberi nilai pembeda dan solusi masalah yang lebih efisien dibanding usaha biasa."
+    explanation: "Technopreneurship bertumpu pada pemanfaatan inovasi teknologi (seperti Web AR 3D, video overlay, kode QR, dan sistem web terintegrasi) untuk memberi nilai pembeda dan solusi masalah yang lebih efisien dibanding usaha biasa."
   },
   {
     id: 2,
@@ -31,7 +31,7 @@ export const quizQuestionsData = [
     id: 3,
     moduleId: 1,
     moduleTitle: "Modul 1 (Minggu 2–3): Identifikasi Peluang & BMC",
-    question: "Jika tim merancang solusi untuk pengelola gedung acara WD Sky Organizer guna mencegah antrean tamu dan mempermudah RSVP, maka entitas tersebut dicatat pada blok BMC...",
+    question: "Jika tim merancang solusi Undangan Digital WD IT bagi calon pengantin dan pengelola acara untuk mengurangi pemborosan kertas serta mempermudah RSVP, maka kedua pihak sasaran tersebut dicatat pada blok BMC...",
     options: [
       { key: "A", text: "Customer Segments" },
       { key: "B", text: "Key Resources" },
@@ -73,7 +73,7 @@ export const quizQuestionsData = [
     id: 6,
     moduleId: 2,
     moduleTitle: "Modul 2 (Minggu 4–5): Ekosistem & Digital Marketing",
-    question: "Strategi promosi digital yang paling efektif untuk memperkenalkan layanan WD Sky Organizer dan produk undangan digital 3D/Web AR PT WD Group melalui website adalah...",
+    question: "Strategi promosi digital yang paling efektif untuk memperkenalkan studi kasus Undangan Digital WD IT (PT WD Group Solo) berbasis AR melalui website adalah...",
     options: [
       { key: "A", text: "Mengirim brosur cetak tanpa tautan web" },
       { key: "B", text: "Konten demonstrasi masalah-solusi disertai tautan demo Web AR interaktif dan optimasi pencarian lokal" },
@@ -123,7 +123,7 @@ export const quizQuestionsData = [
       { key: "D", text: "Menutup kemungkinan tanya jawab penguji" }
     ],
     correctAnswer: "A",
-    explanation: "Menunjukkan wujud 3D/AR saat presentasi membantu mitra atau calon investor langsung melihat bentuk nyata produk phygital, tata letak fitur QR/NFC, dan kesiapan konsep sebelum diproduksi."
+    explanation: "Menunjukkan wujud 3D/AR saat presentasi membantu mitra atau calon investor langsung melihat bentuk nyata kartu ber-QR, layar video overlay, dan kesiapan konsep sebelum diproduksi."
   },
   {
     id: 10,

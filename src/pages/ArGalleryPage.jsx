@@ -314,7 +314,7 @@ export default function ArGalleryPage({ activeProductId, setActiveProductId, set
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2 sm:gap-3 text-zinc-600 font-sans">
           <div className="bg-white p-2.5 sm:p-3 rounded-xl border border-zinc-200 space-y-0.5">
             <strong className="text-zinc-900 font-mono text-xs block">01. Observasi Geometri 3D</strong>
-            <p className="text-[11px] leading-relaxed">Rotasi orbit 360°, periksa bentuk kemasan, penempatan QR/NFC, dan elemen 3D pada viewport.</p>
+            <p className="text-[11px] leading-relaxed">Rotasi orbit 360°, periksa bentuk kartu cetak ber-QR, layar video overlay, dan elemen 3D pada viewport.</p>
           </div>
           <div className="bg-white p-2.5 sm:p-3 rounded-xl border border-zinc-200 space-y-0.5">
             <strong className="text-zinc-900 font-mono text-xs block">02. Uji Ergonomi Web AR</strong>

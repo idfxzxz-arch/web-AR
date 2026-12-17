@@ -70,7 +70,7 @@ export default function HomePage({ setActivePage, setSelectedProductId }) {
               </h1>
               
               <p className="text-sm sm:text-base text-zinc-600 leading-relaxed max-w-2xl font-normal">
-                Platform pembelajaran interaktif berbasis <strong>WebXR</strong> dan <strong>Model Viewer</strong> yang dirancang untuk membekali 15 mahasiswa S1 Teknik Komputer Universitas Muhammadiyah Karanganyar dengan kompetensi technopreneurship melalui digitalisasi 3D produk undangan digital dari <strong>PT WD Group Solo</strong> tanpa instalasi file APK.
+                Media pembelajaran digital berbasis proyek untuk mentransformasi modul cetak mata kuliah <em>Technopreneurship</em> (15 mahasiswa S1 Teknik Komputer UMUKA). Menggunakan konteks studi kasus <strong>Undangan Digital berbasis AR</strong> dari mitra <strong>PT WD Group Solo (lini layanan WD IT)</strong> dengan dua opsi konten scan QR: <strong>Konten Video Personal</strong> &amp; <strong>Visualisasi/Animasi 3D</strong>.
               </p>
 
               {/* Hardware Device State Detector */}
@@ -223,10 +223,10 @@ export default function HomePage({ setActivePage, setSelectedProductId }) {
               <span>REGISTRY PRODUK STUDI KASUS</span>
             </div>
             <h2 className="text-2xl font-black text-zinc-950 tracking-tight">
-              Produk Studi Kasus PT WD Group Solo: Undangan Digital Web AR
+              Studi Kasus WD IT (PT WD Group Solo): Undangan Digital Berbasis AR
             </h2>
             <p className="text-xs text-zinc-600 mt-0.5">
-              Diangkat dari layanan nyata PT WD Group Solo untuk bahan belajar dan validasi prototipe S1 Teknik Komputer Semester III.
+              Kartu cetak ber-QR/barcode dengan dua opsi konten interaktif (Konten Video Personal &amp; Visualisasi/Animasi 3D) untuk melatih analisis peluang, BMC, dan pemasaran digital.
             </p>
           </div>
           <button
@@ -365,11 +365,11 @@ export default function HomePage({ setActivePage, setSelectedProductId }) {
 
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3 text-xs font-mono">
             {[
-              { code: 'D1', name: 'Techno-economic', focus: 'HPP Produk & Margin Kelayakan' },
-              { code: 'D2', name: 'Entrepreneurial Mindset', focus: 'Ketahanan Risiko & Problem Solving' },
-              { code: 'D3', name: 'Tech Innovation', focus: 'Penguasaan 3D/Web AR & Sistem Web' },
-              { code: 'D4', name: 'Market Orientation', focus: 'Identifikasi Pelanggan & Analisis Pasar' },
-              { code: 'D5', name: 'Venture & Pitching', focus: '9 Blok BMC & Presentasi Investor' },
+              { code: 'D1', name: 'Kompetensi Digital & Tekno-Ekonomi', focus: 'HPP Produk & Margin Kelayakan' },
+              { code: 'D2', name: 'Manajemen Risiko & Pola Pikir Wirausaha', focus: 'Risiko Terukur & Problem Solving' },
+              { code: 'D3', name: 'Inovasi Teknologi', focus: 'Penguasaan 3D/Web AR & Sistem Web' },
+              { code: 'D4', name: 'Pengenalan Peluang & Orientasi Pasar', focus: 'Identifikasi Pelanggan & Analisis Pasar' },
+              { code: 'D5', name: 'Kepemimpinan & Perintisan Usaha', focus: '9 Blok BMC & Presentasi Investor' },
             ].map((d) => (
               <div key={d.code} className="p-3 bg-zinc-900 rounded-xl border border-zinc-800 space-y-1">
                 <span className="text-cyan-400 font-bold">{d.code}</span>

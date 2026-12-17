@@ -187,8 +187,8 @@
   <!-- Top Academic Metadata -->
   <div class="header">
     <div class="badge" id="prod-code">WD-UD-01</div>
-    <h1 id="prod-name">Undangan Digital Web AR (AR Pop-Up Card)</h1>
-    <p class="sub">Validasi Spasial Meja Fisik Kelas (Skala 1:1)</p>
+    <h1 id="prod-name">Undangan Digital WD IT Berbasis AR</h1>
+    <p class="sub">Studi Kasus WD IT (PT WD Group Solo) • Opsi Video Personal &amp; Animasi 3D</p>
   </div>
 
   <!-- Center AR Viewport Card -->
@@ -259,6 +259,15 @@
         </p>
       </div>
 
+      <!-- Opsi 1: Video Personal Interactive Toggle -->
+      <button id="video-option-btn" type="button" class="ar-launch-btn" style="background: #3f2b12; border-color: #eab308; color: #fef08a; font-size: 12px; padding: 12px 14px; box-shadow: none;">
+        <span>🎬 Opsi 1: Pratinjau AR Video Overlay (Tier Ekonomis)</span>
+      </button>
+      <div id="video-option-card" class="lens-notice hidden" style="background: rgba(234, 179, 8, 0.1); border-color: rgba(234, 179, 8, 0.4); color: #fef3c7;">
+        <strong>🎬 AR Video Overlay (.mp4 30–60 detik) — Steven &amp; Bunga</strong><br>
+        Saat QR/marker dipindai, bingkai video sapaan pengantin &amp; cuplikan pre-wedding menempel langsung di atas kartu cetak lengkap dengan tombol overlay <strong>Buka Google Maps</strong> &amp; <strong>RSVP</strong>, atau pilih <strong>AR 3D Miniatur (Tier Premium)</strong> di atas.
+      </div>
+
       <!-- Live WD Group Digital Invitation Link -->
       <a href="https://rsvp.wdgroupcompany.biz.id/invitation/steven-bunga?theme=split-floral&demo=true" target="_blank" rel="noopener noreferrer" class="ar-launch-btn" style="background: #2c2217; border-color: #c6a253; color: #f5f0e6; font-size: 12px; padding: 12px 14px; box-shadow: none;">
         <span>💌 Buka Undangan Web & RSVP (Steven & Bunga)</span>
@@ -293,11 +302,19 @@
     const products = {
       'ar-popup-card': {
         code: 'WD-UD-01',
-        name: 'Undangan Digital Web AR (AR Pop-Up Card)',
+        name: 'Undangan Digital WD IT Berbasis AR',
         usdz: `${origin}/models/ar-popup-card.usdz`,
         glb: `${origin}/models/ar-popup-card.glb`
       }
     };
+
+    const videoOptionBtn = document.getElementById('video-option-btn');
+    const videoOptionCard = document.getElementById('video-option-card');
+    if (videoOptionBtn && videoOptionCard) {
+      videoOptionBtn.addEventListener('click', () => {
+        videoOptionCard.classList.toggle('hidden');
+      });
+    }
 
     // Parse URL params
     const params = new URLSearchParams(window.location.search);

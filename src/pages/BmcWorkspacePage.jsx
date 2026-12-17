@@ -32,31 +32,31 @@ const INITIAL_BMC_STATE = {
 };
 
 const SAMPLE_WD_GROUP_BMC = {
-  keyPartners: `1. PT WD Group Solo (Mitra Wedding & Event Organizer: WD Sky & WD Event)
-2. WD Workshop (Produksi Kartu Phygital, Hardbox VIP & Stand Akrilik)
-3. WD Production & IT (Tim Desain 3D, Web Hosting & Integrasi Sistem)
-4. Vendor Percetakan Digital & Supplier Stiker/Tag NFC NTAG213 Solo
+  keyPartners: `1. PT WD Group Solo (Lini Layanan WD IT, WD Sky & WD Event Organizer)
+2. WD Workshop & Percetakan Lokal (Produksi Kartu Cetak Ringkas Ber-QR/Barcode)
+3. Tim Desain 3D, Videografer & Web Hosting (Lini Layanan WD IT)
+4. Vendor Stiker/Tag NFC & Supplier Kertas Art Carton Solo
 5. Komunitas Vendor Wedding & Fotografer Soloraya`,
-  keyActivities: `1. Pembuatan Aset Model 3D Low-Poly (Blender 4.x) & Ekspor .glb/.usdz
-2. Pengembangan Halaman Web AR Interaktif & Modul RSVP Real-Time
-3. Produksi Kartu Phygital Ber-QR/NFC & Uji Pindai Lintas Perangkat
+  keyActivities: `1. Pembuatan Aset Animasi 3D Pengantin (Blender 4.x) & Ekspor .glb/.usdz
+2. Produksi Konten Video Personal Ucapan & Integrasi Halaman RSVP Web
+3. Pencetakan Kartu Ber-QR/Barcode & Uji Pindai Lintas Perangkat (Android/iOS)
 4. Optimasi Kecepatan Muat Web (< 3 Detik) & Kompresi Draco <= 5 MB
 5. Pemasaran Digital & Demo Web AR ke Calon Pengantin serta Klien EO`,
-  keyResources: `1. Pustaka Template Web Undangan Digital & Aset 3D Venue KREAR
+  keyResources: `1. Pustaka Template Undangan Digital Split-Floral & Aset 3D KREAR
 2. Infrastruktur Cloud Hosting, Domain, & Basis Data Tamu RSVP
 3. Mahasiswa S1 Teknik Komputer UMUKA sebagai Developer & 3D Artist
-4. Studio Dokumentasi WD Production & Workshop Cetak PT WD Group
+4. Fasilitas Produksi Konten Digital & IT PT WD Group Solo (WD IT)
 5. Media Web Interaktif KREAR untuk Katalog Demo Klien`,
-  valuePropositions: `1. Undangan Phygital 3D Web AR Interaktif Tanpa Instalasi Aplikasi (Buka di Chrome/Safari)
-2. Hemat Biaya Cetak & Kertas hingga 70% Dibanding Undangan Fisik Tebal Konvensional
-3. Dilengkapi RSVP Otomatis, Navigasi Peta GPS, dan Pengingat Kalender Tamu
-4. Kustomisasi Tema Acara & Pratinjau Venue 3D Skala 1:1 Secara Instan`,
+  valuePropositions: `1. Kartu Cetak Ber-QR/Barcode dengan 2 Opsi Interaktif: Video Personal & Animasi 3D AR
+2. Pengalaman Web AR Tanpa Instalasi Aplikasi (Langsung di Chrome/Safari HP)
+3. Hemat Biaya Cetak & Kertas hingga 70% Dibanding Undangan Fisik Tebal Konvensional
+4. Dilengkapi RSVP Otomatis, Navigasi Peta GPS, dan Pengingat Kalender Tamu`,
   customerRelationships: `1. Layanan Konsultasi & Revisi Desain Undangan hingga Hari-H Acara
 2. Dukungan Teknis Live Monitoring RSVP & Buku Tamu Saat Acara
-3. Paket Diskon Bundling dengan Jasa Dokumentasi/EO PT WD Group
+3. Paket Diskon Bundling dengan Jasa Dokumentasi/EO PT WD Group Solo
 4. Pembaruan Fitur Template & Galeri Pasca-Acara Gratis 6 Bulan`,
-  channels: `1. Penawaran Bundling Paket Pernikahan WD Sky Organizer & WD Event Organizer
-2. Media Web Interaktif KREAR (Tautan Demo Web AR 1:1)
+  channels: `1. Penawaran Bundling Paket Pernikahan Lini Layanan WD IT & WD Sky Organizer
+2. Media Web Interaktif KREAR (Tautan Demo Web AR 1:1 & Video Personal)
 3. Promosi Konten Video Reels/TikTok & Google Bisnis Lokal Soloraya
 4. Pameran Wedding Expo & Kerja Sama Vendor Dekorasi/WO
 5. Katalog Digital WhatsApp Business & Landing Page Resmi`,
@@ -64,14 +64,14 @@ const SAMPLE_WD_GROUP_BMC = {
 2. Event Organizer (EO) & Wedding Organizer (WO) di Wilayah Soloraya
 3. Perusahaan/Instansi Penyelenggara Seminar, Gala Dinner, & Tamu VIP
 4. Vendor Percetakan Undangan yang Membutuhkan Layanan White-Label Digital`,
-  costStructure: `1. Biaya Cetak Kartu Phygital + Tag NFC/QR (Rp 180.000 per paket 100 kartu)
-2. Biaya Pemodelan Aset 3D Blender & Kustomisasi Tema (Rp 150.000/proyek)
+  costStructure: `1. Biaya Cetak Kartu Ringkas + Kode QR/Barcode (Rp 180.000 per paket 100 kartu)
+2. Biaya Pemodelan Animasi 3D Blender & Editing Video Personal (Rp 150.000/proyek)
 3. Biaya Server Cloud, Domain, & Basis Data RSVP (Rp 50.000/acara)
 4. Biaya Pemasaran Digital & Komisi Mitra EO (Rp 70.000/paket)
 Total HPP: ~Rp 450.000 per paket`,
-  revenueStreams: `1. Penjualan Paket Undangan Digital Web AR (Rp 1.500.000/paket, Margin Laba Kotor 70%)
+  revenueStreams: `1. Penjualan Paket Undangan Digital WD IT Berbasis AR (Rp 1.500.000/paket, Margin 70%)
 2. Biaya Langganan Sistem Manajemen Tamu & Dasbor RSVP Acara (SaaS)
-3. Jasa Kustomisasi Tema Desain & Model 3D Venue Khusus
+3. Jasa Kustomisasi Konten Video Personal, Tema Desain & Animasi 3D Khusus
 4. Paket Bundling Dokumentasi & Event Organizer PT WD Group Solo`
 };
 

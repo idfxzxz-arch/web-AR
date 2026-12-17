@@ -1,7 +1,7 @@
 export const dimensionsData = [
   {
     id: "D1",
-    name: "Techno-economic Competency",
+    name: "Kompetensi Digital & Tekno-Ekonomi (Digital Competence / Techno-economic)",
     shortName: "Tekno-Ekonomi",
     description: "Kemampuan mengintegrasikan pertimbangan biaya produksi produk digital/phygital, harga jual kompetitif, dan kelayakan finansial teknologi kreatif.",
     color: "#2563eb",
@@ -33,8 +33,8 @@ export const dimensionsData = [
   },
   {
     id: "D2",
-    name: "Entrepreneurial Mindset",
-    shortName: "Mindset Wirausaha",
+    name: "Manajemen Risiko & Pola Pikir Wirausaha (Risk Management & Entrepreneurial Mindset)",
+    shortName: "Risiko & Wirausaha",
     description: "Sikap berani mengambil risiko terukur, kegigihan menghadapi kendala teknis, dan proaktivitas membaca peluang di era AI, Web AR, dan layanan digital.",
     color: "#8b5cf6",
     bgColor: "bg-purple-500",
@@ -65,7 +65,7 @@ export const dimensionsData = [
   },
   {
     id: "D3",
-    name: "Technological Innovation",
+    name: "Inovasi Teknologi (Technological Innovation)",
     shortName: "Inovasi Teknologi",
     description: "Kecakapan memanfaatkan perangkat lunak 3D/Web AR, merancang fitur web/QR/NFC & data, serta mengadaptasi teknologi komputer terbaru.",
     color: "#06b6d4",
@@ -97,8 +97,8 @@ export const dimensionsData = [
   },
   {
     id: "D4",
-    name: "Market Orientation",
-    shortName: "Orientasi Pasar",
+    name: "Pengenalan Peluang & Orientasi Pasar (Opportunity Recognition & Market Orientation)",
+    shortName: "Peluang & Pasar",
     description: "Kepekaan mendeteksi kebutuhan pelanggan riil, pemetaan kelemahan kompetitor industri, dan perumusan Unique Value Proposition.",
     color: "#10b981",
     bgColor: "bg-emerald-500",
@@ -129,8 +129,8 @@ export const dimensionsData = [
   },
   {
     id: "D5",
-    name: "Venture Creation & Pitching",
-    shortName: "Rancang Usaha & Pitching",
+    name: "Kepemimpinan & Perintisan Usaha (Leadership & Venture Creation)",
+    shortName: "Kepemimpinan & Usaha",
     description: "Keterampilan menyusun 9 blok Business Model Canvas, merancang peta jalan usaha teknologi, serta percaya diri berpresentasi di depan investor.",
     color: "#f59e0b",
     bgColor: "bg-amber-500",

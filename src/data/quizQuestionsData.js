@@ -143,15 +143,15 @@ export const quizQuestionsData = [
     id: 11,
     moduleId: 4,
     moduleTitle: "Modul 4 (Minggu 13): Integrasi Teknologi & Web AR",
-    question: "Fitur utama pada produk Undangan Digital Web AR (AR Pop-Up Card) PT WD Group yang memungkinkan tamu langsung membuka proyeksi Web AR di browser serta mencatat kehadiran otomatis ke database acara adalah...",
+    question: "Inovasi utama pada Undangan Digital WD IT berbasis AR ketika kode QR/barcode pada kartu cetak dipindai melalui smartphone tamu adalah...",
     options: [
-      { key: "A", text: "Integrasi QR Code / tag NFC dan modul RSVP berbasis web" },
-      { key: "B", text: "Pengaturan warna teks statis pada brosur PDF" },
-      { key: "C", text: "Pengiriman berkas cetak mentah tanpa tautan web" },
-      { key: "D", text: "Penggunaan file instalasi aplikasi berukuran > 300 MB" }
+      { key: "A", text: "Menampilkan dua opsi konten interaktif berupa Konten Video Personal dan Visualisasi/Animasi 3D pasangan pengantin" },
+      { key: "B", text: "Hanya mencetak ulang teks PDF statis tanpa interaksi" },
+      { key: "C", text: "Mengunci layar agar tamu tidak dapat melihat lokasi acara" },
+      { key: "D", text: "Mewajibkan instalasi aplikasi native berukuran > 300 MB" }
     ],
     correctAnswer: "A",
-    explanation: "Kombinasi QR Code / tag NFC memicu tautan Web AR secara instan di browser ponsel tamu, sedangkan modul RSVP web langsung merekam konfirmasi kehadiran tamu ke basis data acara."
+    explanation: "Pemindaian QR/barcode pada Undangan Digital WD IT memungkinkan tamu menikmati dua opsi konten interaktif di browser, yaitu Konten Video Personal maupun Visualisasi/Animasi 3D pasangan pengantin tanpa instalasi aplikasi."
   },
   {
     id: 12,
@@ -185,7 +185,7 @@ export const quizQuestionsData = [
     id: 14,
     moduleId: 5,
     moduleTitle: "Modul 5 (Minggu 14–15): Finalisasi & Kelayakan Usaha",
-    question: "Skema aliran pendapatan (Revenue Streams) yang memadukan penjualan paket cetak kartu phygital Undangan Digital Web AR dengan biaya langganan sistem manajemen tamu serta dasbor RSVP acara dikategorikan sebagai...",
+    question: "Skema aliran pendapatan (Revenue Streams) pada model bisnis Undangan Digital WD IT yang memadukan penjualan paket cetak kartu ber-QR AR dengan biaya langganan sistem manajemen tamu serta kustomisasi video/animasi 3D dikategorikan sebagai...",
     options: [
       { key: "A", text: "Hybrid revenue model (asset sale + recurring subscription)" },
       { key: "B", text: "Donasi sukarela" },

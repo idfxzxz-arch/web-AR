@@ -45,13 +45,14 @@ Karena itu, mahasiswa S1 Teknik Komputer Universitas Muhammadiyah Karanganyar (U
         ]
       },
       {
-        heading: "3. Studi Kasus PT WD Group Solo: Undangan Digital Web AR",
-        content: `PT WD Group Solo mengelola 6 divisi aktif: WD Music Class, WD Event Organizer & WD Sky Organizer, WD Production & IT (fotografer, videografer, sistem IT), WD Entertainment, WD Workshop, dan WD Les Pendidikan.
+        heading: "3. Studi Kasus PT WD Group Solo (Lini WD IT): Undangan Digital Berbasis AR",
+        content: `PT WD Group Solo mengelola berbagai unit aktif di sektor kreatif dan teknologi, salah satunya lini layanan **WD IT** yang bergerak di ranah ekonomi kreatif (*e-craft & entertainment*).
 
-Dari layanan nyata divisi acara & IT tersebut, diangkat **1 produk studi kasus unggulan**, yaitu **Undangan Digital Web AR (AR Pop-Up Card)** untuk menjawab:
-1. **Biaya Cetak Mahal & Pemborosan Kertas**: Klien pernikahan/acara di WD Sky Organizer & WD Event Organizer butuh undangan berkesan tanpa cetak tebal.
-2. **Kesulitan Mendata Tamu (RSVP) & Lokasi**: Integrasi modul RSVP online, buku tamu real-time, peta GPS, dan kalender pintar mempermudah panitia serta tamu.
-3. **Diferensiasi Visual 3D/Web AR**: Miniatur venue/pelaminan pop-up 3D via QR/NFC langsung di browser HP menjadi nilai jual premium.`
+Dari layanan nyata tersebut, dipilih **1 konteks studi kasus proyek**, yaitu **Undangan Digital Berbasis AR** berupa kartu cetak ber-QR/barcode yang saat dipindai lewat smartphone menampilkan dua opsi konten interaktif:
+1. **Konten Video Personal**: Menampilkan video ucapan/undangan digital yang terintegrasi dengan halaman RSVP.
+2. **Visualisasi / Animasi 3D Pasangan Pengantin**: Memproyeksikan kartu Split-Floral 3D, cincin berputar, kartu RSVP, dan peta lokasi secara langsung lewat Web AR tanpa instalasi aplikasi.
+
+Fokus utama modul **KREAR** bukan sekadar membuat undangan untuk dijual, melainkan melatih mahasiswa mengeksplorasi peluang inovasi produk, menyusun BMC (LK-01), analisis pasar (LK-02), pitch deck (LK-03), dan analisis teknologi (LK-04).`
       },
       {
         heading: "4. Tugas Lembar Kerja LK-01 (Business Model Canvas 9 Blok)",
@@ -151,11 +152,11 @@ Dalam proyek kelompok, bagi tugas tim menjadi tiga peran utama:
     title: "Integrasi Teknologi (Web AR, QR/NFC, AI, Data) & Eksplorasi Prototipe 3D",
     badge: "Teknologi Digital & Lab AR",
     duration: "150 Menit",
-    summary: "Menganalisis penerapan teknologi digital (Web AR, QR/NFC, sistem RSVP, analitik tamu/AI) dalam produk bisnis serta menguji langsung ukuran asli dan 4 titik komponen Undangan Digital Web AR PT WD Group Solo di Laboratorium 3D & AR (LK-04).",
+    summary: "Menganalisis penerapan teknologi digital (Web AR, Video Personal, Animasi 3D, QR/barcode, sistem RSVP) dalam produk bisnis serta menguji langsung studi kasus Undangan Digital WD IT (PT WD Group Solo) di Laboratorium 3D & AR (LK-04).",
     objectives: [
-      "Menjelaskan peran Web AR, QR/NFC, manajemen data RSVP, dan analitik tamu dalam meningkatkan nilai jual produk kreatif.",
+      "Menjelaskan peran Web AR, Konten Video Personal, Animasi 3D, QR/barcode, dan sistem RSVP dalam meningkatkan nilai jual produk ekonomi kreatif.",
       "Memahami standar file web ringan (.glb kompresi Draco <= 5 MB dan .usdz) agar lancar dibuka di Wi-Fi kampus.",
-      "Melakukan pengamatan 360 derajat, inspeksi 4 titik komponen utama, dan proyeksi Web AR 1:1 terhadap produk Undangan Digital Web AR PT WD Group Solo."
+      "Melakukan pengamatan 360 derajat, inspeksi 4 titik komponen utama, pratinjau Video Personal, dan proyeksi Web AR 1:1 pada studi kasus Undangan Digital WD IT."
     ],
     sections: [
       {
@@ -165,10 +166,10 @@ Dalam proyek kelompok, bagi tugas tim menjadi tiga peran utama:
 Oleh karena itu, media KREAR dibuat berbasis Web AR tanpa instalasi aplikasi tambahan. Model 3D dioptimasi di Blender 4.x memakai kompresi Draco agar ukuran file **.glb** di bawah **5 MB** (Google Developers, 2023) untuk laptop/Android serta format **.usdz** untuk Safari iPhone.`
       },
       {
-        heading: "2. Praktik Eksplorasi Undangan Digital Web AR PT WD Group Solo (LK-04)",
-        content: `Buka menu **Laboratorium 3D & AR** lalu amati produk studi kasus **Undangan Digital Web AR (AR Pop-Up Card)** milik PT WD Group Solo (WD Sky Organizer, WD Event Organizer & WD Production & IT).
+        heading: "2. Praktik Eksplorasi Undangan Digital WD IT Berbasis AR (LK-04)",
+        content: `Buka menu **Laboratorium 3D & AR** lalu amati konteks studi kasus **Undangan Digital Berbasis AR** dari mitra **PT WD Group Solo (lini layanan WD IT)**.
 
-Putar objek 360°, klik keempat titik penjelas komponennya (**01. QR/Tag NFC Web AR**, **02. Miniatur Venue Pop-Up 3D**, **03. Modul RSVP & Buku Tamu**, dan **04. Navigasi GPS & Kalender**), lalu coba tekan **"PROYEKSI MEJA (WEB AR)"** di HP untuk melihat ukuran aslinya di atas meja kelas. Catat temuan dan ide fitur Web AR / AI / Data baru pada **LK-04**.`
+Cobalah dua opsi konten interaktif saat simulasi pemindaian QR/barcode: pratinjau **Konten Video Personal** serta **Visualisasi / Animasi 3D** tema Split-Floral. Putar objek 360°, klik keempat titik penjelas komponennya, lalu tekan **"PROYEKSI MEJA (WEB AR)"** di HP untuk melihat ukuran aslinya di atas meja kelas. Catat temuan dan ide inovasi produk pada **LK-04**.`
       }
     ],
     checklist: [
@@ -193,11 +194,11 @@ Putar objek 360°, klik keempat titik penjelas komponennya (**01. QR/Tag NFC Web
     ],
     sections: [
       {
-        heading: "1. Hitungan Modal, Harga Jual, dan Balik Modal (BEP)",
-        content: `Menjelang presentasi proyek akhir, setiap kelompok memastikan perhitungan bisnisnya masuk akal:
-- **Modal Produksi (COGS / HPP)**: Menjumlahkan biaya desain aset 3D, sewa server/cloud, pengadaan kartu/stiker NFC dan cetak kartu phygital di WD Workshop, serta biaya pengembangan sistem web.
-- **Harga Jual (Value-Based Pricing)**: Menentukan harga paket bukan sekadar menutup biaya cetak/server, melainkan sesuai nilai eksklusivitas, penghematan kertas, dan kemudahan manajemen tamu yang dirasakan klien.
-- **Titik Balik Modal (BEP) & Product-Market Fit**: Menghitung berapa paket yang harus terjual untuk balik modal dan memastikan calon klien benar-benar bersedia membayar solusi tersebut.`
+        heading: "1. Hitungan Modal, Harga Jual (2 Tier Paket), dan Balik Modal (BEP)",
+        content: `Menjelang presentasi proyek akhir, setiap kelompok memastikan perhitungan bisnisnya membandingkan dua opsi paket Undangan Digital WD IT:
+- **Paket Video Personal (AR Video Overlay — Tier Ekonomis)**: Menggunakan 1 file video singkat \`.mp4\` terkompresi ringan (30–60 detik) yang menempel di atas kartu dengan tombol overlay Google Maps & RSVP. Produksi lebih cepat dan fleksibel mengikuti foto/video klien.
+- **Paket Visualisasi / Animasi 3D (AR 3D Miniatur — Tier Premium Value-Based Pricing)**: Menggunakan model 3D *stylized/low-poly* beranimasi ringan (salam, partikel, *floating text*, \`.glb\` Draco <= 5 MB / \`.usdz\`). Menawarkan efek *wow* 360° dengan harga premium berbasis nilai tambah.
+- **Titik Balik Modal (BEP) & Product-Market Fit**: Menghitung berapa paket dari masing-masing tier yang harus terjual untuk menutup biaya produksi (HPP) dan memastikan calon klien bersedia membayar.`
       },
       {
         heading: "2. Evaluasi Pemahaman & Profil Kompetensi (5 Dimensi Radar)",

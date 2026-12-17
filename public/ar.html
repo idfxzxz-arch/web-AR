@@ -340,11 +340,50 @@
           const videoMat = viewer.model.materials.find((m) => m.name === 'VideoScreenMat');
           if (videoMat) {
             const videoTex = viewer.createVideoTexture(`${origin}/videos/steven-bunga-overlay.mp4`);
-            if (videoMat.pbrMetallicRoughness && videoMat.pbrMetallicRoughness.baseColorTexture) {
-              videoMat.pbrMetallicRoughness.baseColorTexture.setTexture(videoTex);
-            }
-            if (videoMat.emissiveTexture) {
-              videoMat.emissiveTexture.setTexture(videoTex);
+            const vEl = videoTex && videoTex.source ? videoTex.source.element : null;
+            if (vEl) {
+              vEl.muted = true;
+              vEl.defaultMuted = true;
+              vEl.setAttribute('muted', '');
+              vEl.playsInline = true;
+              vEl.setAttribute('playsinline', '');
+              vEl.setAttribute('webkit-playsinline', '');
+              vEl.loop = true;
+              vEl.preload = 'auto';
+              vEl.removeAttribute('crossorigin');
+              Object.assign(vEl.style, {
+                position: 'fixed',
+                bottom: '0',
+                right: '0',
+                width: '1px',
+                height: '1px',
+                opacity: '0.01',
+                pointerEvents: 'none',
+                zIndex: '-1'
+              });
+              if (!vEl.isConnected) document.body.appendChild(vEl);
+
+              let bound = false;
+              const applyTex = () => {
+                if (bound || vEl.readyState < 2 || vEl.videoWidth === 0 || vEl.paused) return;
+                bound = true;
+                requestAnimationFrame(() => {
+                  if (videoMat.pbrMetallicRoughness && videoMat.pbrMetallicRoughness.baseColorTexture) {
+                    videoMat.pbrMetallicRoughness.baseColorTexture.setTexture(videoTex);
+                  }
+                  if (videoMat.emissiveTexture) {
+                    videoMat.emissiveTexture.setTexture(videoTex);
+                  }
+                });
+              };
+              vEl.addEventListener('playing', applyTex);
+              vEl.addEventListener('timeupdate', applyTex);
+              vEl.addEventListener('canplay', () => { vEl.play().catch(() => {}); applyTex(); });
+              const unlock = () => { if (vEl.paused) vEl.play().then(applyTex).catch(() => {}); else applyTex(); };
+              window.addEventListener('touchstart', unlock, { passive: true });
+              window.addEventListener('pointerdown', unlock, { passive: true });
+              vEl.load();
+              vEl.play().then(applyTex).catch(() => {});
             }
           }
         }

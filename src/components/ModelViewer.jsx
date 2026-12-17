@@ -111,21 +111,77 @@ export default function ModelViewer({ product, onSelectHotspot }) {
       };
 
       let activeVideoEl = null;
+      let resumePlaybackHandler = null;
 
       const handleLoad = () => {
         setLoadingError(false);
         viewer.cameraOrbit = defaultOrbit;
         viewer.cameraTarget = 'auto auto auto';
 
-        // Bind live MP4 video overlay onto 3D VideoScreenMat stand next to the 3D card
+        // Bind live MP4 video overlay onto 3D VideoScreenMat stand ONLY after real frames decode (prevents black texture on mobile)
         try {
           if (typeof viewer.createVideoTexture === 'function' && viewer.model?.materials) {
             const videoMat = viewer.model.materials.find((m) => m.name === 'VideoScreenMat');
             if (videoMat) {
               const videoTex = viewer.createVideoTexture('/videos/steven-bunga-overlay.mp4');
-              activeVideoEl = videoTex?.source?.element || null;
-              videoMat.pbrMetallicRoughness?.baseColorTexture?.setTexture(videoTex);
-              videoMat.emissiveTexture?.setTexture(videoTex);
+              const vEl = videoTex?.source?.element;
+              activeVideoEl = vEl || null;
+
+              if (vEl) {
+                vEl.muted = true;
+                vEl.defaultMuted = true;
+                vEl.setAttribute('muted', '');
+                vEl.playsInline = true;
+                vEl.setAttribute('playsinline', '');
+                vEl.setAttribute('webkit-playsinline', '');
+                vEl.loop = true;
+                vEl.preload = 'auto';
+                vEl.removeAttribute('crossorigin');
+                // Attach inside active DOM (1px opaque dot) so mobile Safari & Android Chrome decode frames into WebGL
+                Object.assign(vEl.style, {
+                  position: 'fixed',
+                  bottom: '0',
+                  right: '0',
+                  width: '1px',
+                  height: '1px',
+                  opacity: '0.01',
+                  pointerEvents: 'none',
+                  zIndex: '-1'
+                });
+                if (!vEl.isConnected) {
+                  document.body.appendChild(vEl);
+                }
+
+                let bound = false;
+                const applyVideoTexture = () => {
+                  if (bound || vEl.readyState < 2 || vEl.videoWidth === 0 || vEl.paused) return;
+                  bound = true;
+                  requestAnimationFrame(() => {
+                    videoMat.pbrMetallicRoughness?.baseColorTexture?.setTexture(videoTex);
+                    videoMat.emissiveTexture?.setTexture(videoTex);
+                  });
+                };
+
+                vEl.addEventListener('playing', applyVideoTexture);
+                vEl.addEventListener('timeupdate', applyVideoTexture);
+                vEl.addEventListener('canplay', () => {
+                  vEl.play().catch(() => {});
+                  applyVideoTexture();
+                });
+
+                resumePlaybackHandler = () => {
+                  if (vEl.paused) {
+                    vEl.play().then(applyVideoTexture).catch(() => {});
+                  } else {
+                    applyVideoTexture();
+                  }
+                };
+                window.addEventListener('touchstart', resumePlaybackHandler, { passive: true });
+                window.addEventListener('pointerdown', resumePlaybackHandler, { passive: true });
+
+                vEl.load();
+                vEl.play().then(applyVideoTexture).catch(() => {});
+              }
             }
           }
         } catch (err) {
@@ -141,8 +197,13 @@ export default function ModelViewer({ product, onSelectHotspot }) {
         viewer.removeEventListener('camera-change', handleCameraChange);
         viewer.removeEventListener('error', handleError);
         viewer.removeEventListener('load', handleLoad);
-        if (activeVideoEl && typeof activeVideoEl.pause === 'function') {
-          activeVideoEl.pause();
+        if (resumePlaybackHandler) {
+          window.removeEventListener('touchstart', resumePlaybackHandler);
+          window.removeEventListener('pointerdown', resumePlaybackHandler);
+        }
+        if (activeVideoEl) {
+          if (typeof activeVideoEl.pause === 'function') activeVideoEl.pause();
+          if (activeVideoEl.parentNode) activeVideoEl.parentNode.removeChild(activeVideoEl);
         }
       };
     }

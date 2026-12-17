@@ -165,7 +165,7 @@ export default function ArGalleryPage({ activeProductId, setActiveProductId, set
       <div className={scanContentMode === 'both' ? 'grid grid-cols-1 xl:grid-cols-12 gap-4 items-stretch' : 'space-y-4'}>
         {(scanContentMode === 'both' || scanContentMode === '3d') && (
           <div className={`${scanContentMode === 'both' ? 'xl:col-span-7' : ''} flex flex-col space-y-1.5 sm:space-y-2`}>
-            <div className="flex justify-between items-center px-1 text-[10px] sm:text-xs font-mono">
+            <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-0.5 px-1 text-[10px] sm:text-xs font-mono">
               <span className="font-bold text-zinc-700 uppercase tracking-wider flex items-center gap-1.5">
                 <Box className="w-3.5 h-3.5 text-zinc-900 shrink-0" />
                 <span>OPSI 2: VISUALISASI &amp; ANIMASI 3D (TIER PREMIUM)</span>

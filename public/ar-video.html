@@ -35,6 +35,90 @@
       z-index: 1;
     }
 
+    /* CSS3D Tracked Overlay Card (960px = 0.96 MindAR units wide) */
+    #css-ar-wrapper {
+      width: 960px;
+      visibility: hidden;
+      pointer-events: auto;
+    }
+    .css-ar-frame {
+      width: 960px;
+      background: #16100b;
+      border: 14px solid #c6a253;
+      border-radius: 26px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.7);
+      display: flex;
+      flex-direction: column;
+    }
+    .css-video-wrap {
+      position: relative;
+      width: 100%;
+      height: 524px;
+      background: linear-gradient(135deg, #24190f 0%, #140e09 100%);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .css-video-wrap video {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .css-play-overlay {
+      position: absolute;
+      inset: 0;
+      background: rgba(18, 13, 9, 0.78);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 16px;
+      color: #fef08a;
+      text-align: center;
+      padding: 24px;
+      cursor: pointer;
+    }
+    .css-play-overlay.hidden { display: none; }
+    .css-play-pill {
+      background: linear-gradient(135deg, #f59e0b 0%, #d97706 100%);
+      color: #09090b;
+      font-size: 32px;
+      font-weight: 900;
+      padding: 20px 40px;
+      border-radius: 999px;
+      border: 4px solid #fde68a;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.5);
+    }
+    .css-card-actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+      padding: 16px 20px;
+      background: #120d08;
+      border-top: 4px solid rgba(198, 162, 83, 0.45);
+    }
+    .css-card-btn {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+      padding: 16px 20px;
+      border-radius: 16px;
+      font-size: 28px;
+      font-weight: 800;
+      text-decoration: none;
+    }
+    .css-btn-maps {
+      background: #059669;
+      color: #ecfdf5;
+    }
+    .css-btn-rsvp {
+      background: #d97706;
+      color: #fffbeb;
+    }
+
     /* Top HUD */
     .top-hud {
       position: fixed;
@@ -147,7 +231,7 @@
       line-height: 1.4;
     }
 
-    /* Bottom Overlay Buttons Bar (Maps, RSVP, Sound, Card Marker) */
+    /* Bottom Overlay Buttons Bar */
     .bottom-hud {
       position: fixed;
       left: 0;
@@ -222,7 +306,6 @@
       cursor: pointer;
     }
 
-    /* Marker Modal & Fallback Video Modal */
     .modal-backdrop {
       position: fixed;
       inset: 0;
@@ -281,6 +364,38 @@
   <!-- MindAR Three Container -->
   <div id="ar-container"></div>
 
+  <!-- CSS3D Overlay Card locked onto physical card (native Safari/Chrome video renderer, never black in WebGL) -->
+  <div id="css-ar-wrapper">
+    <div class="css-ar-frame">
+      <div class="css-video-wrap">
+        <video
+          id="ar-video-el"
+          src="/videos/steven-bunga-overlay.mp4"
+          preload="auto"
+          autoplay
+          loop
+          muted
+          playsinline
+          webkit-playsinline
+        ></video>
+        <div id="css-play-overlay" class="css-play-overlay">
+          <div style="font-size: 38px; font-weight: 900; font-family: Georgia, serif; color: #fff7e6;">
+            Steven &amp; Bunga
+          </div>
+          <div class="css-play-pill">▶ Ketuk Putar Video AR (30 dtk)</div>
+        </div>
+      </div>
+      <div class="css-card-actions">
+        <a href="https://maps.google.com/?q=Graha+Saba+Buana+Solo" target="_blank" rel="noopener noreferrer" class="css-card-btn css-btn-maps">
+          <span>📍 Google Maps</span>
+        </a>
+        <a href="https://rsvp.wdgroupcompany.biz.id/invitation/steven-bunga?theme=split-floral&demo=true" target="_blank" rel="noopener noreferrer" class="css-card-btn css-btn-rsvp">
+          <span>💌 Konfirmasi RSVP</span>
+        </a>
+      </div>
+    </div>
+  </div>
+
   <!-- Top HUD -->
   <div class="top-hud">
     <div class="badge-pill">
@@ -323,7 +438,7 @@
     </p>
   </div>
 
-  <!-- Bottom Persistent Overlay Action Bar inside Full AR Screen -->
+  <!-- Bottom Persistent Overlay Action Bar -->
   <div class="bottom-hud">
     <div class="overlay-title">
       <span><strong>Steven &amp; Bunga</strong> • 12 Des 2026</span>
@@ -360,20 +475,8 @@
     </div>
   </div>
 
-  <!-- Hidden DOM Video Element bound to MindAR 3D Plane -->
-  <video
-    id="ar-video-el"
-    src="/videos/steven-bunga-overlay.mp4"
-    preload="auto"
-    loop
-    muted
-    playsinline
-    webkit-playsinline
-    style="position: fixed; bottom: 0; left: 0; width: 1px; height: 1px; opacity: 0.01; pointer-events: none;"
-  ></video>
-
   <script type="module">
-    import * as THREE from 'three';
+    import { CSS3DObject } from 'three/addons/renderers/CSS3DRenderer.js';
     import { MindARThree } from '/vendor/mindar/mindar-image-three.prod.js';
 
     const statusDot = document.getElementById('status-dot');
@@ -381,7 +484,9 @@
     const loadingUi = document.getElementById('loading-ui');
     const scanningUi = document.getElementById('scanning-ui');
     const audioBtn = document.getElementById('audio-toggle-btn');
+    const cssWrapper = document.getElementById('css-ar-wrapper');
     const videoEl = document.getElementById('ar-video-el');
+    const playOverlay = document.getElementById('css-play-overlay');
     const fallbackView = document.getElementById('fallback-view');
     const fallbackVideo = document.getElementById('fallback-video');
 
@@ -394,19 +499,53 @@
       audioBtn.textContent = isMuted ? '🔇 Aktifkan Suara' : '🔊 Suara Aktif';
       audioBtn.classList.toggle('active', !isMuted);
     };
+
+    const tryPlayVideo = () => {
+      videoEl.muted = isMuted;
+      const p = videoEl.play();
+      if (p && typeof p.then === 'function') {
+        p.then(() => {
+          playOverlay.classList.add('hidden');
+        }).catch(() => {
+          playOverlay.classList.remove('hidden');
+        });
+      }
+    };
+
+    videoEl.addEventListener('playing', () => {
+      playOverlay.classList.add('hidden');
+    });
+    videoEl.addEventListener('pause', () => {
+      if (cssWrapper.style.visibility === 'visible') {
+        playOverlay.classList.remove('hidden');
+      }
+    });
+
+    playOverlay.addEventListener('click', () => {
+      tryPlayVideo();
+    });
+
     audioBtn.addEventListener('click', () => {
       isMuted = !isMuted;
       videoEl.muted = isMuted;
       fallbackVideo.muted = isMuted;
-      if (!isMuted) {
-        if (!fallbackView.classList.contains('hidden')) {
-          fallbackVideo.play().catch(() => {});
-        } else {
-          videoEl.play().catch(() => {});
-        }
+      if (!fallbackView.classList.contains('hidden')) {
+        fallbackVideo.play().catch(() => {});
+      } else {
+        tryPlayVideo();
       }
       syncAudioButton();
     });
+
+    // Unlock video on any first touch (handles iOS Low Power Mode autoplay block)
+    const unlockOnce = () => {
+      tryPlayVideo();
+      window.removeEventListener('touchstart', unlockOnce);
+      window.removeEventListener('pointerdown', unlockOnce);
+    };
+    window.addEventListener('touchstart', unlockOnce, { passive: true });
+    window.addEventListener('pointerdown', unlockOnce, { passive: true });
+
     syncAudioButton();
 
     const startAR = async () => {
@@ -420,38 +559,19 @@
           filterBeta: 0.01
         });
 
-        const { renderer, scene, camera } = mindarThree;
-        const anchor = mindarThree.addAnchor(0);
+        const { renderer, cssRenderer, scene, cssScene, camera } = mindarThree;
+        const cssAnchor = mindarThree.addCSSAnchor(0);
+        const cssObj = new CSS3DObject(cssWrapper);
+        cssObj.position.set(0, 60, 0);
+        cssAnchor.group.add(cssObj);
 
-        const texture = new THREE.VideoTexture(videoEl);
-        if (THREE.SRGBColorSpace && 'colorSpace' in texture) {
-          texture.colorSpace = THREE.SRGBColorSpace;
-        } else if (THREE.sRGBEncoding) {
-          texture.encoding = THREE.sRGBEncoding;
-        }
-
-        // Gold border backdrop slightly behind video overlay
-        const borderGeo = new THREE.PlaneGeometry(1.04, 0.6025);
-        const borderMat = new THREE.MeshBasicMaterial({ color: 0xc6a253 });
-        const borderMesh = new THREE.Mesh(borderGeo, borderMat);
-        borderMesh.position.set(0, 0.06, 0.01);
-        anchor.group.add(borderMesh);
-
-        // 16:9 AR Video Overlay plane locked above printed invitation card
-        const planeGeo = new THREE.PlaneGeometry(1.0, 0.5625);
-        const planeMat = new THREE.MeshBasicMaterial({ map: texture });
-        const videoMesh = new THREE.Mesh(planeGeo, planeMat);
-        videoMesh.position.set(0, 0.06, 0.02);
-        anchor.group.add(videoMesh);
-
-        anchor.onTargetFound = () => {
+        cssAnchor.onTargetFound = () => {
           statusDot.classList.add('locked');
           statusText.textContent = 'KARTU TERDETEKSI • VIDEO AR AKTIF';
-          videoEl.muted = isMuted;
-          videoEl.play().catch(() => {});
+          tryPlayVideo();
         };
 
-        anchor.onTargetLost = () => {
+        cssAnchor.onTargetLost = () => {
           statusDot.classList.remove('locked');
           statusText.textContent = 'MENCARI KARTU PENANDA...';
           videoEl.pause();
@@ -461,9 +581,12 @@
         loadingUi.classList.add('hidden');
         scanningUi.classList.remove('hidden');
         statusText.textContent = 'ARAHKAN KAMERA KE KARTU';
+        // Pre-warm video playback
+        tryPlayVideo();
 
         renderer.setAnimationLoop(() => {
           renderer.render(scene, camera);
+          cssRenderer.render(cssScene, camera);
         });
       } catch (err) {
         console.warn('MindAR camera start failed, switching to preview fallback:', err);

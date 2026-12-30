@@ -188,7 +188,7 @@
   <div class="header">
     <div class="badge" id="prod-code">WD-UD-01</div>
     <h1 id="prod-name">Undangan Digital WD IT Berbasis AR</h1>
-    <p class="sub">Studi Kasus WD IT (PT WD Group Solo) • Opsi Video Personal &amp; Animasi 3D</p>
+    <p class="sub">Studi Kasus WD IT (PT WD Group Solo) • Visualisasi / Animasi 3D</p>
   </div>
 
   <!-- Center AR Viewport Card -->
@@ -259,11 +259,6 @@
         </p>
       </div>
 
-      <!-- MindAR Physical Card Marker Scanner (AR Video Overlay) -->
-      <a href="/ar-video.html" class="ar-launch-btn" style="background: linear-gradient(135deg, #b45309 0%, #92400e 100%); border-color: #f59e0b; color: #fffbeb; font-size: 12px; padding: 12px 14px; box-shadow: none;">
-        <span>📷 Scan Kartu Fisik — AR Video Overlay (30 dtk + Audio)</span>
-      </a>
-
       <!-- Live WD Group Digital Invitation Link -->
       <a href="https://rsvp.wdgroupcompany.biz.id/invitation/steven-bunga?theme=split-floral&demo=true" target="_blank" rel="noopener noreferrer" class="ar-launch-btn" style="background: #2c2217; border-color: #c6a253; color: #f5f0e6; font-size: 12px; padding: 12px 14px; box-shadow: none;">
         <span>💌 Buka Undangan Web & RSVP (Steven & Bunga)</span>
@@ -321,63 +316,6 @@
     const viewer = document.getElementById('main-viewer');
     viewer.src = prod.glb;
     viewer.iosSrc = prod.usdz;
-    viewer.addEventListener('load', () => {
-      try {
-        if (typeof viewer.createVideoTexture === 'function' && viewer.model && viewer.model.materials) {
-          const videoMat = viewer.model.materials.find((m) => m.name === 'VideoScreenMat');
-          if (videoMat) {
-            const videoTex = viewer.createVideoTexture(`${origin}/videos/steven-bunga-overlay.mp4`);
-            const vEl = videoTex && videoTex.source ? videoTex.source.element : null;
-            if (vEl) {
-              vEl.muted = true;
-              vEl.defaultMuted = true;
-              vEl.setAttribute('muted', '');
-              vEl.playsInline = true;
-              vEl.setAttribute('playsinline', '');
-              vEl.setAttribute('webkit-playsinline', '');
-              vEl.loop = true;
-              vEl.preload = 'auto';
-              vEl.removeAttribute('crossorigin');
-              Object.assign(vEl.style, {
-                position: 'fixed',
-                bottom: '0',
-                right: '0',
-                width: '1px',
-                height: '1px',
-                opacity: '0.01',
-                pointerEvents: 'none',
-                zIndex: '-1'
-              });
-              if (!vEl.isConnected) document.body.appendChild(vEl);
-
-              let bound = false;
-              const applyTex = () => {
-                if (bound || vEl.readyState < 2 || vEl.videoWidth === 0 || vEl.paused) return;
-                bound = true;
-                requestAnimationFrame(() => {
-                  if (videoMat.pbrMetallicRoughness && videoMat.pbrMetallicRoughness.baseColorTexture) {
-                    videoMat.pbrMetallicRoughness.baseColorTexture.setTexture(videoTex);
-                  }
-                  if (videoMat.emissiveTexture) {
-                    videoMat.emissiveTexture.setTexture(videoTex);
-                  }
-                });
-              };
-              vEl.addEventListener('playing', applyTex);
-              vEl.addEventListener('timeupdate', applyTex);
-              vEl.addEventListener('canplay', () => { vEl.play().catch(() => {}); applyTex(); });
-              const unlock = () => { if (vEl.paused) vEl.play().then(applyTex).catch(() => {}); else applyTex(); };
-              window.addEventListener('touchstart', unlock, { passive: true });
-              window.addEventListener('pointerdown', unlock, { passive: true });
-              vEl.load();
-              vEl.play().then(applyTex).catch(() => {});
-            }
-          }
-        }
-      } catch (e) {
-        console.warn('VideoTexture fallback:', e);
-      }
-    });
 
     // Device detection
     const ua = navigator.userAgent || navigator.vendor || window.opera;

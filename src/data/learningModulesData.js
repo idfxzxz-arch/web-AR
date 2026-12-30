@@ -48,9 +48,7 @@ Karena itu, mahasiswa S1 Teknik Komputer Universitas Muhammadiyah Karanganyar (U
         heading: "3. Studi Kasus PT WD Group Solo (Lini WD IT): Undangan Digital Berbasis AR",
         content: `PT WD Group Solo mengelola berbagai unit aktif di sektor kreatif dan teknologi, salah satunya lini layanan **WD IT** yang bergerak di ranah ekonomi kreatif (*e-craft & entertainment*).
 
-Dari layanan nyata tersebut, dipilih **1 konteks studi kasus proyek**, yaitu **Undangan Digital Berbasis AR** berupa kartu cetak ber-QR/barcode yang saat dipindai lewat smartphone menampilkan dua opsi konten interaktif:
-1. **Konten Video Personal**: Menampilkan video ucapan/undangan digital yang terintegrasi dengan halaman RSVP.
-2. **Visualisasi / Animasi 3D Pasangan Pengantin**: Memproyeksikan kartu Split-Floral 3D, cincin berputar, kartu RSVP, dan peta lokasi secara langsung lewat Web AR tanpa instalasi aplikasi.
+Dari layanan nyata tersebut, dipilih **1 konteks studi kasus proyek**, yaitu **Undangan Digital Berbasis AR** berupa kartu cetak ber-QR/barcode yang saat dipindai lewat smartphone menampilkan **Visualisasi / Animasi 3D Pasangan Pengantin** (panel Split-Floral 3D, cincin berputar, kartu RSVP, dan peta lokasi) secara langsung lewat Web AR tanpa instalasi aplikasi.
 
 Fokus utama modul **KREAR** bukan sekadar membuat undangan untuk dijual, melainkan melatih mahasiswa mengeksplorasi peluang inovasi produk, menyusun BMC (LK-01), analisis pasar (LK-02), pitch deck (LK-03), dan analisis teknologi (LK-04).`
       },
@@ -91,7 +89,7 @@ Fokus utama modul **KREAR** bukan sekadar membuat undangan untuk dijual, melaink
         heading: "2. Strategi Digital Marketing dengan Bantuan Web AR",
         content: `Penelitian Mardatillah et al. (2024) dan Putri et al. (2024) menunjukkan bahwa menampilkan produk memakai teknologi Augmented Reality membuat promosi digital lebih menarik, membantu calon pembeli membayangkan detail produk lebih dekat, dan memberi keunggulan dibanding sekadar foto 2D biasa.
 
-Pada studi kasus **Undangan Digital Berbasis AR** dari lini layanan **WD IT (PT WD Group Solo)**, promosi lewat media sosial (Instagram/TikTok) dan Google Profil Bisnis dapat digabungkan dengan tautan demo Web AR. Calon pengantin atau klien acara cukup memindai QR atau membuka tautan dari browser HP untuk langsung melihat wujud 3D kartu Split-Floral dan pratinjau Video Personal sebelum memesan.`
+Pada studi kasus **Undangan Digital Berbasis AR** dari lini layanan **WD IT (PT WD Group Solo)**, promosi lewat media sosial (Instagram/TikTok) dan Google Profil Bisnis dapat digabungkan dengan tautan demo Web AR. Calon pengantin atau klien acara cukup memindai QR atau membuka tautan dari browser HP untuk langsung melihat wujud Visualisasi / Animasi 3D kartu Split-Floral sebelum memesan.`
       },
       {
         heading: "3. Tugas Lembar Kerja LK-02",
@@ -124,17 +122,17 @@ Pada studi kasus **Undangan Digital Berbasis AR** dari lini layanan **WD IT (PT 
         content: `Studi Sánchez-Vera & López-Vicent (2024) menunjukkan mahasiswa juga masih perlu latihan menyusun langkah pelaksanaan bisnis secara nyata (capaian baru 42%). Untuk itu, proposal bisnis perlu memuat masalah, uraian fitur produk digital/phygital, analisis pesaing, BMC, tim pelaksana, dan perkiraan biaya HPP.
 
 Dalam proyek kelompok, bagi tugas tim menjadi tiga peran utama:
-- **Hacker**: Mengurus arsitektur sistem web, integrasi kode QR/barcode & Web AR, database RSVP/lokasi peta, serta penyematan aliran video overlay.
+- **Hacker**: Mengurus arsitektur sistem web, integrasi kode QR/barcode & Web AR, serta database RSVP/lokasi peta.
 - **Hipster**: Merancang estetika desain 3D di Blender, tata letak kartu Split-Floral, antarmuka pengguna (UI/UX), dan desain presentasi.
-- **Hustler**: Mengatur perhitungan biaya paket (Tier Ekonomis vs Tier Premium), strategi pemasaran digital, kerja sama dengan mitra WD IT/EO, dan presentasi bisnis.`
+- **Hustler**: Mengatur perhitungan biaya paket berbasis nilai (*value-based pricing*), strategi pemasaran digital, kerja sama dengan mitra WD IT/EO, dan presentasi bisnis.`
       },
       {
         heading: "2. Alur Pitch Deck 10 Slide dalam 5 Menit",
         content: `Agar presentasi di depan dosen penguji dan mitra PT WD Group Solo tetap padat dan jelas:
 1. **Menit 1 — Masalah & Pembuka**: Tunjukkan kendala biaya cetak undangan konvensional, pemborosan kertas, dan sulitnya pendataan RSVP tamu.
-2. **Menit 2 — Solusi & Demo 3D/AR**: Tampilkan model 3D Split-Floral dan layar Video Overlay di Web AR KREAR agar mitra melihat langsung wujud Undangan Digital WD IT.
-3. **Menit 3 — Pasar & 9 Blok BMC**: Jelaskan segmen pembelinya (calon pengantin, WO/EO, instansi) dan proposisi nilai kedua paket inovasinya.
-4. **Menit 4 — Biaya & Harga Jual**: Paparkan modal produksi (desain 3D/video, server, cetak QR), perbandingan harga Tier Ekonomis vs Tier Premium, dan target balik modal.
+2. **Menit 2 — Solusi & Demo 3D/AR**: Tampilkan model Visualisasi / Animasi 3D Split-Floral di Web AR KREAR agar mitra melihat langsung wujud Undangan Digital WD IT.
+3. **Menit 3 — Pasar & 9 Blok BMC**: Jelaskan segmen pembelinya (calon pengantin, WO/EO, instansi) dan proposisi nilai inovasi AR 3D-nya.
+4. **Menit 4 — Biaya & Harga Jual**: Paparkan modal produksi (desain 3D, server, cetak QR), strategi penetapan harga berbasis nilai (*value-based pricing*), dan target balik modal.
 5. **Menit 5 — Tim & Kerja Sama**: Kenalkan peran tim (Hacker–Hipster–Hustler) dan rencana uji coba produk.`
       }
     ],
@@ -149,14 +147,14 @@ Dalam proyek kelompok, bagi tugas tim menjadi tiga peran utama:
     id: 4,
     cpmk: "CPMK 6",
     meeting: "Minggu 13 RPS | LK-04",
-    title: "Integrasi Teknologi Digital (Web AR, Video Overlay, QR/Barcode) & Eksplorasi 3D",
+    title: "Integrasi Teknologi Digital (Web AR, Animasi 3D, QR/Barcode) & Eksplorasi 3D",
     badge: "Teknologi Digital & Lab AR",
     duration: "150 Menit",
-    summary: "Menganalisis penerapan teknologi digital (Web AR, Video Personal, Animasi 3D, QR/barcode, sistem RSVP) dalam produk bisnis serta menguji langsung studi kasus Undangan Digital WD IT (PT WD Group Solo) di Laboratorium 3D & AR (LK-04).",
+    summary: "Menganalisis penerapan teknologi digital (Web AR, Visualisasi/Animasi 3D, QR/barcode, sistem RSVP) dalam produk bisnis serta menguji langsung studi kasus Undangan Digital WD IT (PT WD Group Solo) di Laboratorium 3D & AR (LK-04).",
     objectives: [
-      "Menjelaskan peran Web AR, Konten Video Personal, Animasi 3D, QR/barcode, dan sistem RSVP dalam meningkatkan nilai jual produk ekonomi kreatif.",
+      "Menjelaskan peran Web AR, Visualisasi/Animasi 3D, QR/barcode, dan sistem RSVP dalam meningkatkan nilai jual produk ekonomi kreatif.",
       "Memahami standar file web ringan (.glb kompresi Draco <= 5 MB dan .usdz) agar lancar dibuka di Wi-Fi kampus.",
-      "Melakukan pengamatan 360 derajat, inspeksi 4 titik komponen utama, pratinjau Video Personal, dan proyeksi Web AR 1:1 pada studi kasus Undangan Digital WD IT."
+      "Melakukan pengamatan 360 derajat, inspeksi 4 titik komponen utama, dan proyeksi Web AR 1:1 pada studi kasus Undangan Digital WD IT."
     ],
     sections: [
       {
@@ -169,7 +167,7 @@ Oleh karena itu, media KREAR dibuat berbasis Web AR tanpa instalasi aplikasi tam
         heading: "2. Praktik Eksplorasi Undangan Digital WD IT Berbasis AR (LK-04)",
         content: `Buka menu **Laboratorium 3D & AR** lalu amati konteks studi kasus **Undangan Digital Berbasis AR** dari mitra **PT WD Group Solo (lini layanan WD IT)**.
 
-Cobalah dua opsi konten interaktif saat simulasi pemindaian QR/barcode: pratinjau **Konten Video Personal** serta **Visualisasi / Animasi 3D** tema Split-Floral. Putar objek 360°, klik keempat titik penjelas komponennya, lalu tekan **"PROYEKSI MEJA (WEB AR)"** di HP untuk melihat ukuran aslinya di atas meja kelas. Catat temuan dan ide inovasi produk pada **LK-04**.`
+Cobalah simulasi pemindaian QR/barcode untuk menampilkan **Visualisasi / Animasi 3D** tema Split-Floral. Putar objek 360°, klik keempat titik penjelas komponennya, lalu tekan **"PROYEKSI MEJA (WEB AR)"** di HP untuk melihat ukuran aslinya di atas meja kelas. Catat temuan dan ide inovasi produk pada **LK-04**.`
       }
     ],
     checklist: [
@@ -194,11 +192,11 @@ Cobalah dua opsi konten interaktif saat simulasi pemindaian QR/barcode: pratinja
     ],
     sections: [
       {
-        heading: "1. Hitungan Modal, Harga Jual (2 Tier Paket), dan Balik Modal (BEP)",
-        content: `Menjelang presentasi proyek akhir, setiap kelompok memastikan perhitungan bisnisnya membandingkan dua opsi paket Undangan Digital WD IT:
-- **Paket Video Personal (AR Video Overlay — Tier Ekonomis)**: Menggunakan 1 file video singkat \`.mp4\` terkompresi ringan (30–60 detik) yang menempel di atas kartu dengan tombol overlay Google Maps & RSVP. Produksi lebih cepat dan fleksibel mengikuti foto/video klien.
-- **Paket Visualisasi / Animasi 3D (AR 3D Miniatur — Tier Premium Value-Based Pricing)**: Menggunakan model 3D *stylized/low-poly* beranimasi ringan (salam, partikel, *floating text*, \`.glb\` Draco <= 5 MB / \`.usdz\`). Menawarkan efek *wow* 360° dengan harga premium berbasis nilai tambah.
-- **Titik Balik Modal (BEP) & Product-Market Fit**: Menghitung berapa paket dari masing-masing tier yang harus terjual untuk menutup biaya produksi (HPP) dan memastikan calon klien bersedia membayar.`
+        heading: "1. Hitungan Modal, Harga Jual (Value-Based Pricing), dan Balik Modal (BEP)",
+        content: `Menjelang presentasi proyek akhir, setiap kelompok memastikan perhitungan bisnisnya memetakan kelayakan paket **Undangan Digital WD IT berbasis AR**:
+- **Visualisasi / Animasi 3D (AR 3D Miniatur — *Value-Based Pricing*)**: Menggunakan model 3D *stylized/low-poly* beranimasi ringan (salam, aksen partikel, *floating text*, \`.glb\` Draco <= 5 MB / \`.usdz\`). Menawarkan efek *wow* 360° yang mendukung penetapan harga berbasis nilai tambah.
+- **Struktur Biaya & Efisiensi**: Memperhitungkan biaya cetak kartu ringkas ber-QR/barcode, produksi aset 3D, *cloud hosting*/RSVP, serta pemasaran digital dibanding biaya undangan cetak tebal konvensional.
+- **Titik Balik Modal (BEP) & Product-Market Fit**: Menghitung jumlah paket yang harus terjual untuk menutup biaya produksi (HPP) dan memastikan calon klien bersedia membayar.`
       },
       {
         heading: "2. Evaluasi Pemahaman & Profil Kompetensi (5 Dimensi Radar)",

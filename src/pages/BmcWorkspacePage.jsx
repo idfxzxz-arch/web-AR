@@ -34,20 +34,20 @@ const INITIAL_BMC_STATE = {
 const SAMPLE_WD_GROUP_BMC = {
   keyPartners: `1. PT WD Group Solo (Mitra Lini Layanan WD IT — Ekonomi Kreatif & Entertainment)
 2. Percetakan Lokal Solo (Produksi Kartu Undangan Cetak Ringkas Ber-QR/Barcode)
-3. Tim Desain 3D, Editor Video & Web Hosting (Lini Layanan WD IT)
+3. Tim Desain 3D & Web Hosting (Lini Layanan WD IT)
 4. Asosiasi Wedding Organizer (WO) & Event Organizer (EO) Soloraya
-5. Studio Dokumentasi Foto/Video Pra-Acara & Vendor Dekorasi`,
+5. Studio Dokumentasi Foto Pra-Acara & Vendor Dekorasi`,
   keyActivities: `1. Pembuatan Aset Animasi 3D Split-Floral (Blender 4.x) & Ekspor .glb/.usdz (<= 5 MB)
-2. Pengeditan Konten Video Personal (.mp4 30–60 detik) untuk Layar AR Video Overlay
+2. Optimasi Kompresi Draco, Aksen Partikel Ringan & Floating Text Nama Acara
 3. Pencetakan Kartu Ringkas Ber-QR/Barcode & Uji Pindai Web AR Lintas HP (Android/iOS)
 4. Pengelolaan Basis Data Tamu RSVP Real-Time & Integrasi Peta GPS Gedung
 5. Pemasaran Digital & Demo Pratinjau Undangan AR ke Calon Pengantin & Klien EO`,
   keyResources: `1. Pustaka Template Undangan Digital Split-Floral, Kartu RSVP & Peta 3D KREAR
 2. Infrastruktur Cloud Hosting, Domain, & Basis Data Tamu RSVP Otomatis
 3. Tim Pengembang Mahasiswa Teknik Komputer & Lini Layanan WD IT (PT WD Group Solo)
-4. Aset Video Pre-Wedding Klien & Perangkat Lunak Pemodelan 3D Blender
+4. Aset Karakter/Miniatur 3D Pasangan & Perangkat Lunak Pemodelan Blender 4.x
 5. Media Web Interaktif KREAR sebagai Katalog Demo Bisnis`,
-  valuePropositions: `1. Undangan Cetak Ber-QR/Barcode dengan 2 Paket Inovasi AR: Video Overlay & Animasi 3D
+  valuePropositions: `1. Undangan Cetak Ber-QR/Barcode dengan Visualisasi / Animasi 3D Pasangan Pengantin
 2. Berjalan Langsung di Browser HP (Chrome/Safari WebXR & Quick Look) Tanpa Instalasi Aplikasi
 3. Hemat Kertas & Biaya Cetak Tebal hingga 70% Dibanding Undangan Konvensional
 4. Dilengkapi RSVP Otomatis, Navigasi Peta GPS Gedung, dan Pengingat Kalender`,
@@ -65,23 +65,23 @@ const SAMPLE_WD_GROUP_BMC = {
 3. Instansi/Korporasi Penyelenggara Acara Resmi, Wisuda, atau Gala Dinner VIP
 4. Percetakan Undangan Konvensional yang Membutuhkan Fitur Digital/AR`,
   costStructure: `1. Biaya Cetak Kartu Ringkas Ber-QR/Barcode (Rp 180.000 per paket 100 kartu)
-2. Biaya Produksi Aset 3D (.glb/.usdz) & Video Overlay .mp4 (Rp 150.000/proyek)
+2. Biaya Produksi Aset Animasi 3D (.glb Draco/.usdz <= 5 MB) (Rp 150.000/proyek)
 3. Biaya Server Cloud, Domain, & Pemeliharaan Basis Data RSVP (Rp 50.000/acara)
 4. Biaya Pemasaran Digital & Komisi Mitra EO/WO (Rp 70.000/paket)
 Total HPP Estimasi: Rp 450.000 per paket`,
-  revenueStreams: `1. Paket Tier Ekonomis (AR Video Overlay .mp4): Penjualan Paket Dasar Cepat Produksi
-2. Paket Tier Premium (Visualisasi/Animasi 3D .glb/.usdz): Value-Based Pricing (Rp 1.500.000/paket)
-3. Biaya Kustomisasi Video Ucapan Personal, Tema Desain & Aset 3D Khusus
-4. Paket Langganan Dasbor Manajemen Tamu/RSVP untuk Mitra WO & EO`
+  revenueStreams: `1. Penjualan Paket Undangan Digital Web AR (Visualisasi/Animasi 3D): Value-Based Pricing (Rp 1.500.000/paket)
+2. Biaya Kustomisasi Tema Desain Split-Floral & Aset Karakter/Miniatur 3D Khusus
+3. Paket Langganan Dasbor Manajemen Tamu/RSVP untuk Mitra WO & EO
+4. Layanan Bundling dengan Dokumentasi & Event Organizer PT WD Group Solo`
 };
 
 export default function BmcWorkspacePage({ setActivePage }) {
   const [bmcData, setBmcData] = useState(() => {
     const stored = getItem(STORAGE_KEYS.BMC_DATA, null);
     if (!stored) return SAMPLE_WD_GROUP_BMC;
-    // Jika masih ada sisa teks 3 produk IoT lama di localStorage, otomatis ganti ke studi kasus 1 produk Undangan Digital
+    // Jika masih ada sisa teks 3 produk IoT lama atau opsi video overlay lama di localStorage, otomatis ganti ke studi kasus 1 produk terbaru
     const joined = Object.values(stored).join(' ').toLowerCase();
-    if (/smart stage|lighting|access controller|audio level|dmx|max485|esp32/.test(joined)) {
+    if (/smart stage|lighting|access controller|audio level|dmx|max485|esp32|video overlay|tier ekonomis|\.mp4/.test(joined)) {
       return SAMPLE_WD_GROUP_BMC;
     }
     return stored;
@@ -133,7 +133,7 @@ export default function BmcWorkspacePage({ setActivePage }) {
               Kanvas BMC Studi Kasus Undangan Digital WD IT
             </h1>
             <p className="text-xs text-zinc-400 leading-relaxed">
-              Petakan kelayakan pasar, kemitraan PT WD Group Solo (Lini WD IT), struktur HPP, serta perbandingan paket Tier Ekonomis (AR Video Overlay) &amp; Tier Premium (Animasi 3D).
+              Petakan kelayakan pasar, kemitraan PT WD Group Solo (Lini WD IT), struktur HPP, serta strategi penetapan harga berbasis nilai (value-based pricing) untuk Undangan Digital Visualisasi/Animasi 3D.
             </p>
           </div>
 
@@ -307,7 +307,7 @@ export default function BmcWorkspacePage({ setActivePage }) {
             subTitle="Struktur Biaya Pengeluaran (HPP)"
             icon={CreditCard}
             questionPrompt="Komponen biaya terbesar apa saja dalam memproduksi dan memasarkan produk?"
-            examples="Cetak kartu QR (Rp 180 rb), aset 3D & video (Rp 150 rb), cloud RSVP (Rp 50 rb)."
+            examples="Cetak kartu QR (Rp 180 rb), aset animasi 3D (Rp 150 rb), cloud RSVP (Rp 50 rb)."
             value={bmcData.costStructure}
             onChange={handleChange}
             colorScheme="rose"
@@ -319,7 +319,7 @@ export default function BmcWorkspacePage({ setActivePage }) {
             subTitle="Aliran Pendapatan Masuk"
             icon={DollarSign}
             questionPrompt="Bagaimana model bisnis menghasilkan kas masuk secara berkelanjutan?"
-            examples="Tier Ekonomis (Video Overlay .mp4), Tier Premium (Animasi 3D Rp 1,5 jt), langganan RSVP."
+            examples="Paket Animasi 3D Web AR (Rp 1,5 jt value-based pricing), kustomisasi tema, langganan RSVP."
             value={bmcData.revenueStreams}
             onChange={handleChange}
             colorScheme="emerald"

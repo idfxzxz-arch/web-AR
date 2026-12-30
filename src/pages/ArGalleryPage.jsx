@@ -93,12 +93,12 @@ export default function ArGalleryPage({ activeProductId, setActiveProductId, set
         </span>
       </div>
 
-      {/* 3D & Web AR Calibration Viewport (Includes 3D Video Overlay Screen Inside Scene) */}
+      {/* 3D & Web AR Calibration Viewport */}
       <div className="space-y-2">
         <div className="flex flex-col sm:flex-row sm:justify-between sm:items-center gap-0.5 px-1 text-[10px] sm:text-xs font-mono">
           <span className="font-bold text-zinc-700 uppercase tracking-wider flex items-center gap-1.5">
             <Box className="w-3.5 h-3.5 text-zinc-900 shrink-0" />
-            <span>CALIBRATION VIEWPORT // 3D AR &amp; LAYAR VIDEO OVERLAY</span>
+            <span>CALIBRATION VIEWPORT // VISUALISASI &amp; ANIMASI 3D AR</span>
           </span>
           <span className="text-zinc-500 text-[10px] sm:text-xs whitespace-nowrap">
             DIM: <strong className="text-zinc-900 font-bold">{selectedProduct.dimensions}</strong>
@@ -110,50 +110,38 @@ export default function ArGalleryPage({ activeProductId, setActiveProductId, set
           onSelectHotspot={(hotspot) => setActiveHotspot(hotspot)} 
         />
 
-        {/* Compact Comparison Strip of the 2 AR Innovation Options */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5 text-[11px]">
-          <div className="bg-zinc-950 text-zinc-200 rounded-xl p-3 border border-zinc-800 flex flex-col justify-between gap-1.5">
-            <div className="flex items-center justify-between gap-2">
-              <span className="font-mono font-bold text-amber-400 uppercase text-[10px]">
-                Opsi 1: AR Video Overlay (Di Layar Samping Kartu 3D)
-              </span>
-              <span className="font-mono text-[9px] px-2 py-0.5 rounded bg-amber-500/15 border border-amber-400/30 text-amber-300 font-bold shrink-0">
-                Tier Ekonomis
-              </span>
-            </div>
-            <p className="text-zinc-300 leading-snug">
-              Video personal (.mp4 beraudio 30 detik) menempel langsung saat memindai kartu cetak maupun tampil di layar 3D—lengkap dengan <a href="https://maps.google.com/?q=Graha+Saba+Buana+Solo" target="_blank" rel="noopener noreferrer" className="text-emerald-300 underline">Google Maps</a> dan <a href="https://rsvp.wdgroupcompany.biz.id/invitation/steven-bunga?theme=split-floral&demo=true" target="_blank" rel="noopener noreferrer" className="text-cyan-300 underline">RSVP</a>.
-            </p>
-            <div className="pt-1 flex flex-wrap items-center gap-2">
-              <a
-                href="/ar-video.html"
-                className="px-2.5 py-1 rounded-md bg-amber-500 hover:bg-amber-400 text-zinc-950 font-mono text-[10px] font-bold transition-colors"
-              >
-                📷 Scan Kartu Fisik (MindAR)
-              </a>
-              <a
-                href="/models/card-marker.png"
-                target="_blank"
-                rel="noopener noreferrer"
-                className="px-2.5 py-1 rounded-md bg-zinc-900 hover:bg-zinc-800 text-amber-200 border border-amber-500/30 font-mono text-[10px] font-bold transition-colors"
-              >
-                🖨 Lihat / Cetak Kartu Marker
-              </a>
-            </div>
-          </div>
-
-          <div className="bg-zinc-950 text-zinc-200 rounded-xl p-3 border border-zinc-800 flex flex-col justify-between gap-1.5">
-            <div className="flex items-center justify-between gap-2">
+        {/* Focused Single AR Concept Strip (Visualisasi / Animasi 3D) */}
+        <div className="bg-zinc-950 text-zinc-200 rounded-xl p-3.5 border border-zinc-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-[11px]">
+          <div className="space-y-1">
+            <div className="flex flex-wrap items-center gap-2">
               <span className="font-mono font-bold text-cyan-400 uppercase text-[10px]">
-                Opsi 2: Visualisasi / Animasi 3D Pasangan Pengantin
+                Visualisasi / Animasi 3D Pasangan Pengantin (Web AR)
               </span>
               <span className="font-mono text-[9px] px-2 py-0.5 rounded bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 font-bold shrink-0">
-                Tier Premium (Value-Based)
+                Value-Based Pricing
               </span>
             </div>
             <p className="text-zinc-300 leading-snug">
-              Model <em>stylized low-poly</em> (.glb Draco &le; 5 MB &amp; .usdz iOS) dengan animasi cincin, kartu melayang &amp; <em>floating text</em> 360° tanpa instalasi aplikasi untuk melatih strategi penetapan harga premium di BMC.
+              Model <em>stylized low-poly</em> (.glb Draco &le; 5 MB &amp; .usdz iOS) dengan panel Split-Floral, animasi cincin, kartu melayang &amp; <em>floating text</em> 360° tanpa instalasi aplikasi.
             </p>
+          </div>
+          <div className="flex flex-wrap items-center gap-2 shrink-0">
+            <a
+              href="https://maps.google.com/?q=Graha+Saba+Buana+Solo"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-2.5 py-1.5 rounded-md bg-zinc-900 hover:bg-zinc-800 text-emerald-300 border border-emerald-500/30 font-mono text-[10px] font-bold transition-colors"
+            >
+              📍 Google Maps
+            </a>
+            <a
+              href="https://rsvp.wdgroupcompany.biz.id/invitation/steven-bunga?theme=split-floral&demo=true"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="px-2.5 py-1.5 rounded-md bg-zinc-900 hover:bg-zinc-800 text-cyan-300 border border-cyan-500/30 font-mono text-[10px] font-bold transition-colors"
+            >
+              💌 Undangan Web RSVP
+            </a>
           </div>
         </div>
       </div>
@@ -330,7 +318,7 @@ export default function ArGalleryPage({ activeProductId, setActiveProductId, set
         <div className="grid grid-cols-1 md:grid-cols-3 gap-2 sm:gap-3 text-zinc-600 font-sans">
           <div className="bg-white p-2.5 sm:p-3 rounded-xl border border-zinc-200 space-y-0.5">
             <strong className="text-zinc-900 font-mono text-xs block">01. Observasi Geometri 3D</strong>
-            <p className="text-[11px] leading-relaxed">Rotasi orbit 360°, periksa bentuk kartu cetak ber-QR, layar video overlay, dan elemen 3D pada viewport.</p>
+            <p className="text-[11px] leading-relaxed">Rotasi orbit 360°, periksa bentuk kartu cetak ber-QR, panel Split-Floral, dan elemen animasi 3D pada viewport.</p>
           </div>
           <div className="bg-white p-2.5 sm:p-3 rounded-xl border border-zinc-200 space-y-0.5">
             <strong className="text-zinc-900 font-mono text-xs block">02. Uji Ergonomi Web AR</strong>

@@ -70,7 +70,7 @@ export default function HomePage({ setActivePage, setSelectedProductId }) {
               </h1>
               
               <p className="text-sm sm:text-base text-zinc-600 leading-relaxed max-w-2xl font-normal">
-                Media pembelajaran digital berbasis proyek untuk mentransformasi modul cetak mata kuliah <em>Technopreneurship</em> (15 mahasiswa S1 Teknik Komputer UMUKA). Menggunakan konteks studi kasus <strong>Undangan Digital berbasis AR</strong> dari mitra <strong>PT WD Group Solo (lini layanan WD IT)</strong> dengan dua opsi konten scan QR: <strong>Konten Video Personal</strong> &amp; <strong>Visualisasi/Animasi 3D</strong>.
+                Media pembelajaran digital berbasis proyek untuk mentransformasi modul cetak mata kuliah <em>Technopreneurship</em> (15 mahasiswa S1 Teknik Komputer UMUKA). Menggunakan konteks studi kasus <strong>Undangan Digital berbasis AR</strong> dari mitra <strong>PT WD Group Solo (lini layanan WD IT)</strong> yang menampilkan <strong>Visualisasi/Animasi 3D pasangan pengantin</strong> saat kode QR/barcode dipindai.
               </p>
 
               {/* Hardware Device State Detector */}
@@ -226,7 +226,7 @@ export default function HomePage({ setActivePage, setSelectedProductId }) {
               Studi Kasus WD IT (PT WD Group Solo): Undangan Digital Berbasis AR
             </h2>
             <p className="text-xs text-zinc-600 mt-0.5">
-              Kartu cetak ber-QR/barcode dengan dua opsi konten interaktif (Konten Video Personal &amp; Visualisasi/Animasi 3D) untuk melatih analisis peluang, BMC, dan pemasaran digital.
+              Kartu cetak ber-QR/barcode yang menampilkan Visualisasi/Animasi 3D pasangan pengantin untuk melatih analisis peluang, BMC, dan pemasaran digital.
             </p>
           </div>
           <button

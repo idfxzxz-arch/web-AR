@@ -11,7 +11,7 @@ export const quizQuestionsData = [
       { key: "D", text: "Jumlah pekerja manual" }
     ],
     correctAnswer: "B",
-    explanation: "Technopreneurship bertumpu pada pemanfaatan inovasi teknologi (seperti Web AR 3D, video overlay, kode QR, dan sistem web terintegrasi) untuk memberi nilai pembeda dan solusi masalah yang lebih efisien dibanding usaha biasa."
+    explanation: "Technopreneurship bertumpu pada pemanfaatan inovasi teknologi (seperti Web AR 3D, animasi 3D ringan, kode QR, dan sistem web terintegrasi) untuk memberi nilai pembeda dan solusi masalah yang lebih efisien dibanding usaha biasa."
   },
   {
     id: 2,
@@ -123,7 +123,7 @@ export const quizQuestionsData = [
       { key: "D", text: "Menutup kemungkinan tanya jawab penguji" }
     ],
     correctAnswer: "A",
-    explanation: "Menunjukkan wujud 3D/AR saat presentasi membantu mitra atau calon investor langsung melihat bentuk nyata kartu ber-QR, layar video overlay, dan kesiapan konsep sebelum diproduksi."
+    explanation: "Menunjukkan wujud 3D/AR saat presentasi membantu mitra atau calon investor langsung melihat bentuk nyata kartu ber-QR, visualisasi/animasi 3D, dan kesiapan konsep sebelum diproduksi."
   },
   {
     id: 10,
@@ -143,15 +143,15 @@ export const quizQuestionsData = [
     id: 11,
     moduleId: 4,
     moduleTitle: "Modul 4 (Minggu 13): Integrasi Teknologi & Web AR",
-    question: "Inovasi utama pada Undangan Digital WD IT berbasis AR ketika kode QR/barcode pada kartu cetak dipindai melalui smartphone tamu adalah...",
+    question: "Pada studi kasus Undangan Digital WD IT berbasis Web AR, mekanisme yang memungkinkan tamu memunculkan Visualisasi/Animasi 3D pasangan pengantin di atas kartu cetak tanpa memasang aplikasi tambahan adalah...",
     options: [
-      { key: "A", text: "Menampilkan dua opsi konten interaktif berupa Konten Video Personal dan Visualisasi/Animasi 3D pasangan pengantin" },
-      { key: "B", text: "Hanya mencetak ulang teks PDF statis tanpa interaksi" },
-      { key: "C", text: "Mengunci layar agar tamu tidak dapat melihat lokasi acara" },
-      { key: "D", text: "Mewajibkan instalasi aplikasi native berukuran > 300 MB" }
+      { key: "A", text: "Pemindaian kode QR/barcode yang membuka peramban Web AR (Google Model Viewer)" },
+      { key: "B", text: "Instalasi file .exe di komputer meja" },
+      { key: "C", text: "Pemasangan aplikasi native berukuran besar (> 300 MB)" },
+      { key: "D", text: "Pembacaan kartu RFID manual di pintu masuk" }
     ],
     correctAnswer: "A",
-    explanation: "Pemindaian QR/barcode pada Undangan Digital WD IT memungkinkan tamu menikmati dua opsi konten interaktif di browser, yaitu Konten Video Personal maupun Visualisasi/Animasi 3D pasangan pengantin tanpa instalasi aplikasi."
+    explanation: "Pemindaian kode QR/barcode pada kartu undangan langsung mengarahkan browser smartphone ke Google Model Viewer sehingga Visualisasi/Animasi 3D pasangan pengantin tampil di ruang nyata tanpa instalasi aplikasi."
   },
   {
     id: 12,
@@ -185,15 +185,15 @@ export const quizQuestionsData = [
     id: 14,
     moduleId: 5,
     moduleTitle: "Modul 5 (Minggu 14–15): Finalisasi & Kelayakan Usaha",
-    question: "Skema aliran pendapatan (Revenue Streams) pada model bisnis Undangan Digital WD IT yang memadukan penjualan paket cetak kartu ber-QR AR dengan biaya langganan sistem manajemen tamu serta kustomisasi video/animasi 3D dikategorikan sebagai...",
+    question: "Skema aliran pendapatan (Revenue Streams) yang memadukan penjualan satu kali paket desain/cetak kartu Undangan Digital WD IT berbasis AR dengan biaya layanan pemeliharaan hosting/RSVP dan pembaruan aset 3D dikategorikan sebagai...",
     options: [
-      { key: "A", text: "Hybrid revenue model (asset sale + recurring subscription)" },
+      { key: "A", text: "Hybrid revenue model (asset sale + recurring service/subscription)" },
       { key: "B", text: "Donasi sukarela" },
       { key: "C", text: "Barter fisik murni" },
       { key: "D", text: "Penjualan bahan mentah" }
     ],
     correctAnswer: "A",
-    explanation: "Penggabungan pemasukan dari penjualan paket produk fisik/cetak sekali bayar dan biaya langganan sistem/dasbor acara berulang disebut model pendapatan hibrida (Hybrid revenue model)."
+    explanation: "Penggabungan pemasukan dari penjualan paket kartu fisik/cetak sekali bayar dengan biaya layanan pemeliharaan hosting/RSVP dan pembaruan aset 3D berulang disebut model pendapatan hibrida (Hybrid revenue model)."
   },
   {
     id: 15,

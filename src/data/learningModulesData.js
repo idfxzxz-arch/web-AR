@@ -66,7 +66,7 @@ Fokus utama modul **KREAR** bukan sekadar membuat undangan untuk dijual, melaink
   },
   {
     id: 2,
-    cpmk: "CPMK 2 & 5",
+    cpmk: "CPMK 5",
     meeting: "Minggu 4–5 RPS | LK-02",
     title: "Ekosistem Startup Digital & Strategi Digital Marketing Berbasis AR",
     badge: "Ekosistem & Digital Marketing",
@@ -105,7 +105,7 @@ Pada studi kasus **Undangan Digital Berbasis AR** dari lini layanan **WD IT (PT 
   },
   {
     id: 3,
-    cpmk: "CPMK 3 & 4",
+    cpmk: "CPMK 3",
     meeting: "Minggu 6–7 RPS | LK-03",
     title: "Penyusunan Proposal Bisnis Digital & Teknik Presentasi Pitch Deck",
     badge: "Proposal & Pitch Deck",
@@ -179,7 +179,7 @@ Cobalah simulasi pemindaian QR/barcode untuk menampilkan **Visualisasi / Animasi
   },
   {
     id: 5,
-    cpmk: "CPMK 3–6",
+    cpmk: "CPMK 2, 3, 5 & 6",
     meeting: "Minggu 14–15 RPS | Finalisasi",
     title: "Finalisasi Proyek, Hitungan Kelayakan Usaha, Kuis, & Evaluasi Diri",
     badge: "Finansial & Evaluasi Akhir",

@@ -31,7 +31,7 @@ export const quizQuestionsData = [
     id: 3,
     moduleId: 1,
     moduleTitle: "Modul 1 (Minggu 2–3): Identifikasi Peluang & BMC",
-    question: "Jika tim merancang solusi Undangan Digital WD IT bagi calon pengantin dan pengelola acara untuk mengurangi pemborosan kertas serta mempermudah RSVP, maka kedua pihak sasaran tersebut dicatat pada blok BMC...",
+    question: "Jika tim merancang fitur RSVP dan integrasi peta lokasi digital pada Undangan Digital WD IT untuk membantu calon pengantin mengelola konfirmasi kehadiran tamu, maka calon pengantin tersebut dicatat pada blok BMC...",
     options: [
       { key: "A", text: "Customer Segments" },
       { key: "B", text: "Key Resources" },
@@ -73,11 +73,11 @@ export const quizQuestionsData = [
     id: 6,
     moduleId: 2,
     moduleTitle: "Modul 2 (Minggu 4–5): Ekosistem & Digital Marketing",
-    question: "Strategi promosi digital yang paling efektif untuk memperkenalkan studi kasus Undangan Digital WD IT (PT WD Group Solo) berbasis AR melalui website adalah...",
+    question: "Strategi promosi digital yang paling efektif untuk memperkenalkan layanan Undangan Digital WD IT berbasis AR melalui website adalah...",
     options: [
-      { key: "A", text: "Mengirim brosur cetak tanpa tautan web" },
+      { key: "A", text: "Mengirim brosur fisik tanpa tautan web" },
       { key: "B", text: "Konten demonstrasi masalah-solusi disertai tautan demo Web AR interaktif dan optimasi pencarian lokal" },
-      { key: "C", text: "Menyembunyikan contoh desain dan fitur undangan" },
+      { key: "C", text: "Menyembunyikan spesifikasi teknis alat" },
       { key: "D", text: "Menggunakan format aplikasi berukuran > 300 MB" }
     ],
     correctAnswer: "B",
@@ -87,7 +87,7 @@ export const quizQuestionsData = [
     id: 7,
     moduleId: 3,
     moduleTitle: "Modul 3 (Minggu 6–7): Proposal & Pitch Deck",
-    question: "Dalam struktur tim proyek rintisan startup digital, peran anggota yang berfokus merancang arsitektur sistem, pemrograman web/database, dan integrasi teknologi disebut...",
+    question: "Dalam struktur tim proyek rintisan startup digital, peran anggota yang berfokus merancang arsitektur perangkat keras, perangkat lunak, dan integrasi sistem disebut...",
     options: [
       { key: "A", text: "Hustler" },
       { key: "B", text: "Hipster" },

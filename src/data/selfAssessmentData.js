@@ -17,7 +17,7 @@ export const dimensionsData = [
       {
         id: 2,
         code: "D1-2",
-        statement: "Saya mampu memperkirakan struktur biaya produksi (Cost Structure) prototipe produk digital/phygital berbasis 3D/Web AR secara realistis."
+        statement: "Saya mampu memperkirakan struktur biaya produksi (Cost Structure) prototipe produk digital/3D secara realistis."
       },
       {
         id: 3,
@@ -54,7 +54,7 @@ export const dimensionsData = [
       {
         id: 6,
         code: "D2-3",
-        statement: "Saya proaktif mencari peluang inovasi bisnis di tengah pesatnya perkembangan kecerdasan buatan, Web AR, dan layanan digital."
+        statement: "Saya proaktif mencari peluang inovasi bisnis di tengah pesatnya perkembangan kecerdasan buatan dan Web AR."
       }
     ],
     recommendations: {
@@ -86,7 +86,7 @@ export const dimensionsData = [
       {
         id: 9,
         code: "D3-3",
-        statement: "Saya mampu mengadaptasi perkembangan perangkat lunak, teknologi web imersif (3D/Web AR), dan sistem digital terkini ke dalam produk yang saya rancang."
+        statement: "Saya mampu mengadaptasi perkembangan perangkat keras dan perangkat lunak terkini ke dalam produk yang saya rancang."
       }
     ],
     recommendations: {

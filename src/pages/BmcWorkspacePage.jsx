@@ -144,7 +144,7 @@ export default function BmcWorkspacePage({ setActivePage }) {
               className="px-3.5 py-2 bg-blue-600 hover:bg-blue-500 text-white font-bold rounded-lg transition-colors flex items-center gap-1.5 shadow-sm"
               title="Muat contoh lengkap BMC 1 produk studi kasus Undangan Digital WD IT Berbasis AR"
             >
-              <span>MUAT CONTOH UNDANGAN DIGITAL</span>
+              <span>MUAT CONTOH WD GROUP</span>
             </button>
 
             <button
@@ -152,7 +152,7 @@ export default function BmcWorkspacePage({ setActivePage }) {
               className="px-3.5 py-2 bg-zinc-900 hover:bg-zinc-800 text-zinc-200 font-semibold rounded-lg border border-zinc-700 transition-colors flex items-center gap-1.5"
             >
               <Printer className="w-4 h-4" />
-              <span>CETAK / PDF</span>
+              <span>CETAK/PDF</span>
             </button>
 
             <button
